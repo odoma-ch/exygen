@@ -30,10 +30,7 @@ start_node = SCHEMA.Apple
 focus_nodes = ["https://example.org/void-generator/test/fruits#red_apple"]
 
 for result in ShExEvaluator(
-    rdf=rdf,
-    schema=schema, 
-    focus=focus_nodes, 
-    start=start_node
+    rdf=rdf, schema=schema, focus=focus_nodes, start=start_node
 ).evaluate():
 
     logging.info(f"{result.focus}: {'Passing' if result.result else 'Failing'}")

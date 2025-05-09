@@ -45,7 +45,10 @@ SCHEMA = Namespace(namespace_type)
 start_node = SCHEMA.ScholarlyArticle
 print("about to run the evaluator")
 
-def run_evaluator(sparql_endpoint: str, shex: str, sparql_query: str, start_node: rdflib.term.URIRef):
+
+def run_evaluator(
+    sparql_endpoint: str, shex: str, sparql_query: str, start_node: rdflib.term.URIRef
+):
     """
     Run the ShExEvaluator on the given sparql endpoint, shex expression, sparql query, and start node.
 
@@ -56,10 +59,10 @@ def run_evaluator(sparql_endpoint: str, shex: str, sparql_query: str, start_node
         start_node (rdflib.term.URIRef): The start node to use.
     """
     result = ShExEvaluator(
-        SlurpyGraphWithAgent(sparql_endpoint), 
-        shex, 
+        SlurpyGraphWithAgent(sparql_endpoint),
+        shex,
         SPARQLQuery(sparql_endpoint, sparql_query).focus_nodes(),
-        start=start_node
+        start=start_node,
     ).evaluate()
 
     # get the results for running the shex expression

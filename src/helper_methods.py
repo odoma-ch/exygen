@@ -22,7 +22,7 @@ def convert_trig_to_turtle(trig_file_path: str, turtle_file_path: str) -> None:
         single_graph.add((s, p, o))
 
     turtle_data = single_graph.serialize(format="turtle")
-    
+
     with open(turtle_file_path, "w", encoding="utf-8") as file:
         file.write(turtle_data)
 
@@ -30,7 +30,7 @@ def convert_trig_to_turtle(trig_file_path: str, turtle_file_path: str) -> None:
 def convert_ntriples_to_turtle(input_file: str, output_file: str) -> None:
     """
     Convert an N-Triples file to Turtle format
-    
+
     Args:
         input_file: Path to the input N-Triples file
         output_file: Path where the output Turtle file will be saved
@@ -42,21 +42,23 @@ def convert_ntriples_to_turtle(input_file: str, output_file: str) -> None:
     if is_gzipped:
 
         logging.info("Detected gzipped file, decompressing...")
-        with gzip.open(input_file, "rt", encoding='utf-8') as f:
+        with gzip.open(input_file, "rt", encoding="utf-8") as f:
             g.parse(data=f.read(), format="nt")
     else:
         g.parse(input_file, format="nt")
 
     end_time = datetime.now()
-    logging.info(f"Parsed {len(g)} triples from {input_file} and it took {end_time - start_time}")
+    logging.info(
+        f"Parsed {len(g)} triples from {input_file} and it took {end_time - start_time}"
+    )
     turtle_data = g.serialize(format="turtle")
-    
+
     with open(output_file, "w", encoding="utf-8") as f:
         if isinstance(turtle_data, bytes):
             f.write(turtle_data.decode("utf-8"))
         else:
             f.write(turtle_data)
-    
+
     logging.info(f"Conversion complete. Turtle file saved to {output_file}")
 
 
@@ -117,10 +119,12 @@ def check_sparql_endpoint(endpoint_uri: str) -> bool:
         response = requests.get(
             endpoint_uri,
             params={"query": test_query, "format": "json"},
-            headers={"Accept": "application/sparql-results+json"}
+            headers={"Accept": "application/sparql-results+json"},
         )
         if response.status_code != 200:
-            logging.error(f"SPARQL endpoint not accessible (status code: {response.status_code})")
+            logging.error(
+                f"SPARQL endpoint not accessible (status code: {response.status_code})"
+            )
             return False
         return True
     except requests.exceptions.RequestException as e:
