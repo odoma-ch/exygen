@@ -11,8 +11,8 @@ from datetime import datetime
 from rdflib import Namespace, URIRef, Graph
 from urllib.parse import urldefrag, urlparse
 
-from shex_printer import dict_to_shex_str
-from sparql_queries import SPARQL_QUERY_GET_CLASS_PROPERTY_DATATYPE
+from src.shex_printer import dict_to_shex_str
+from src.sparql_queries import SPARQL_QUERY_GET_CLASS_PROPERTY_DATATYPE
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -191,9 +191,7 @@ def extract_shex_from_void(void_file: str, verbose: bool = False) -> tuple[dict,
     g = Graph()
     g.parse(void_file, format="turtle")
 
-    # Find all unique namespace URIs actually used in the graph
     used_namespaces = set()
-
     # Iterate through all triples in the graph
     for s, p, o in g:
         # For each URI in the triple, add its namespace
@@ -256,13 +254,13 @@ if __name__ == "__main__":
     VERBOSE_FLAG = True if os.getenv("VERBOSE_FLAG") == "True" else False
     current_dir = os.getcwd()
     class_property_dict, additional_information, namespaces_list = extract_shex_from_void(
-        f"{current_dir}/test/artifacts/void/void-gesis.ttl", verbose=VERBOSE_FLAG)
+        "/tmp/void-gesis.ttl", verbose=VERBOSE_FLAG)
     if VERBOSE_FLAG:
         logging.info(class_property_dict)
         logging.info(additional_information)
 
     print("\nClass and Property Information:\n")
-    print(dict_to_shex_str(class_property_dict, namespaces_list, with_prefixes=True, save_shex_to_file=False))
+    print(dict_to_shex_str(class_property_dict, namespaces_list, with_prefixes=True, save_shex_to_file=True))
     
     if VERBOSE_FLAG:
         print("\nAdditional Information:\n")

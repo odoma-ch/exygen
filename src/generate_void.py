@@ -1,0 +1,84 @@
+import os
+import glob
+import logging
+import tldextract
+from datetime import datetime
+
+import jpype
+import jpype.imports
+
+logging.getLogger().setLevel(logging.INFO)
+
+# point it to the jar file for the void generator
+# documentation: https://jpype.readthedocs.io/en/latest/
+current_dir = os.getcwd()
+jar_path = glob.glob(f"{current_dir}/src/void-generator/target/void-generator-0.7-*-uber.jar")[0]
+
+# Start the JVM with the JAR file
+if not jpype.isJVMStarted():
+    jpype.startJVM(classpath=[jar_path])
+
+# calling the java imports after starting the JVM
+from java.lang import System
+from picocli import CommandLine
+from swiss.sib.swissprot.servicedescription import Generate
+
+
+def run_generator(test_file_mode: bool = False, filepath: str = None, repository: str = None) -> None:
+    """
+    Generate a VOID file for a given repository (using the Jerwen Bollman VOID generator)
+    Reference: https://github.com/JervenBolleman/void-generator
+
+    Args:
+        test_file_mode: Whether to use test file mode
+        data_name: The name of the data (if test file mode is used)
+        repository: The repository URL
+    """
+    args = []
+    void_filename = None
+    if test_file_mode:
+        if not os.path.exists(filepath):
+            raise ValueError(f"The file {filepath} does not exist.")
+
+        filename = filepath.split("/")[-1].split(".")[0]
+        void_filename = f"/tmp/void-{filename}.ttl"
+        args += [
+            f"--from-test-file={filepath}",
+            f"--void-file={void_filename}",
+            "--iri-of-void=https://example.org/test/.well-known/void",
+            "--repository=https://example.org/sparql",
+            "--max-concurrency=200"
+        ]
+    else:     
+        if not repository:
+            raise ValueError("Repository URL must be provided when not in test file mode")
+            
+        # for SPARQL endpoint mode, extract domain from repository URL
+        extract_result = tldextract.extract(repository)
+        domain_name = extract_result.domain
+        
+        void_filename = f"/tmp/void-{domain_name}.ttl"
+        args += [
+            f"-r={repository}",
+            f"--void-file={void_filename}",
+            f"--iri-of-void=https://rdf.{domain_name}.org/.well-known/void",
+            "--max-concurrency=200"
+        ]
+
+    # http://journal.thobe.org/2013/02/jvms-and-kill-signals.html (Java exit code signals)
+    start_time = datetime.now()
+    logging.info(f"Void file generation started at {start_time}")
+    exit_code = CommandLine(Generate()).execute(args)
+    if exit_code == 0:
+        logging.info(f"Void file generated successfully, took time: {datetime.now() - start_time}")
+        System.exit(exit_code)
+        return void_filename
+
+    msg = f"Void file generation failed with exit code {exit_code}"
+    logging.error(msg)
+    raise Exception(msg)
+
+
+if __name__ == "__main__":
+    # run_generator(test_file_mode=True, filepath=f"{current_dir}/test/artifacts/data/tutorial.trig")
+    run_generator(test_file_mode=False, repository="https://data.gesis.org/gesiskg/sparql") # 00:12:56

@@ -1,0 +1,76 @@
+import uuid
+import shutil
+import tldextract
+from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+
+from src.generate_void import run_generator
+from src.helper_methods import check_sparql_endpoint
+from src.data_models import GenerateVoidRequest, GenerateShexRequest
+
+from src.shex_converter import extract_shex_from_void
+from src.shex_printer import dict_to_shex_str
+
+
+app = FastAPI()
+
+
+@app.post("/generate-void")
+def generate_void(request: GenerateVoidRequest):
+    """Generate a VOID file from an RDF file or a SPARQL endpoint"""
+    request_id = str(uuid.uuid4())
+    test_file_mode = request.test_file_mode
+
+    if test_file_mode:
+        if not request.file:
+            raise HTTPException(status_code=400, detail="No file uploaded. In test_file_mode, an RDF file must be provided.")
+        
+        data_filepath = f"/tmp/void_{request_id}_{request.file.filename}"
+        with open(data_filepath, "wb") as buffer:
+            shutil.copyfileobj(request.file.file, buffer)
+
+        void_filename = run_generator(test_file_mode=True, filepath=data_filepath)
+        os.remove(data_filepath)
+        return JSONResponse(
+            content={
+                "message": "VOID description generated from uploaded file",
+                "request_id": request_id,
+                "void_filepath": void_filename
+            }
+        )
+        
+    else:
+        if not request.endpoint_url:
+            raise HTTPException(status_code=400, detail="No endpoint URL provided. In endpoint mode, an endpoint URL must be provided.")
+        
+        if not check_sparql_endpoint(request.endpoint_url):
+            raise HTTPException(status_code=400, detail="Invalid SPARQL endpoint URL.")
+        
+        extract_result = tldextract.extract(request.endpoint_url)
+        domain_name = extract_result.domain
+        void_filename = run_generator(test_file_mode=False, repository=request.endpoint_url)
+
+        return JSONResponse(
+            content={
+                "message": "VOID description generated from uploaded endpoint",
+                "request_id": request_id,
+                "void_filepath": void_filename
+            }
+        )
+
+
+@app.post("/generate-shex")
+def generate_shex(request: GenerateShexRequest):
+    """Generate a ShEX file from a VOID file"""
+    void_filepath = request.void_filepath
+
+    class_property_dict, additional_information, namespaces_list = extract_shex_from_void(void_filepath)
+    shex_str = dict_to_shex_str(
+        class_property_dict, namespaces_list, with_prefixes=True, save_shex_to_file=False)
+
+    return JSONResponse(
+        content={
+            "message": "SHEx description generated from VOID file",
+            "shex_str": shex_str
+        }
+    )

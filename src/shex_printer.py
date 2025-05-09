@@ -2,6 +2,7 @@ import os
 import rdflib
 from datetime import datetime
 
+
 def extract_uri_components(uri_list: list[tuple[str, rdflib.term.URIRef]]) -> list[dict]:
     """
     Extract and count URI components from a list of URIs.
@@ -80,9 +81,12 @@ def dict_to_shex_str(cp_dict: dict, namespaces_list: list, with_prefixes: bool =
         shex_strings.append(class_str)
 
     final_answer = f"{namespaces_str}\n\n{''.join(shex_strings)}" if with_prefixes else f"{''.join(shex_strings)}"
+
+    # for local debugging
     if save_shex_to_file:
         current_dir = os.getcwd()
         datetime_str = str(datetime.now().strftime("%Y-%m-%dT%H-%M-%S"))
         with open(f"{current_dir}/test/artifacts/shex/shex_result_{datetime_str}.txt", "w") as f:
             f.write(final_answer)
+
     return final_answer
