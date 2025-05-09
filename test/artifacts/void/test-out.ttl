@@ -1,0 +1,156 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix : <http://www.w3.org/ns/sparql-service-description#> .
+@prefix void_ext: <http://ldf.fi/void-ext#> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://example.org/sparql> a :Service;
+  :defaultDataset <https://example.org/sparql#sparql-default-dataset>;
+  :endpoint <https://example.org/sparql>;
+  :resultFormat formats:SPARQL_Results_CSV, formats:SPARQL_Results_JSON, formats:N-Triples,
+    formats:RDF_XML, formats:SPARQL_Results_TSV, formats:Turtle, formats:SPARQL_Results_XML;
+  :supportedLanguage :SPARQL11Query;
+  :feature :UnionDefaultGraph, :BasicFederatedQuery;
+  :availableGraphs <https://example.org/test/.well-known/void#sparql-graph-collection> .
+
+<https://example.org/sparql#sparql-default-dataset> a :Dataset;
+  :defaultGraph <https://example.org/test/.well-known/void#sparql-default-graph>;
+  :namedGraph <file:/Users/hdsingh/experiments/rdf_/void-generator/src/test/resources/tutorial.trig> .
+
+<https://example.org/test/.well-known/void#sparql-default-graph> a :Graph;
+  void:triples "18"^^xsd:long;
+  void:distinctObjects "9"^^xsd:long;
+  void_ext:distinctLiterals "3"^^xsd:long;
+  void_ext:distinctIRIReferenceObjects "6"^^xsd:long;
+  void:distinctSubjects "7"^^xsd:long;
+  void_ext:distinctIRIReferenceSubjects "7"^^xsd:long .
+
+<https://example.org/test/.well-known/void#sparql-graph-collection> :namedGraph <file:/Users/hdsingh/experiments/rdf_/void-generator/src/test/resources/tutorial.trig> .
+
+<file:/Users/hdsingh/experiments/rdf_/void-generator/src/test/resources/tutorial.trig>
+  a :NamedGraph;
+  :name <file:/Users/hdsingh/experiments/rdf_/void-generator/src/test/resources/tutorial.trig>;
+  :graph <https://example.org/test/.well-known/void#_graph_tutorial.trig!86d7aba1> .
+
+<https://example.org/test/.well-known/void#_graph_tutorial.trig!86d7aba1> a :Graph;
+  void:triples "18"^^xsd:long;
+  void:classes "4"^^xsd:long;
+  void:classPartition <https://example.org/test/.well-known/void#tutorial.trig!9ef2c005!Apple>,
+    <https://example.org/test/.well-known/void#tutorial.trig!60286502!Fruit>, <https://example.org/test/.well-known/void#tutorial.trig!4284e73c!FruitTree>,
+    <https://example.org/test/.well-known/void#tutorial.trig!0fecbe1b!Pear>;
+  void:propertyPartition <https://example.org/test/.well-known/void#tutorial.trig!c74e2b73!type>,
+    <https://example.org/test/.well-known/void#tutorial.trig!0df7bcd6!color>, <https://example.org/test/.well-known/void#tutorial.trig!9b56f03b!grows_on>;
+  void:distinctObjects "3"^^xsd:long;
+  void_ext:distinctLiterals "3"^^xsd:long;
+  void:subset <https://example.org/test/.well-known/void#linkset_54187b22>, <https://example.org/test/.well-known/void#linkset_529cc5d2>,
+    <https://example.org/test/.well-known/void#linkset_7ba76676> .
+
+<https://example.org/test/.well-known/void#tutorial.trig!9ef2c005!Apple> a void:Dataset;
+  void:class <https://example.org/void-generator/test/schema#Apple>;
+  void:entities "3"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidtutorial.trig!8c610961!-Apple-color>,
+    <https://example.org/test/.well-known/voidtutorial.trig!30345ea6!-Apple-grows_on> .
+
+<https://example.org/test/.well-known/voidtutorial.trig!8c610961!-Apple-color> a void:Dataset;
+  void:property <https://example.org/void-generator/test/schema#color>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidtutorial.trig!0ec9b604!-color-string>;
+  void:triples "3"^^xsd:long .
+
+<https://example.org/test/.well-known/voidtutorial.trig!0ec9b604!-color-string> a
+    void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/voidtutorial.trig!30345ea6!-Apple-grows_on>
+  a void:Dataset;
+  void:property <https://example.org/void-generator/test/schema#grows_on>;
+  void:classPartition <https://example.org/test/.well-known/voidtutorial.trig!ed08b3a0!-Apple-grows_on-FruitTree>;
+  void:triples "2"^^xsd:long .
+
+<https://example.org/test/.well-known/voidtutorial.trig!ed08b3a0!-Apple-grows_on-FruitTree>
+  a void:Dataset;
+  void:class <https://example.org/void-generator/test/schema#FruitTree>;
+  void:triples "2"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_54187b22> a void:Linkset;
+  void:linkPredicate <https://example.org/void-generator/test/schema#grows_on>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#tutorial.trig!9ef2c005!Apple>;
+  void:objectsTarget <https://example.org/test/.well-known/void#tutorial.trig!4284e73c!FruitTree> .
+
+<https://example.org/test/.well-known/void#tutorial.trig!60286502!Fruit> a void:Dataset;
+  void:class <https://example.org/void-generator/test/schema#Fruit>;
+  void:entities "4"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidtutorial.trig!80112415!-Fruit-color>,
+    <https://example.org/test/.well-known/voidtutorial.trig!a9037a10!-Fruit-grows_on> .
+
+<https://example.org/test/.well-known/voidtutorial.trig!80112415!-Fruit-color> a void:Dataset;
+  void:property <https://example.org/void-generator/test/schema#color>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidtutorial.trig!0ec9b604!-color-string>;
+  void:triples "4"^^xsd:long .
+
+<https://example.org/test/.well-known/voidtutorial.trig!a9037a10!-Fruit-grows_on>
+  a void:Dataset;
+  void:property <https://example.org/void-generator/test/schema#grows_on>;
+  void:classPartition <https://example.org/test/.well-known/voidtutorial.trig!c5856e93!-Fruit-grows_on-FruitTree>;
+  void:triples "3"^^xsd:long .
+
+<https://example.org/test/.well-known/voidtutorial.trig!c5856e93!-Fruit-grows_on-FruitTree>
+  a void:Dataset;
+  void:class <https://example.org/void-generator/test/schema#FruitTree>;
+  void:triples "3"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_529cc5d2> a void:Linkset;
+  void:linkPredicate <https://example.org/void-generator/test/schema#grows_on>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#tutorial.trig!60286502!Fruit>;
+  void:objectsTarget <https://example.org/test/.well-known/void#tutorial.trig!4284e73c!FruitTree> .
+
+<https://example.org/test/.well-known/void#tutorial.trig!4284e73c!FruitTree> a void:Dataset;
+  void:class <https://example.org/void-generator/test/schema#FruitTree>;
+  void:entities "3"^^xsd:long .
+
+<https://example.org/test/.well-known/void#tutorial.trig!0fecbe1b!Pear> a void:Dataset;
+  void:class <https://example.org/void-generator/test/schema#Pear>;
+  void:entities "1"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidtutorial.trig!433afb70!-Pear-color>,
+    <https://example.org/test/.well-known/voidtutorial.trig!3eafdfb0!-Pear-grows_on> .
+
+<https://example.org/test/.well-known/voidtutorial.trig!433afb70!-Pear-color> a void:Dataset;
+  void:property <https://example.org/void-generator/test/schema#color>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidtutorial.trig!0ec9b604!-color-string>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/voidtutorial.trig!3eafdfb0!-Pear-grows_on> a
+    void:Dataset;
+  void:property <https://example.org/void-generator/test/schema#grows_on>;
+  void:classPartition <https://example.org/test/.well-known/voidtutorial.trig!03b0bad9!-Pear-grows_on-FruitTree>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/voidtutorial.trig!03b0bad9!-Pear-grows_on-FruitTree>
+  a void:Dataset;
+  void:class <https://example.org/void-generator/test/schema#FruitTree>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_7ba76676> a void:Linkset;
+  void:linkPredicate <https://example.org/void-generator/test/schema#grows_on>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#tutorial.trig!0fecbe1b!Pear>;
+  void:objectsTarget <https://example.org/test/.well-known/void#tutorial.trig!4284e73c!FruitTree> .
+
+<https://example.org/test/.well-known/void#tutorial.trig!c74e2b73!type> void:property
+    rdf:type;
+  void:triples "11"^^xsd:long;
+  void:distinctSubjects "7"^^xsd:long;
+  void:distinctObjects "4"^^xsd:long .
+
+<https://example.org/test/.well-known/void#tutorial.trig!0df7bcd6!color> void:property
+    <https://example.org/void-generator/test/schema#color>;
+  void:triples "4"^^xsd:long;
+  void:distinctSubjects "4"^^xsd:long;
+  void:distinctObjects "3"^^xsd:long .
+
+<https://example.org/test/.well-known/void#tutorial.trig!9b56f03b!grows_on> void:property
+    <https://example.org/void-generator/test/schema#grows_on>;
+  void:triples "3"^^xsd:long;
+  void:distinctSubjects "3"^^xsd:long;
+  void:distinctObjects "2"^^xsd:long .
