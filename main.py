@@ -1,8 +1,9 @@
 import uuid
 import shutil
+import logging
 import tldextract
-from fastapi import FastAPI
 from fastapi.responses import JSONResponse
+from fastapi import FastAPI, Depends, HTTPException
 
 from src.generate_void import run_generator
 from src.helper_methods import check_sparql_endpoint
