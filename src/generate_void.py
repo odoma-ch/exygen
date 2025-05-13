@@ -12,7 +12,8 @@ logging.getLogger().setLevel(logging.INFO)
 # point it to the jar file for the void generator
 # documentation: https://jpype.readthedocs.io/en/latest/
 current_dir = os.getcwd()
-jar_path = glob.glob(f"{current_dir}/src/void-generator/target/void-generator-0.7-*-uber.jar")[0]
+# commit hash: 62576f81d6a36a1e5da83e4cd560613153032666
+jar_path = glob.glob(f"{current_dir}/src/void-generator/target/void-generator-*-uber.jar")[0]
 
 # Start the JVM with the JAR file
 if not jpype.isJVMStarted():
@@ -80,5 +81,5 @@ def run_generator(test_file_mode: bool = False, filepath: str = None, repository
 
 
 if __name__ == "__main__":
-    # run_generator(test_file_mode=True, filepath=f"{current_dir}/test/artifacts/data/tutorial.trig")
-    run_generator(test_file_mode=False, repository="https://data.gesis.org/gesiskg/sparql") # 00:12:56
+    # print(run_generator(test_file_mode=True, filepath=f"{current_dir}/test/artifacts/data/tutorial.trig"))
+    print(run_generator(test_file_mode=False, repository="https://data.gesis.org/gesiskg/sparql")) # 00:12:56
