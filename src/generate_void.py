@@ -7,6 +7,9 @@ from datetime import datetime
 import jpype
 import jpype.imports
 
+import asyncio
+import concurrent.futures
+
 logging.getLogger().setLevel(logging.INFO)
 
 # point it to the jar file for the void generator
@@ -25,7 +28,7 @@ from picocli import CommandLine
 from swiss.sib.swissprot.servicedescription import Generate
 
 
-def run_generator(test_file_mode: bool = False, filepath: str = None, repository: str = None) -> None:
+async def run_generator(test_file_mode: bool = False, filepath: str = None, repository: str = None) -> None:
     """
     Generate a VOID file for a given repository (using the Jerwen Bollman VOID generator)
     Reference: https://github.com/JervenBolleman/void-generator
@@ -36,6 +39,7 @@ def run_generator(test_file_mode: bool = False, filepath: str = None, repository
         repository: The repository URL
     """
     args = []
+    loop = asyncio.get_event_loop()
     void_filename = None
     if test_file_mode:
         if not os.path.exists(filepath):
@@ -69,7 +73,8 @@ def run_generator(test_file_mode: bool = False, filepath: str = None, repository
     # http://journal.thobe.org/2013/02/jvms-and-kill-signals.html (Java exit code signals)
     start_time = datetime.now()
     logging.info(f"Void file generation started at {start_time}")
-    exit_code = CommandLine(Generate()).execute(args)
+    with concurrent.futures.ThreadPoolExecutor() as pool:
+        exit_code = await loop.run_in_executor(pool, lambda: CommandLine(Generate()).execute(args))
     if exit_code == 0:
         logging.info(f"Void file generated successfully, took time: {datetime.now() - start_time}")
         # System.exit(exit_code) # terminate the JVM and the main process, kills docker container
@@ -81,5 +86,6 @@ def run_generator(test_file_mode: bool = False, filepath: str = None, repository
 
 
 if __name__ == "__main__":
-    # print(run_generator(test_file_mode=True, filepath=f"{current_dir}/test/artifacts/data/tutorial.trig"))
-    print(run_generator(test_file_mode=False, repository="https://data.gesis.org/gesiskg/sparql")) # 00:12:56
+    result = asyncio.run(run_generator(test_file_mode=True, filepath=f"{current_dir}/test/artifacts/data/tutorial.trig"))
+    # result = asyncio.run(run_generator(test_file_mode=False, repository="https://data.gesis.org/gesiskg/sparql")) # 00:12:56
+    logging.info(f"result: {result}")

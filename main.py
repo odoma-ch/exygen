@@ -17,7 +17,7 @@ app = FastAPI()
 
 
 @app.post("/generate-void")
-def generate_void(request: GenerateVoidRequest):
+async def generate_void(request: GenerateVoidRequest):
     """Generate a VOID file from an RDF file or a SPARQL endpoint"""
     request_id = str(uuid.uuid4())
     test_file_mode = request.test_file_mode
@@ -30,7 +30,7 @@ def generate_void(request: GenerateVoidRequest):
         with open(data_filepath, "wb") as buffer:
             shutil.copyfileobj(request.file.file, buffer)
 
-        void_filename = run_generator(test_file_mode=True, filepath=data_filepath)
+        void_filename = await run_generator(test_file_mode=True, filepath=data_filepath)
         os.remove(data_filepath)
         return JSONResponse(
             content={
@@ -49,7 +49,7 @@ def generate_void(request: GenerateVoidRequest):
         
         extract_result = tldextract.extract(request.endpoint_url)
         domain_name = extract_result.domain
-        void_filename = run_generator(test_file_mode=False, repository=request.endpoint_url)
+        void_filename = await run_generator(test_file_mode=False, repository=request.endpoint_url)
 
         return JSONResponse(
             content={
@@ -61,7 +61,7 @@ def generate_void(request: GenerateVoidRequest):
 
 
 @app.post("/generate-shex")
-def generate_shex(request: GenerateShexRequest):
+async def generate_shex(request: GenerateShexRequest):
     """Generate a ShEX file from a VOID file"""
     void_filepath = request.void_filepath
 
