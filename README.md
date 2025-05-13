@@ -27,7 +27,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 ```bash
 docker build -t vs-generator .
-docker run -p 8000:8000 --env-file .env -v $(pwd)/data:/app/data vs-generator
+docker run --memory=12g --memory-swap=12g -p 8000:8000 --env-file .env -v $(pwd)/data:/app/data vs-generator
 ```
 
 ## Running Tests

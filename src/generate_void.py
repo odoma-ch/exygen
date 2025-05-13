@@ -71,7 +71,7 @@ def run_generator(test_file_mode: bool = False, filepath: str = None, repository
     exit_code = CommandLine(Generate()).execute(args)
     if exit_code == 0:
         logging.info(f"Void file generated successfully, took time: {datetime.now() - start_time}")
-        System.exit(exit_code)
+        # System.exit(exit_code) # terminate the JVM and the main process, kills docker container
         return void_filename
 
     msg = f"Void file generation failed with exit code {exit_code}"
