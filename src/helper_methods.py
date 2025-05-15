@@ -1,6 +1,8 @@
 import logging
 import requests
-from rdflib import Graph, ConjunctiveGraph, parser
+from datetime import datetime
+from rdflib import Graph, ConjunctiveGraph
+from rdflib.plugins.sparql import prepareQuery
 
 logging.getLogger().setLevel(logging.INFO)
 
@@ -96,7 +98,7 @@ def validate_sparql_query(query: str) -> bool:
         bool: True if the query is syntactically correct, False otherwise
     """
     try:
-        parser.parseQuery(query)
+        prepareQuery(query)
         return True
     except Exception as e:
         logging.error(f"Invalid SPARQL syntax: {e}")
