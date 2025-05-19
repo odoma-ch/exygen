@@ -8,3 +8,5 @@ python-dotenv==1.1.0
 pydantic==2.11.3
 fastapi==0.115.12
 uvicorn==0.34.2
+authlib==1.5.2
+cryptography==44.0.3

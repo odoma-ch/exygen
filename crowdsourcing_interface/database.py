@@ -30,7 +30,8 @@ def init_db():
                 id INT PRIMARY KEY AUTO_INCREMENT,
                 kg_endpoint TEXT NOT NULL,
                 nl_question TEXT NOT NULL,
-                sparql_query TEXT
+                sparql_query TEXT,
+                username TEXT
             )
         """)
         conn.commit()
@@ -40,14 +41,14 @@ def init_db():
         conn.close()
 
 
-def insert_submission(kg_endpoint: str, nl_question: str, sparql_query: Optional[str]):
+def insert_submission(kg_endpoint: str, nl_question: str, email: str, sparql_query: Optional[str]):
     """Inserts a new submission into the database."""
     conn = connect_db()
     try:
         cursor = conn.cursor()
         cursor.execute(
-            "INSERT INTO submissions (kg_endpoint, nl_question, sparql_query) VALUES (%s, %s, %s)",
-            (kg_endpoint, nl_question, sparql_query)
+            "INSERT INTO submissions (kg_endpoint, nl_question, username, sparql_query) VALUES (%s, %s, %s, %s)",
+            (kg_endpoint, nl_question, email, sparql_query)
         )
         conn.commit()
     finally:
@@ -60,7 +61,7 @@ def get_all_submissions() -> List[Dict]:
     conn = connect_db()
     try:
         cursor = conn.cursor(dictionary=True)
-        cursor.execute("SELECT id, kg_endpoint, nl_question, sparql_query FROM submissions")
+        cursor.execute("SELECT id, kg_endpoint, nl_question, sparql_query, username FROM submissions")
         return cursor.fetchall()
     finally:
         cursor.close()
@@ -85,7 +86,7 @@ def get_submissions_by_kg(kg_endpoint: str) -> List[Dict]:
     try:
         cursor = conn.cursor(dictionary=True)
         cursor.execute(
-            "SELECT id, kg_endpoint, nl_question, sparql_query FROM submissions WHERE kg_endpoint = %s",
+            "SELECT id, kg_endpoint, nl_question, sparql_query, username FROM submissions WHERE kg_endpoint = %s",
             (kg_endpoint,)
         )
         return cursor.fetchall()

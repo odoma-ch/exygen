@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href='https://fonts.googleapis.com/css?family=Outfit' rel='stylesheet'>
-    <title>KG Query System</title>
+    <title>SPARQL-NL Query Crowdsourcer</title>
     <style>
         :root {
             --primary: #3952a4;
@@ -39,6 +39,38 @@
             color: var(--white);
             padding: 20px 0;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-info img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+        }
+        
+        .logout-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            padding: 5px 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
         }
         
         h1 {
@@ -195,7 +227,7 @@
             margin-bottom: 15px;
         }
         
-        .submission         pre {
+        .submission pre {
             background-color: var(--light-gray);
             padding: 15px;
             border-radius: 5px;
@@ -244,6 +276,13 @@
                 margin-bottom: 5px;
                 border-radius: 5px;
             }
+            
+            .user-info {
+                position: static;
+                width: 100%;
+                justify-content: flex-end;
+                margin-bottom: 10px;
+            }
         }
 
         .response-message {
@@ -281,7 +320,13 @@
 <body>
     <header>
         <div class="container">
+            <br>
             <h1>Crowdsourcing SPARQL queries for knowledge graphs</h1>
+            <div class="user-info">
+                <img src="{{ user.avatar_url }}" alt="Profile">
+                <span>{{ user.login }}</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
         </div>
     </header>
     
@@ -495,6 +540,5 @@
             }
         }
     </script>
-</body>
 </body>
 </html>
