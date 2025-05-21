@@ -1,4 +1,3 @@
-
 import io
 import os
 import logging
@@ -14,10 +13,7 @@ import database
 import helper_methods
 
 app = FastAPI()
-app.add_middleware(
-    SessionMiddleware, 
-    secret_key=os.getenv("SESSION_SECRET_KEY")
-)
+app.add_middleware(SessionMiddleware, secret_key=os.getenv("SESSION_SECRET_KEY"))
 
 logging.getLogger().setLevel(logging.INFO)
 templates = Jinja2Templates(directory="templates")
@@ -75,8 +71,9 @@ async def login(request: Request):
     if request.query_params.get("github") == "true":
         redirect_uri = request.url_for("auth")
         return await oauth.github.authorize_redirect(
-            request, redirect_uri, prompt="consent", approval_prompt="force")
-    
+            request, redirect_uri, prompt="consent", approval_prompt="force"
+        )
+
     # Otherwise show the login page
     return templates.TemplateResponse("login.html", {"request": request})
 
@@ -89,16 +86,18 @@ async def auth(request: Request):
         resp = await oauth.github.get("https://api.github.com/user", token=token)
         user = resp.json()
 
-        emails_resp = await oauth.github.get("https://api.github.com/user/emails", token=token)
+        emails_resp = await oauth.github.get(
+            "https://api.github.com/user/emails", token=token
+        )
         emails = emails_resp.json()
-        
+
         # Find primary email
         primary_email = None
         for email in emails:
             if email.get("primary"):
                 primary_email = email.get("email")
                 break
-        
+
         user["email"] = primary_email if primary_email else user["login"]
         request.session["user"] = user
         return RedirectResponse(url="/")
@@ -119,17 +118,29 @@ async def submit_question(
     request: Request,
     kg_endpoint: str = Form(...),
     nl_question: str = Form(...),
-    user: dict = Depends(get_current_user)
+    user: dict = Depends(get_current_user),
 ):
     """Handles submission of NL question + KG endpoint (SPARQL optional/later)."""
     try:
 
         if not helper_methods.check_sparql_endpoint(kg_endpoint):
-            return JSONResponse({"status": "error", "message": "Invalid SPARQL endpoint"}, status_code=400)
+            return JSONResponse(
+                {"status": "error", "message": "Invalid SPARQL endpoint"},
+                status_code=400,
+            )
 
         database.insert_submission(
-            kg_endpoint=kg_endpoint, nl_question=nl_question, email=user["email"], sparql_query=None)
-        return JSONResponse({"status": "success", "message": "Natural language question submitted successfully"})
+            kg_endpoint=kg_endpoint,
+            nl_question=nl_question,
+            email=user["email"],
+            sparql_query=None,
+        )
+        return JSONResponse(
+            {
+                "status": "success",
+                "message": "Natural language question submitted successfully",
+            }
+        )
     except Exception as e:
         logging.info(f"Error submitting question: {e}")
         return JSONResponse({"status": "error", "message": str(e)}, status_code=500)
@@ -141,26 +152,39 @@ async def submit_query(
     kg_endpoint: str = Form(...),
     nl_question: str = Form(...),
     sparql_query: str = Form(...),
-    user: dict = Depends(get_current_user)
+    user: dict = Depends(get_current_user),
 ):
     """Handles submission of NL question + SPARQL query + KG endpoint."""
     try:
 
         if not helper_methods.check_sparql_endpoint(kg_endpoint):
-            return JSONResponse({"status": "error", "message": "Invalid SPARQL endpoint"}, status_code=500)
+            return JSONResponse(
+                {"status": "error", "message": "Invalid SPARQL endpoint"},
+                status_code=500,
+            )
         if not helper_methods.validate_sparql_query(sparql_query):
-            return JSONResponse({"status": "error", "message": "Invalid SPARQL query"}, status_code=500)
+            return JSONResponse(
+                {"status": "error", "message": "Invalid SPARQL query"}, status_code=500
+            )
 
         database.insert_submission(
-            kg_endpoint=kg_endpoint, nl_question=nl_question, email=user["email"], sparql_query=sparql_query)
-        return JSONResponse({"status": "success", "message": "SPARQL query submitted successfully"})
+            kg_endpoint=kg_endpoint,
+            nl_question=nl_question,
+            email=user["email"],
+            sparql_query=sparql_query,
+        )
+        return JSONResponse(
+            {"status": "success", "message": "SPARQL query submitted successfully"}
+        )
     except Exception as e:
         logging.info(f"Error submitting query: {e}")
         return JSONResponse({"status": "error", "message": str(e)}, status_code=500)
 
 
 @app.get("/list")
-async def list_kglite_endpoints(request: Request, user: dict = Depends(get_current_user)):
+async def list_kglite_endpoints(
+    request: Request, user: dict = Depends(get_current_user)
+):
     """Lists unique KG endpoints with submissions."""
     kg_endpoints = database.get_unique_kg_endpoints()
     return templates.TemplateResponse(
@@ -169,40 +193,59 @@ async def list_kglite_endpoints(request: Request, user: dict = Depends(get_curre
 
 
 @app.get("/list/{kg_endpoint:path}")
-async def list_submissions_for_kg(request: Request, kg_endpoint: str, user: dict = Depends(get_current_user)):
+async def list_submissions_for_kg(
+    request: Request, kg_endpoint: str, user: dict = Depends(get_current_user)
+):
     """Lists all submissions for a specific KG endpoint."""
     submissions = database.get_submissions_by_kg(kg_endpoint)
-    return JSONResponse(content=submissions)
+    return templates.TemplateResponse(
+        "submissions.html",
+        {
+            "request": request,
+            "user": user,
+            "submissions": submissions,
+            "endpoint": kg_endpoint,
+        },
+    )
 
 
-@app.get("/export")
-async def export_submissions_rdf(request: Request, user: dict = Depends(get_current_user)):
+@app.get("/export", include_in_schema=False)
+async def export_submissions_rdf(
+    request: Request, user: dict = Depends(get_current_user)
+):
     """Exports all submissions as RDF (Turtle format)."""
     all_submissions = database.get_all_submissions()
 
-    graph = Graph()
-    # bind the namespace to the graph
-    graph.bind("qkl", QKL)
+    # create the content of the rdf file in a specified format
+    # reference: https://github.com/sib-swiss/sparql-examples
+    rdf_content = """
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix qkl: <http://example.org/question-kg-linker/> .
+"""
 
     for sub in all_submissions:
-        # Create a unique URI for each submission using its ID
-        submission_uri = QKL[f"submission_{sub['id']}"]
+        submission_id = sub["id"]
+        comment = (
+            "SPARQL - Natural language question pair"
+            if sub["sparql_query"]
+            else "Natural Language Question"
+        )
 
-        # Add triples
-        graph.add((submission_uri, QKL.targetsKG, URIRef(sub['kg_endpoint'])))
-        graph.add((submission_uri, QKL.nlQuestion, Literal(sub['nl_question'])))
+        rdf_content += f"""qkl:{submission_id} .
+\ta sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+\trdfs:comment "{comment}" ;
+\tsh:prefixes _:sparql_examples_prefixes ;
+"""
 
-        if sub['sparql_query']: # Only add SPARQL triple if it exists
-            graph.add((submission_uri, QKL.sparqlQuery, Literal(sub['sparql_query'])))
+        if sub["sparql_query"]:
+            rdf_content += f'\tsh:select """{helper_methods.escape_string(sub["sparql_query"])}""" ;\n'
 
-    # Serialize the graph to Turtle format
-    rdf_data = graph.serialize(format="turtle")
+        rdf_content += f'\tschema:target <{sub["kg_endpoint"]}> ;\n'
+        rdf_content += (
+            f'\tqkl:nlQuestion "{helper_methods.escape_string(sub["nl_question"])}" ;\n'
+        )
+        rdf_content += ".\n\n"
 
-    # Return as a response with the correct media type
-    # Use io.BytesIO to wrap the string if serialize returns bytes, or handle accordingly
-    if isinstance(rdf_data, str):
-         rdf_data_bytes = rdf_data.encode("utf-8")
-    else:
-         rdf_data_bytes = rdf_data
-
-    return Response(content=rdf_data_bytes, media_type="text/turtle")
+    return Response(content=rdf_content.encode("utf-8"), media_type="text/turtle")

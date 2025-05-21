@@ -390,15 +390,16 @@
                 <ul class="kg-list" id="kg-endpoints-list">
                     {% if kg_endpoints %}
                         {% for endpoint in kg_endpoints %}
-                            <li><a href="/list/{{ endpoint | urlencode }}">{{ endpoint }}</a></li>
+                            <li><a href="/list/{{ endpoint | urlencode }}"><strong>{{ endpoint }}</strong></a></li>
                         {% endfor %}
                     {% else %}
                         <li>No endpoints available yet</li>
                     {% endif %}
                 </ul>
-                <div class="navigation">
+                <!-- TODO: Add export button back in -->
+                <!-- <div class="navigation">
                     <a href="/export" class="export-btn">Export All Submissions (RDF Turtle)</a>
-                </div>
+                </div> -->
             </div>
         </div>
     </div>

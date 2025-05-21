@@ -50,3 +50,10 @@ def check_sparql_endpoint(endpoint_uri: str) -> bool:
     except requests.exceptions.RequestException as e:
         logging.error(f"Cannot access SPARQL endpoint: {e}")
         return False
+
+
+def escape_string(text: str) -> str:
+    """Escape special characters in strings for Turtle format"""
+    if not text:
+        return ""
+    return text.replace('"', '\\"').replace('\\', '\\\\').replace('\n', '\\n')
