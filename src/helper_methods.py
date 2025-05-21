@@ -1,3 +1,4 @@
+import rdflib
 import logging
 import requests
 from datetime import datetime
@@ -132,3 +133,79 @@ def check_sparql_endpoint(endpoint_uri: str) -> bool:
     except requests.exceptions.RequestException as e:
         logging.error(f"Cannot access SPARQL endpoint: {e}")
         return False
+
+
+def check_endpoint_type(endpoint_uri: str) -> bool:
+    """
+    Check if the SPARQL endpoint is Qlever, Virtuoso or SPARQL (by default)
+
+    Args:
+        endpoint_uri (str): The URI of the SPARQL endpoint.
+
+    Returns:
+        bool: True if the endpoint is accessible, False otherwise.
+    """
+
+    endpoint_type = None
+    try:
+        g = rdflib.Graph()
+        query = g.query(
+            f"""
+            PREFIX ql: <http://qlever.cs.uni-freiburg.de/ql#>
+
+            SELECT *
+            WHERE {{
+            SERVICE <{endpoint_uri}> {{
+                ?s ?p ?o .
+                OPTIONAL {{ ?text ql:contains-word "test" }} 
+            }}
+            }}
+            LIMIT 1
+            """
+        )
+        result = list(query)
+        endpoint_type = "qlever"
+    except Exception as e:
+        logging.error(f"QLever query test failed: {e}")
+
+    # reference: https://stackoverflow.com/questions/18602243/sparql-calculating-the-difference-between-two-date
+    virtuoso_queries = [
+        """
+        SELECT ?s ?o 
+        WHERE { 
+            ?s ?p ?o . 
+            ?o bif:contains "test" . 
+        } 
+        LIMIT 1
+        """,
+        """
+        SELECT ?s (bif:datediff("day", ?o, now()) as ?diff)
+        WHERE { 
+            ?s ?p ?o . 
+            FILTER(DATATYPE(?o) = xsd:dateTime)
+        } 
+        LIMIT 1
+        """
+    ]
+    virtuoso_results = []
+    for i, query in enumerate(virtuoso_queries):
+        try:
+            response = requests.get(
+                endpoint_uri,
+                params={"query": query},
+                timeout=30,
+                headers={"Accept": "application/sparql-results+json"},
+            )
+            virtuoso_results.append(response.status_code == 200)
+        except Exception as e:
+            virtuoso_results.append(False)
+            logging.error(f"Virtuoso query {i+1} failed: {e}")
+
+    all_virtuoso_queries_passed = all(virtuoso_results)
+    if all_virtuoso_queries_passed:
+        endpoint_type = "virtuoso"
+
+    # if the endpoint fails the header and query syntax check, it is not Qlever
+    if endpoint_type is None:
+        return "sparql"
+    return endpoint_type
