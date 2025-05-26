@@ -28,12 +28,27 @@
     --repository="https://example.org/sparql"
     ```
 
+- Add debug JAR flags before the command:
+```
+-Dorg.slf4j.simpleLogger.defaultLogLevel=debug \
+-Dorg.slf4j.simpleLogger.showDateTime=true \
+-Dorg.slf4j.simpleLogger.log.org.apache=info \
+```
+
+For example an example query for debugging could be:
+
     ```
-    java -jar target/void-generator-*-uber.jar -r https://data.gesis.org/gesiskg/sparql \
-    --void-file void-gesis.ttl \
-    --iri-of-void 'https://rdf.gesis.org/.well-known/void#' \
+    java -Dorg.slf4j.simpleLogger.defaultLogLevel=debug \
+    -Dorg.slf4j.simpleLogger.showDateTime=true \
+    -Dorg.slf4j.simpleLogger.log.org.apache=info \
+    -jar target/void-generator-*-uber.jar \
+    -r https://bso.swissartresearch.net/sparql \
+    --optimize-for 'qlever' \
+    --void-file /tmp/void-sbo.ttl \
+    --iri-of-void 'https://rdf.oc-meta.org/.well-known/void#' \
     --max-concurrency 200
-    ```
+    ``` (appending `> app.log 2>&1` this as suffix would add logs to the app.log file.)
+
 - To install JPype: `uv pip install JPype1`
 - Also important link for measuring the availibility for libraries: `https://rsewiki.liacs.nl/calling_java_from_python#jcc`
 - PySHeX example (for testing shex against real world triples): `https://github.com/hsolbrig/PyShEx/blob/master/notebooks/school_example.ipynb`

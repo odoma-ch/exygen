@@ -10,6 +10,8 @@ import jpype.imports
 import asyncio
 import concurrent.futures
 
+from src.helper_methods import check_endpoint_type
+
 logging.getLogger().setLevel(logging.INFO)
 
 # point it to the jar file for the void generator
@@ -61,12 +63,17 @@ async def run_generator(test_file_mode: bool = False, filepath: str = None, repo
         # for SPARQL endpoint mode, extract domain from repository URL
         extract_result = tldextract.extract(repository)
         domain_name = extract_result.domain
-        
-        void_filename = f"/tmp/void-{domain_name}.ttl"
+        logging.info(f"Domain name: {domain_name}")
+        endpoint_type = check_endpoint_type(repository)
+        logging.info(f"Endpoint type: {endpoint_type}")
+
+        datetime_str = str(datetime.now().strftime("%Y-%m-%dT%H-%M-%S"))
+        void_filename = f"/tmp/void_{datetime_str}_{domain_name}.ttl"
         args += [
             f"-r={repository}",
             f"--void-file={void_filename}",
             f"--iri-of-void=https://rdf.{domain_name}.org/.well-known/void",
+            f"--optimize-for='{endpoint_type}'",
             "--max-concurrency=200"
         ]
 
