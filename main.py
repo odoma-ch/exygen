@@ -49,7 +49,12 @@ async def generate_void(request: GenerateVoidRequest):
         
         extract_result = tldextract.extract(request.endpoint_url)
         domain_name = extract_result.domain
-        void_filename = await run_generator(test_file_mode=False, repository=request.endpoint_url)
+
+        select_topk_graphs = request.select_topk_graphs
+        topk = request.topk
+
+        void_filename = await run_generator(
+            test_file_mode=False, repository=request.endpoint_url, select_topk_graphs=select_topk_graphs, topk=topk)
 
         return JSONResponse(
             content={

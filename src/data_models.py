@@ -8,6 +8,8 @@ class GenerateVoidRequest(BaseModel):
     file: Optional[UploadFile] = File(None)
     endpoint_url: Optional[str] = Form(None)
     test_file_mode: bool = Form(False)
+    select_topk_graphs: Optional[bool] = Form(False)
+    topk: Optional[int] = Form(10)
 
 
 class GenerateShexRequest(BaseModel):

@@ -26,3 +26,28 @@ WHERE {
   }
 }
 """
+
+
+SPARQL_QUERY_TO_GET_CITIES_AND_COUNTRIES = """
+SELECT DISTINCT ?city ?cityLabel ?country ?countryLabel
+WHERE {
+  {
+    ?city rdf:type dbo:City .
+  } UNION {
+    ?city rdf:type dbo:Settlement .
+  } UNION {
+    ?city rdf:type dbo:Town .
+  }
+
+  ?city dbo:country ?country .
+
+  ?city rdfs:label ?cityLabel .
+  ?country rdfs:label ?countryLabel .
+
+  FILTER(LANG(?cityLabel) = "en")
+  FILTER(LANG(?countryLabel) = "en")
+
+  ?country rdf:type dbo:Country .
+}
+ORDER BY ?countryLabel ?cityLabel
+"""

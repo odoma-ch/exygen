@@ -10,7 +10,7 @@ import jpype.imports
 import asyncio
 import concurrent.futures
 
-from src.helper_methods import check_endpoint_type
+from src.helper_methods import check_endpoint_type, get_topk_graphs
 
 logging.getLogger().setLevel(logging.INFO)
 
@@ -30,7 +30,7 @@ from picocli import CommandLine
 from swiss.sib.swissprot.servicedescription import Generate
 
 
-async def run_generator(test_file_mode: bool = False, filepath: str = None, repository: str = None) -> None:
+async def run_generator(test_file_mode: bool = False, filepath: str = None, repository: str = None, select_topk_graphs: bool = False, topk: int = 10) -> None:
     """
     Generate a VOID file for a given repository (using the Jerwen Bollman VOID generator)
     Reference: https://github.com/JervenBolleman/void-generator
@@ -39,6 +39,8 @@ async def run_generator(test_file_mode: bool = False, filepath: str = None, repo
         test_file_mode: Whether to use test file mode
         data_name: The name of the data (if test file mode is used)
         repository: The repository URL
+        select_topk_graphs: Whether to select the top-k graphs for void generation
+        topk: The number of top-k (sub)-graphs to select
     """
     args = []
     loop = asyncio.get_event_loop()
@@ -77,9 +79,17 @@ async def run_generator(test_file_mode: bool = False, filepath: str = None, repo
             "--max-concurrency=200"
         ]
 
+        if select_topk_graphs:
+            topk_graphs = get_topk_graphs(repository, topk)
+            
+            logging.info(f"Top-k graphs selected for void generation: {topk_graphs}")
+            args += [
+                f"--graphs='{','.join(topk_graphs)}'"
+            ]
+
     # http://journal.thobe.org/2013/02/jvms-and-kill-signals.html (Java exit code signals)
     start_time = datetime.now()
-    logging.info(f"Void file generation started at {start_time}")
+    logging.info(f"Void file generation started at {start_time} with selected_topk_graphs: {select_topk_graphs}")
     with concurrent.futures.ThreadPoolExecutor() as pool:
         exit_code = await loop.run_in_executor(pool, lambda: CommandLine(Generate()).execute(args))
     if exit_code == 0:
@@ -93,6 +103,7 @@ async def run_generator(test_file_mode: bool = False, filepath: str = None, repo
 
 
 if __name__ == "__main__":
-    result = asyncio.run(run_generator(test_file_mode=True, filepath=f"{current_dir}/test/artifacts/data/tutorial.trig"))
+    # result = asyncio.run(run_generator(test_file_mode=True, filepath=f"{current_dir}/test/artifacts/data/tutorial.trig"))
     # result = asyncio.run(run_generator(test_file_mode=False, repository="https://data.gesis.org/gesiskg/sparql")) # 00:12:56
+    result = asyncio.run(run_generator(test_file_mode=False, repository="https://bso.swissartresearch.net/sparql", select_topk_graphs=True, topk=20))
     logging.info(f"result: {result}")

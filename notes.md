@@ -1,7 +1,9 @@
 
-## Notes on installing on getting new RDF data dumps, running the `void-generator` library, testing
+## Notes on installing on getting new RDF data dumps, running the `void-generator` library and testing
 
-- Tool to get some small Wikidata dumps to play around: `https://wdumps.toolforge.org/dumps`
+- Tool to get some small Wikidata dumps to play around: `https://wdumps.toolforge.org/dumps` 
+    - Wdumps works although it takes quite long time and building interface 
+    - or if you want to use DBPedia use the query in `https://dbpedia.org/sparql` (to test) and then use the following script to run and download it as an RDF.
 - Different linked data formats: https://medium.com/wallscope/understanding-linked-data-formats-rdf-xml-vs-turtle-vs-n-triples-eb931dbe9827
 - Install maven: (https://maven.apache.org/install.html)
     - on mac, take the following steps:

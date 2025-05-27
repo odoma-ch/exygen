@@ -2,8 +2,9 @@ import rdflib
 import logging
 import requests
 from datetime import datetime
-from rdflib import Graph, ConjunctiveGraph
 from rdflib.plugins.sparql import prepareQuery
+from SPARQLWrapper import SPARQLWrapper, TURTLE, XML
+from rdflib import Graph, ConjunctiveGraph, Namespace, URIRef, Literal
 
 logging.getLogger().setLevel(logging.INFO)
 
@@ -209,3 +210,68 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
     if endpoint_type is None:
         return "sparql"
     return endpoint_type
+
+
+def get_topk_graphs(endpoint_uri: str, topk: int = 10) -> list[str]:
+    """
+    Get the topk graphs from the SPARQL endpoint
+
+    Args:
+        endpoint_uri (str): The URI of the SPARQL endpoint.
+        topk (int): The number of graphs to return.
+
+    Returns:
+        list[str]: The list of topk graphs.
+    """
+    test_query = f"""
+    SELECT ?graph (COUNT(*) as ?tripletCount)
+    WHERE {{ 
+        GRAPH ?graph {{
+            ?subject ?predicate ?object .
+        }}
+    }} 
+    GROUP BY ?graph
+    ORDER BY DESC(?tripletCount)
+    LIMIT {topk}
+    """
+    response = requests.get(
+        endpoint_uri,
+        params={"query": test_query, "format": "json"},
+        headers={"Accept": "application/sparql-results+json"},
+    )
+    result_bindings = response.json()["results"]["bindings"]
+    if len(result_bindings) == 0:
+        logging.error("No graphs found in the SPARQL endpoint")
+        return []
+    
+    graph_uris_with_count = [
+        (_["graph"]["value"], int(_["tripletCount"]["value"])) for _ in response.json()["results"]["bindings"]]
+    logging.info(f"Found {sum([_[1] for _ in graph_uris_with_count])} triplets for {topk} graphs")
+    return [graph_uri for graph_uri, _ in graph_uris_with_count]
+
+
+def make_test_dbpedia_dump(endpoint_uri: str, sparql_query: str, filename: str):
+    """
+    Make a test DBpedia turtle dump from the SPARQL endpoint
+
+    Args:
+        endpoint_uri (str): The URI of the SPARQL endpoint.
+    """
+    if format_type not in ["turtle"]:
+        raise ValueError("Format type must be either turtle as it is suported only downstream")
+
+    sparql = SPARQLWrapper(endpoint_uri)
+    sparql.setQuery(sparql_query)
+    sparql.setReturnFormat(TURTLE)
+
+    results = sparql.query().convert()
+    # check if the query is more than 1000 characters
+    if len(results) > 1000:
+        logging.info(f"Query completed. Found {len(results)} results.")
+    else:
+        logging.error("Potential issue with the query, size returned might be too small.")
+
+    logging.info(f"Created RDF graph with {len(g)} triples.")
+    with open(filename, "w", encoding="utf-8") as f:
+        f.write(results.decode("utf-8"))
+    logging.info(f"RDF graph saved to {filename}")
