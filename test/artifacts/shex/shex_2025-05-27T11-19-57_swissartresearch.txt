@@ -1,0 +1,524 @@
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX : <http://www.w3.org/ns/sparql-service-description#>
+PREFIX void_ext: <http://ldf.fi/void-ext#>
+PREFIX formats: <http://www.w3.org/ns/formats/>
+PREFIX pav: <http://purl.org/pav/>
+PREFIX wo: <http://www.w3.org/ns/oa#>
+PREFIX bv: <http://www.bigdata.com/rdf/geospatial/literals/v1#>
+PREFIX ww: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX sr: <http://schema.swissartresearch.net/ontology/rds#>
+PREFIX cidoc-crmC: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX forthIC: <http://www.ics.forth.gr/isl/CRMdig/>
+PREFIX iflastandardsNFFF: <http://iflastandards.info/ns/fr/frbr/frbroo/>
+PREFIX swissartresearchS: <https://platform.swissartresearch.net/search/>
+PREFIX researchspaceO: <http://www.researchspace.org/ontology/>
+PREFIX linkedNT: <https://linked.art/ns/terms/>
+PREFIX purlDT: <http://purl.org/dc/terms/>
+PREFIX cidoc-crmCC: <http://www.cidoc-crm.org/cidoc-crm/CRMsci/>
+PREFIX purlDE1: <http://purl.org/dc/elements/1.1/>
+PREFIX adminD: <https://ld.geo.admin.ch/def/>
+PREFIX geonames: <http://www.geonames.org/>
+
+        
+cidoc-crmC:E12_Production {
+    a [ cidoc-crmC:E12_Production ]* ;
+    a . + ;
+    cidoc-crmC:P14_carried_out_by (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P32_used_general_technique (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* ;
+    cidoc-crmC:P67i_is_referred_to_by (@cidoc-crmC:E73_Information_Object OR IRI)* ;
+    cidoc-crmC:P7_took_place_at (@cidoc-crmC:E53_Place OR IRI)* ;
+    cidoc-crmC:P33_used_specific_technique (@cidoc-crmC:E29_Design_or_Procedure OR @cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P9_consists_of (@iflastandardsNFFF:F30_Publication_Event OR @cidoc-crmC:E11_Modification OR IRI)* 
+}
+                
+cidoc-crmC:E39_Actor {
+    a [ cidoc-crmC:E39_Actor ]* ;
+    a . + ;
+    cidoc-crmC:P100i_died_in (@cidoc-crmC:E69_Death OR IRI)* ;
+    cidoc-crmC:P1_is_identified_by (@cidoc-crmC:E33_Linguistic_Object OR @cidoc-crmC:E41_Appellation OR IRI)* ;
+    cidoc-crmC:P98i_was_born (@cidoc-crmC:E67_Birth OR IRI)* ;
+    forthIC:L54_is_same-as (@cidoc-crmC:E53_Place OR IRI)* ;
+    rdfs:label (rdf:langString OR xsd:string OR IRI)* 
+}
+                
+cidoc-crmC:E55_Type {
+    a [ cidoc-crmC:E55_Type ]* ;
+    a . + ;
+    forthIC:L54_is_same-as (@cidoc-crmC:E53_Place OR @cidoc-crmC:E57_Material OR IRI)* ;
+    rdfs:label (rdf:langString OR xsd:string OR IRI)* ;
+    cidoc-crmC:P3_has_note xsd:string* 
+}
+                
+cidoc-crmC:E52_Time-Span {
+    a [ cidoc-crmC:E52_Time-Span ]* ;
+    a . + ;
+    cidoc-crmC:P82a_begin_of_the_begin (xsd:date OR xsd:string OR IRI)* ;
+    cidoc-crmC:P82b_end_of_the_end (xsd:date OR xsd:string OR IRI)* ;
+    rdfs:label xsd:string* ;
+    cidoc-crmC:P82_at_some_time_within (xsd:dateTime OR xsd:gYear OR xsd:date OR IRI)* 
+}
+                
+cidoc-crmC:E73_Information_Object {
+    a [ cidoc-crmC:E73_Information_Object ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E53_Place {
+    a [ cidoc-crmC:E53_Place ]* ;
+    a . + ;
+    cidoc-crmC:P1_is_identified_by (@cidoc-crmC:E33_Linguistic_Object OR @cidoc-crmC:E41_Appellation OR IRI)* ;
+    cidoc-crmC:P3_has_note xsd:string* ;
+    forthIC:L54_is_same-as (@cidoc-crmC:E39_Actor OR @cidoc-crmC:E55_Type OR IRI)* ;
+    rdfs:label xsd:string* ;
+    cidoc-crmC:P168_place_is_defined_by (bv:lat-lon OR geo:wktLiteral OR ww:altitude OR ww:lat OR ww:long OR swissartresearch:_34c66cc3 OR swissartresearch:_408bb8dc OR swissartresearch:_5a599e02 OR swissartresearch:_b1ffacc3 OR IRI)* 
+}
+                
+cidoc-crmC:E13_Attribute_Assignment {
+    a [ cidoc-crmC:E13_Attribute_Assignment ]* ;
+    a . + ;
+    cidoc-crmC:P140_assigned_attribute_to (@cidoc-crmC:E22_Human-Made_Object OR @cidoc-crmC:E65_Creation OR @cidoc-crmC:E36_Visual_Item OR @forthIC:D1_Digital_Object OR @forthIC:D35_Area OR @researchspaceO:EX_Digital_Image_Region OR IRI)* ;
+    cidoc-crmC:P141_assigned (@cidoc-crmC:E57_Material OR @iflastandardsNFFF:F24_Publication_Expression OR @cidoc-crmC:E52_Time-Span OR @cidoc-crmC:E52_Type OR @cidoc-crmC:E73_Information_Object OR IRI)* ;
+    cidoc-crmC:P3_has_note xsd:string* ;
+    cidoc-crmC:P177_assigned_property_of_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdfs:label (xsd:string OR rdf:langString OR IRI)* ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* ;
+    rdf:value xsd:float* ;
+    cidoc-crmC:P1_is_identified_by (@cidoc-crmC:E42_Identifier OR IRI)* ;
+    cidoc-crmC:P14_carried_out_by (@cidoc-crmC:E39_Actor OR IRI)* ;
+    wo:body (@cidoc-crmC:E73_Information_Object OR IRI)* ;
+    wo:target (@cidoc-crmC:E36_Visual_Item OR @forthIC:D1_Digital_Object OR @forthIC:D35_Area OR @researchspaceO:EX_Digital_Image_Region OR IRI)* 
+}
+                
+cidoc-crmC:E22_Human-Made_Object {
+    a [ cidoc-crmC:E22_Human-Made_Object ]* ;
+    a . + ;
+    cidoc-crmC:P108i_was_produced_by (@cidoc-crmC:E12_Production OR IRI)* ;
+    cidoc-crmC:P109_has_current_or_former_curator (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P128_carries (@cidoc-crmC:E36_Visual_Item OR @iflastandardsNFFF:F22_Self-Contained_Expression OR @cidoc-crmC:E34_Inscription OR IRI)* ;
+    cidoc-crmC:P129i_is_subject_of (@cidoc-crmC:E73_Information_Object OR @forthIC:D1_Digital_Object OR IRI)* ;
+    cidoc-crmC:P1_is_identified_by (xsd:string OR @cidoc-crmC:E42_Identifier OR IRI)* ;
+    cidoc-crmC:P24i_changed_ownership_through (@cidoc-crmC:E8_Acquisition OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P43_has_dimension (@cidoc-crmC:E54_Dimension OR IRI)* ;
+    cidoc-crmC:P45_consists_of (@cidoc-crmC:E57_Material OR IRI)* ;
+    cidoc-crmC:P70i_is_documented_in (@cidoc-crmC:E31_Document OR IRI)* ;
+    forthIC:L1i_was_digitized_by (@forthIC:D2_Digitization_Process OR IRI)* ;
+    rdfs:label xsd:string* ;
+    cidoc-crmC:P102_has_title (@cidoc-crmC:E35_Title OR IRI)* ;
+    cidoc-crmC:P3_has_note xsd:string* ;
+    cidoc-crmC:P46_is_composed_of (@cidoc-crmC:E24_Physical_Human-Made_Thing OR IRI)* 
+}
+                
+cidoc-crmC:E57_Material {
+    a [ cidoc-crmC:E57_Material ]* ;
+    a . + ;
+    forthIC:L54_is_same-as (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E36_Visual_Item {
+    a [ cidoc-crmC:E36_Visual_Item ]* ;
+    a . + ;
+    cidoc-crmC:P138_represents (@cidoc-crmC:E39_Actor OR @cidoc-crmC:E53_Place OR @cidoc-crmC:E55_Type OR @cidoc-crmC:E7_Activity OR IRI)* ;
+    cidoc-crmC:P1_is_identified_by (@cidoc-crmC:E33_Linguistic_Object OR @cidoc-crmC:E41_Appellation OR @cidoc-crmC:E41_E33_Linguistic_Appellation OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P94i_was_created_by (@cidoc-crmC:E65_Creation OR IRI)* ;
+    linkedNT:digitally_shown_by (@forthIC:D1_Digital_Object OR IRI)* ;
+    cidoc-crmC:P43_has_dimension (@cidoc-crmC:E54_Dimension OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+forthIC:D1_Digital_Object {
+    a [ forthIC:D1_Digital_Object ]* ;
+    a . + ;
+    dc:format xsd:string* ;
+    dcterms:conformsTo (@cidoc-crmC:E73_Information_Object OR IRI)* ;
+    cidoc-crmC:P1_is_identified_by (@cidoc-crmC:E42_Identifier OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P43_has_dimension (@cidoc-crmC:E54_Dimension OR IRI)* ;
+    linkedNT:digitally_available_via (@linkedNT:DigitalService OR IRI)* ;
+    linkedNT:access_point (@cidoc-crmC:E42_Identifier OR IRI)* 
+}
+                
+cidoc-crmC:E8_Acquisition {
+    a [ cidoc-crmC:E8_Acquisition ]* ;
+    a . + ;
+    cidoc-crmC:P23_transferred_title_from (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P22_transferred_title_to (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* ;
+    cidoc-crmC:P3_has_note xsd:string* 
+}
+                
+cidoc-crmC:E54_Dimension {
+    a [ cidoc-crmC:E54_Dimension ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P90_has_value xsd:string* ;
+    cidoc-crmC:P91_has_unit (@cidoc-crmC:E58_Measurement_Unit OR IRI)* ;
+    rdfs:comment rdf:langString* ;
+    rdfs:label (xsd:string OR rdf:langString OR IRI)* 
+}
+                
+cidoc-crmC:E31_Document {
+    a [ cidoc-crmC:E31_Document ]* ;
+    a . + ;
+    cidoc-crmC:P94i_was_created_by (@cidoc-crmC:E65_Creation OR IRI)* ;
+    cidoc-crmC:P3_has_note xsd:string* 
+}
+                
+forthIC:D2_Digitization_Process {
+    a [ forthIC:D2_Digitization_Process ]* ;
+    a . + ;
+    forthIC:L11_had_output (@forthIC:D1_Digital_Object OR IRI)* 
+}
+                
+cidoc-crmC:E65_Creation {
+    a [ cidoc-crmC:E65_Creation ]* ;
+    a . + ;
+    cidoc-crmC:P14_carried_out_by (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* 
+}
+                
+cidoc-crmC:E33_Linguistic_Object {
+    a [ cidoc-crmC:E33_Linguistic_Object ]* ;
+    a . + ;
+    cidoc-crmC:P106_is_composed_of (@cidoc-crmC:E41_Appellation OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P70i_is_documented_in (@cidoc-crmC:E31_Document OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E41_Appellation {
+    a [ cidoc-crmC:E41_Appellation ]* ;
+    a . + ;
+    cidoc-crmC:P106_is_composed_of (@cidoc-crmC:E33_Linguistic_Object OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P70i_is_documented_in (@cidoc-crmC:E31_Document OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E7_Activity {
+    a [ cidoc-crmC:E7_Activity ]* ;
+    a . + ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E69_Death {
+    a [ cidoc-crmC:E69_Death ]* ;
+    a . + ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* 
+}
+                
+cidoc-crmC:E67_Birth {
+    a [ cidoc-crmC:E67_Birth ]* ;
+    a . + ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* 
+}
+                
+cidoc-crmC:E42_Identifier {
+    a [ cidoc-crmC:E42_Identifier ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E58_Measurement_Unit {
+    a [ cidoc-crmC:E58_Measurement_Unit ]* ;
+    a . + ;
+    rdfs:label (rdf:langString OR xsd:string OR IRI)* 
+}
+                
+linkedNT:DigitalService {
+    a [ linkedNT:DigitalService ]* ;
+    a . + ;
+    dcterms:conformsTo (@cidoc-crmC:E73_Information_Object OR IRI)* ;
+    linkedNT:access_point (@forthIC:D1_Digital_Object OR @researchspaceO:EX_Digital_Image OR IRI)* 
+}
+                
+researchspaceO:EX_Digital_Image {
+    a [ researchspaceO:EX_Digital_Image ]* ;
+    a . + ;
+     
+}
+                
+iflastandardsNFFF:F22_Self-Contained_Expression {
+    a [ iflastandardsNFFF:F22_Self-Contained_Expression ]* ;
+    a . + ;
+    cidoc-crmC:P94i_was_created_by (@cidoc-crmC:E65_Creation OR IRI)* 
+}
+                
+iflastandardsNFFF:F24_Publication_Expression {
+    a [ iflastandardsNFFF:F24_Publication_Expression ]* ;
+    a . + ;
+    rdfs:label xsd:string* ;
+    iflastandardsNFFF:R24i_was_created_through (@iflastandardsNFFF:F30_Publication_Event OR IRI)* ;
+    cidoc-crmC:P1_is_identified_by (@cidoc-crmC:E42_Identifier OR IRI)* ;
+    cidoc-crmC:P94i_was_created_by (@iflastandardsNFFF:F30_Publication_Event OR IRI)* 
+}
+                
+iflastandardsNFFF:F30_Publication_Event {
+    a [ iflastandardsNFFF:F30_Publication_Event ]* ;
+    a . + ;
+    cidoc-crmC:P3_has_note xsd:string* ;
+    cidoc-crmC:P14_carried_out_by (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* ;
+    cidoc-crmC:P7_took_place_at (@cidoc-crmC:E53_Place OR IRI)* ;
+    cidoc-crmC:P9_consists_of (@iflastandardsNFFF:F28_Expression_Creation OR @iflastandardsNFFF:F32_Carrier_Production_Event OR IRI)* 
+}
+                
+cidoc-crmC:E11_Modification {
+    a [ cidoc-crmC:E11_Modification ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E29_Design_or_Procedure OR @cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P31_has_modified (@cidoc-crmC:E22_Human-Made_Object OR IRI)* 
+}
+                
+cidoc-crmC:E29_Design_or_Procedure {
+    a [ cidoc-crmC:E29_Design_or_Procedure ]* ;
+    a . + ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E35_Title {
+    a [ cidoc-crmC:E35_Title ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E34_Inscription {
+    a [ cidoc-crmC:E34_Inscription ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E24_Physical_Human-Made_Thing {
+    a [ cidoc-crmC:E24_Physical_Human-Made_Thing ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P43_has_dimension (@cidoc-crmC:E54_Dimension OR IRI)* ;
+    cidoc-crmC:P3_has_note rdf:langString* ;
+    rdfs:label rdf:langString* 
+}
+                
+cidoc-crmC:E41_E33_Linguistic_Appellation {
+    a [ cidoc-crmC:E41_E33_Linguistic_Appellation ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+wo:Annotation {
+    a [ wo:Annotation ]* ;
+    a . + ;
+    cidoc-crmC:P140_assigned_attribute_to (@cidoc-crmC:E22_Human-Made_Object OR IRI)* ;
+    cidoc-crmC:P141_assigned (@iflastandardsNFFF:F24_Publication_Expression OR IRI)* ;
+    cidoc-crmC:P177_assigned_property_of_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdfs:label xsd:string* ;
+    cidoc-crmC:P1_is_identified_by (@cidoc-crmC:E42_Identifier OR IRI)* 
+}
+                
+cidoc-crmC:E52_Type {
+    a [ cidoc-crmC:E52_Type ]* ;
+    a . + ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmCC:S4_Observation {
+    a [ cidoc-crmCC:S4_Observation ]* ;
+    a . + ;
+    cidoc-crmCC:O8_observed (@cidoc-crmC:E27_Site OR IRI)* ;
+    cidoc-crmC:P20_had_specific_purpose (@cidoc-crmC:E65_Creation OR IRI)* 
+}
+                
+cidoc-crmC:E27_Site {
+    a [ cidoc-crmC:E27_Site ]* ;
+    a . + ;
+    cidoc-crmC:P156_occupies (@cidoc-crmC:E53_Place OR IRI)* 
+}
+                
+cidoc-crmCC:S7_Simulation_or_Prediction {
+    a [ cidoc-crmCC:S7_Simulation_or_Prediction ]* ;
+    a . + ;
+    cidoc-crmC:P140_assigned_attribute_to (@cidoc-crmCC:S4_Observation OR IRI)* ;
+    cidoc-crmC:P14_carried_out_by (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P16_used_specific_object (@forthIC:D1_Digital_Object OR IRI)* ;
+    cidoc-crmC:P32_used_general_technique (@cidoc-crmC:E7_Activity OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+iflastandardsNFFF:F28_Expression_Creation {
+    a [ iflastandardsNFFF:F28_Expression_Creation ]* ;
+    a . + ;
+    cidoc-crmC:P14_carried_out_by (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* 
+}
+                
+iflastandardsNFFF:F32_Carrier_Production_Event {
+    a [ iflastandardsNFFF:F32_Carrier_Production_Event ]* ;
+    a . + ;
+    cidoc-crmC:P14_carried_out_by (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* 
+}
+                
+sr:Person {
+    a [ sr:Person ]* ;
+    a . + ;
+     
+}
+                
+sr:Place {
+    a [ sr:Place ]* ;
+    a . + ;
+    cidoc-crmC:P89_falls_within (@swissartresearchS:Place OR IRI)* ;
+    rdfs:label rdf:langString* 
+}
+                
+swissartresearchS:Place {
+    a [ swissartresearchS:Place ]* ;
+    a . + ;
+    cidoc-crmC:P89_falls_within (@sr:Place OR IRI)* ;
+    rdfs:label rdf:langString* 
+}
+                
+sr:Type {
+    a [ sr:Type ]* ;
+    a . + ;
+     
+}
+                
+rdfs:Class {
+    a [ rdfs:Class ]* ;
+    a . + ;
+    rdfs:label (xsd:string OR rdf:langString OR IRI)* ;
+    rdfs:comment rdf:langString* 
+}
+                
+swissartresearchS:BibliographicItem {
+    a [ swissartresearchS:BibliographicItem ]* ;
+    a . + ;
+     
+}
+                
+swissartresearchS:Object {
+    a [ swissartresearchS:Object ]* ;
+    a . + ;
+    dcterms:date xsd:date* ;
+    cidoc-crmC:P2_has_type (@sr:Type OR @swissartresearchS:Type OR IRI)* 
+}
+                
+swissartresearchS:Type {
+    a [ swissartresearchS:Type ]* ;
+    a . + ;
+     
+}
+                
+swissartresearchS:Person {
+    a [ swissartresearchS:Person ]* ;
+    a . + ;
+     
+}
+                
+schema:AdministrativeArea {
+    a [ schema:AdministrativeArea ]* ;
+    a . + ;
+    dcterms:issued xsd:date* ;
+    cidoc-crmC:P168_place_is_defined_by geo:wktLiteral* ;
+    rdfs:label xsd:string* ;
+    adminD:bfsNumber xsd:integer* 
+}
+                
+forthIC:D35_Area {
+    a [ forthIC:D35_Area ]* ;
+    a . + ;
+    forthIC:L49_is_primary_area_of (@cidoc-crmC:E36_Visual_Item OR @forthIC:D1_Digital_Object OR IRI)* ;
+    researchspaceO:boundingBox xsd:string* ;
+    researchspaceO:displayLabel xsd:string* ;
+    researchspaceO:viewport xsd:string* ;
+    rdf:value xsd:string* 
+}
+                
+researchspaceO:EX_Digital_Image_Region {
+    a [ researchspaceO:EX_Digital_Image_Region ]* ;
+    a . + ;
+    forthIC:L49_is_primary_area_of (@cidoc-crmC:E36_Visual_Item OR @forthIC:D1_Digital_Object OR IRI)* ;
+    researchspaceO:boundingBox xsd:string* ;
+    researchspaceO:displayLabel xsd:string* ;
+    researchspaceO:viewport xsd:string* ;
+    rdf:value xsd:string* 
+}
+                
+wo:annotation {
+    a [ wo:annotation ]* ;
+    a . + ;
+    cidoc-crmC:P140_assigned_attribute_to (@cidoc-crmC:E36_Visual_Item OR @forthIC:D1_Digital_Object OR @forthIC:D35_Area OR @researchspaceO:EX_Digital_Image_Region OR IRI)* ;
+    cidoc-crmC:P141_assigned (@cidoc-crmC:E73_Information_Object OR IRI)* ;
+    cidoc-crmC:P14_carried_out_by (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* ;
+    rdfs:label rdf:langString* ;
+    wo:body (@cidoc-crmC:E73_Information_Object OR IRI)* ;
+    wo:target (@cidoc-crmC:E36_Visual_Item OR @forthIC:D1_Digital_Object OR @forthIC:D35_Area OR @researchspaceO:EX_Digital_Image_Region OR IRI)* 
+}
+                
+skos:Concept {
+    a [ skos:Concept ]* ;
+    a . + ;
+    skos:altLabel rdf:langString* ;
+    skos:broader (@skos:ConceptScheme OR IRI)* ;
+    skos:inScheme (@skos:ConceptScheme OR IRI)* ;
+    skos:prefLabel rdf:langString* ;
+    skos:scopeNote rdf:langString* 
+}
+                
+skos:ConceptScheme {
+    a [ skos:ConceptScheme ]* ;
+    a . + ;
+    skos:hasTopConcept (@skos:Concept OR IRI)* ;
+    skos:narrower (@skos:Concept OR IRI)* ;
+    skos:prefLabel rdf:langString* 
+}
+                
+rdf:Property {
+    a [ rdf:Property ]* ;
+    a . + ;
+    rdfs:comment rdf:langString* ;
+    rdfs:domain (@rdfs:Class OR IRI)* ;
+    rdfs:label rdf:langString* ;
+    rdfs:range (@rdfs:Class OR IRI)* 
+}
