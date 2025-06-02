@@ -80,3 +80,16 @@ Two examples are provided in the main part of the function:
 
 To run the ShEx converter, provide a path to the VOID file.
 (Note: This will be updated in the future to accept VOID text directly)
+
+
+## Graphs tested on so far:
+
+
+| SPARQL endpoint/Database |  VOID | VOID | SHEX | Comments |
+|----------|----------|----------|
+| Fruits database |  10 triplets | `✅` | `✅` | Simple database constructed for dummy testing. |
+| [Smithsonian American Art Museum](https://api.triplydb.com/datasets/smithsonian/american-art-museum/services/american-art-museum/sparql) |  ~3M triplets | `✅` | `✅` | Endpoint checking leads to qlever which gives better performance. No top-k graphs required. |
+| [Gesis-Old](http://data.gesis.org/gesiskg/sparql) |  ~51M triplets | `✅` | `✅` | No endpoint checking is required, neither top-k graphs required (only 5 exist). |
+| [Gesis-New](http://data.gesis.org/gesiskg/sparql) |  ~97M triplets | `✅` | `✅` | No endpoint checking is required, neither top-k graphs required (only 5 exist). |
+| [Swiss Art Research - BSO](http://swissartresearch.net/sparql) |  ~48M triplets | `✅` | `✅` | Endpoint checking is required, top-k graphs is required since there are 34,362 graphs. |
+| [Open Citations - Meta](http://opencitations.net/meta/sparql) |  ~4B triplets | `❌` | `❔` | Queries take too long since void-generator is not optimized for really large number of triplets. In progress work to do it with a dump directly. |
