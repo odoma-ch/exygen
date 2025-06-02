@@ -1,0 +1,289 @@
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX : <http://www.w3.org/ns/sparql-service-description#>
+PREFIX void_ext: <http://ldf.fi/void-ext#>
+PREFIX formats: <http://www.w3.org/ns/formats/>
+PREFIX pav: <http://purl.org/pav/>
+PREFIX ov: <http://www.openlinksw.com/schemas/virtrdf#>
+PREFIX ww: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX cidoc-crmC: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX iisgV: <https://iisg.amsterdam/vocab/>
+PREFIX purlDT: <http://purl.org/dc/terms/>
+PREFIX xmlnsF0: <http://xmlns.com/foaf/0.1/>
+PREFIX purlDE1: <http://purl.org/dc/elements/1.1/>
+
+        
+void:Dataset {
+    a [ void:Dataset ]* ;
+    a . + ;
+    dcterms:contributor xsd:string* ;
+    dcterms:created xsd:date* ;
+    dcterms:creator xsd:string* ;
+    dcterms:date xsd:date* ;
+    dcterms:description xsd:string* ;
+    dcterms:issued xsd:date* ;
+    dcterms:license xsd:string* ;
+    dcterms:modified xsd:date* ;
+    dcterms:publisher xsd:string* ;
+    dcterms:source xsd:string* ;
+    dcterms:subject xsd:string* ;
+    dcterms:title xsd:string* ;
+    void:classes xsd:string* ;
+    void:dataDump xsd:string* ;
+    void:entities xsd:string* ;
+    void:exampleResource xsd:string* ;
+    void:feature xsd:string* ;
+    void:properties xsd:string* ;
+    void:sparqlEndpoint xsd:string* ;
+    void:triples xsd:string* ;
+    void:uriSpace xsd:string* ;
+    void:vocabulary xsd:string* ;
+    foaf:homepage (@foaf:Document OR IRI)* ;
+    dc:created xsd:date* ;
+    dc:creator xsd:string* ;
+    dc:license xsd:anyURI* ;
+    foaf:page xsd:anyURI* 
+}
+                
+foaf:Document {
+    a [ foaf:Document ]* ;
+    a . + ;
+    rdfs:label xsd:string* 
+}
+                
+void:DatasetDescription {
+    a [ void:DatasetDescription ]* ;
+    a . + ;
+    dcterms:creator xsd:string* ;
+    dcterms:title xsd:string* ;
+    foaf:primaryTopic (@void:Dataset OR IRI)* 
+}
+                
+cidoc-crmC:E12_Production {
+    a [ cidoc-crmC:E12_Production ]* ;
+    a . + ;
+    cidoc-crmC:P14_carried_out_by (@cidoc-crmC:E39_Actor OR IRI)* ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* 
+}
+                
+cidoc-crmC:E39_Actor {
+    a [ cidoc-crmC:E39_Actor ]* ;
+    a . + ;
+    cidoc-crmC:P107i_is_current_or_former_member_of (@cidoc-crmC:E74_Group OR IRI)* ;
+    cidoc-crmC:P129i_is_subject_of (@cidoc-crmC:E33_Linguistic_Object OR IRI)* ;
+    cidoc-crmC:P131_is_identified_by (@cidoc-crmC:E82_Actor_Appellation OR IRI)* ;
+    cidoc-crmC:P1_is_identified_by (@cidoc-crmC:E42_Identifier OR IRI)* ;
+    cidoc-crmC:P92i_was_brought_into_existence_by (@cidoc-crmC:E63_Beginning_of_Existence OR IRI)* ;
+    cidoc-crmC:P93i_was_taken_out_of_existence_by (@cidoc-crmC:E64_End_of_Existence OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E52_Time-Span {
+    a [ cidoc-crmC:E52_Time-Span ]* ;
+    a . + ;
+    cidoc-crmC:P82a_begin_of_the_begin xsd:date* ;
+    cidoc-crmC:P82b_end_of_the_end xsd:date* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E17_Type_Assignment {
+    a [ cidoc-crmC:E17_Type_Assignment ]* ;
+    a . + ;
+    cidoc-crmC:P42_assigned (@cidoc-crmC:E55_Type OR IRI)* 
+}
+                
+cidoc-crmC:E55_Type {
+    a [ cidoc-crmC:E55_Type ]* ;
+    a . + ;
+    cidoc-crmC:P91_has_unit (@cidoc-crmC:E58_Measurement_Unit OR IRI)* ;
+    rdfs:label xsd:string* ;
+    skos:prefLabel xsd:string* 
+}
+                
+cidoc-crmC:E18_Physical_Thing {
+    a [ cidoc-crmC:E18_Physical_Thing ]* ;
+    a . + ;
+    cidoc-crmC:P43_has_dimension (@cidoc-crmC:E54_Dimension OR IRI)* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E54_Dimension {
+    a [ cidoc-crmC:E54_Dimension ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdf:value xsd:string* 
+}
+                
+cidoc-crmC:E22_Man-Made_Object {
+    a [ cidoc-crmC:E22_Man-Made_Object ]* ;
+    a . + ;
+    cidoc-crmC:P102_has_title (@cidoc-crmC:E35_Title OR IRI)* ;
+    cidoc-crmC:P108i_was_produced_by (@cidoc-crmC:E12_Production OR IRI)* ;
+    cidoc-crmC:P129i_is_subject_of (@cidoc-crmC:E33_Linguistic_Object OR IRI)* ;
+    cidoc-crmC:P1_is_identified_by (@cidoc-crmC:E42_Identifier OR IRI)* ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    cidoc-crmC:P41i_was_classified_by (@cidoc-crmC:E17_Type_Assignment OR IRI)* ;
+    cidoc-crmC:P46_is_composed_of (@cidoc-crmC:E18_Physical_Thing OR IRI)* ;
+    cidoc-crmC:P52_has_current_owner (@cidoc-crmC:E40_Legal_Body OR IRI)* ;
+    cidoc-crmC:P67i_is_referred_to_by (@cidoc-crmC:E33_Linguistic_Object OR IRI)* ;
+    rdfs:label xsd:string* ;
+    foaf:depiction (@cidoc-crmC:E38_Image OR IRI)* ;
+    foaf:homepage (@foaf:Document OR IRI)* 
+}
+                
+cidoc-crmC:E35_Title {
+    a [ cidoc-crmC:E35_Title ]* ;
+    a . + ;
+    rdf:value xsd:string* 
+}
+                
+cidoc-crmC:E33_Linguistic_Object {
+    a [ cidoc-crmC:E33_Linguistic_Object ]* ;
+    a . + ;
+    rdf:value xsd:string* 
+}
+                
+cidoc-crmC:E42_Identifier {
+    a [ cidoc-crmC:E42_Identifier ]* ;
+    a . + ;
+    rdf:value xsd:string* ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E40_Legal_Body {
+    a [ cidoc-crmC:E40_Legal_Body ]* ;
+    a . + ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E38_Image {
+    a [ cidoc-crmC:E38_Image ]* ;
+    a . + ;
+     
+}
+                
+cidoc-crmC:E74_Group {
+    a [ cidoc-crmC:E74_Group ]* ;
+    a . + ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E82_Actor_Appellation {
+    a [ cidoc-crmC:E82_Actor_Appellation ]* ;
+    a . + ;
+    cidoc-crmC:P2_has_type (@cidoc-crmC:E55_Type OR IRI)* ;
+    rdf:value xsd:string* 
+}
+                
+cidoc-crmC:E63_Beginning_of_Existence {
+    a [ cidoc-crmC:E63_Beginning_of_Existence ]* ;
+    a . + ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* ;
+    cidoc-crmC:P7_took_place_at (@cidoc-crmC:E53_Place OR IRI)* 
+}
+                
+cidoc-crmC:E64_End_of_Existence {
+    a [ cidoc-crmC:E64_End_of_Existence ]* ;
+    a . + ;
+    cidoc-crmC:P4_has_time-span (@cidoc-crmC:E52_Time-Span OR IRI)* ;
+    cidoc-crmC:P7_took_place_at (@cidoc-crmC:E53_Place OR IRI)* 
+}
+                
+cidoc-crmC:E53_Place {
+    a [ cidoc-crmC:E53_Place ]* ;
+    a . + ;
+    rdfs:label xsd:string* 
+}
+                
+cidoc-crmC:E58_Measurement_Unit {
+    a [ cidoc-crmC:E58_Measurement_Unit ]* ;
+    a . + ;
+    skos:prefLabel xsd:string* 
+}
+                
+geo:Geometry {
+    a [ geo:Geometry ]* ;
+    a . + ;
+    geo:asWKT ov:Geometry* 
+}
+                
+iisgV:Capital {
+    a [ iisgV:Capital ]* ;
+    a . + ;
+    geo:hasGeometry (@geo:Geometry OR IRI)* 
+}
+                
+iisgV:Country {
+    a [ iisgV:Country ]* ;
+    a . + ;
+    iisgV:hasTemporalSlice (@iisgV:CountrySlice OR IRI)* 
+}
+                
+iisgV:CountrySlice {
+    a [ iisgV:CountrySlice ]* ;
+    a . + ;
+    geo:hasGeometry (@geo:Geometry OR IRI)* ;
+    iisgV:area xsd:double* ;
+    iisgV:capital (@iisgV:Capital OR IRI)* ;
+    iisgV:cowCode xsd:string* ;
+    iisgV:cowEnd xsd:date* ;
+    iisgV:cowStart xsd:date* ;
+    iisgV:gwCode xsd:string* ;
+    iisgV:gwEnd xsd:date* ;
+    iisgV:gwStart xsd:date* ;
+    iisgV:isoAlpha2 xsd:string* ;
+    iisgV:isoAlpha3 xsd:string* ;
+    iisgV:isoNumber xsd:positiveInteger* 
+}
+                
+rdf:Property {
+    a [ rdf:Property ]* ;
+    a . + ;
+    rdfs:domain (@rdfs:Class OR IRI)* ;
+    rdfs:range (@rdfs:Class OR IRI)* 
+}
+                
+rdfs:Class {
+    a [ rdfs:Class ]* ;
+    a . + ;
+     
+}
+                
+sh:NodeShape {
+    a [ sh:NodeShape ]* ;
+    a . + ;
+    sh:closed xsd:boolean* ;
+    sh:targetClass (@ww:Feature OR IRI)* 
+}
+                
+ww:Feature {
+    a [ ww:Feature ]* ;
+    a . + ;    
+}

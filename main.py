@@ -53,8 +53,12 @@ async def generate_void(request: GenerateVoidRequest):
         select_topk_graphs = request.select_topk_graphs
         topk = request.topk
 
+        pick_graphs_from_tail = request.pick_graphs_from_tail
+        endpoint_type_checking = request.endpoint_type_checking
+
         void_filename = await run_generator(
-            test_file_mode=False, repository=request.endpoint_url, select_topk_graphs=select_topk_graphs, topk=topk)
+            test_file_mode=False, repository=request.endpoint_url, select_topk_graphs=select_topk_graphs,
+            topk=topk, pick_graphs_from_tail=pick_graphs_from_tail, endpoint_type_checking=endpoint_type_checking)
 
         return JSONResponse(
             content={

@@ -17,9 +17,9 @@
 
 - Base query:
     ```
-    java -jar target/void-generator-*-uber.jar -r https://sparql.wikipathways.org/sparql \
-    --void-file void-wikipathway.ttl \
-    --iri-of-void 'https://rdf.wikipathways.org/.well-known/void#'
+    java -jar target/void-generator-*-uber.jar -r https://data.gesis.org/gesiskg/sparql \
+    --void-file /tmp/test-gesis.ttl \
+    --iri-of-void 'https://rdf.gesis.org/.well-known/void#'
     ```
 
     ```

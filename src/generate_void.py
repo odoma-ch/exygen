@@ -17,12 +17,21 @@ logging.getLogger().setLevel(logging.INFO)
 # point it to the jar file for the void generator
 # documentation: https://jpype.readthedocs.io/en/latest/
 current_dir = os.getcwd()
+debug_mode = False
 # commit hash: 62576f81d6a36a1e5da83e4cd560613153032666
 jar_path = glob.glob(f"{current_dir}/src/void-generator/target/void-generator-*-uber.jar")[0]
 
 # Start the JVM with the JAR file
 if not jpype.isJVMStarted():
-    jpype.startJVM(classpath=[jar_path])
+    if debug_mode:
+        jpype.startJVM(
+            "-Dorg.slf4j.simpleLogger.defaultLogLevel=debug",
+            "-Dorg.slf4j.simpleLogger.showDateTime=true",
+            "-Dorg.slf4j.simpleLogger.log.org.apache=info",
+            classpath=[jar_path]
+        )
+    else:
+        jpype.startJVM(classpath=[jar_path])
 
 # calling the java imports after starting the JVM
 from java.lang import System
@@ -30,7 +39,9 @@ from picocli import CommandLine
 from swiss.sib.swissprot.servicedescription import Generate
 
 
-async def run_generator(test_file_mode: bool = False, filepath: str = None, repository: str = None, select_topk_graphs: bool = False, topk: int = 10) -> None:
+async def run_generator(
+    test_file_mode: bool = False, filepath: str = None, repository: str = None, 
+    select_topk_graphs: bool = False, topk: int = 10, pick_graphs_from_tail: bool = False, endpoint_type_checking: bool = False) -> None:
     """
     Generate a VOID file for a given repository (using the Jerwen Bollman VOID generator)
     Reference: https://github.com/JervenBolleman/void-generator
@@ -41,6 +52,8 @@ async def run_generator(test_file_mode: bool = False, filepath: str = None, repo
         repository: The repository URL
         select_topk_graphs: Whether to select the top-k graphs for void generation
         topk: The number of top-k (sub)-graphs to select
+        pick_graphs_from_tail: Whether to pick graphs apart from the top-k graphs
+        endpoint_type_checking: Whether to check the endpoint type (qlever, virtuoso or sparql)
     """
     args = []
     loop = asyncio.get_event_loop()
@@ -66,8 +79,6 @@ async def run_generator(test_file_mode: bool = False, filepath: str = None, repo
         extract_result = tldextract.extract(repository)
         domain_name = extract_result.domain
         logging.info(f"Domain name: {domain_name}")
-        endpoint_type = check_endpoint_type(repository)
-        logging.info(f"Endpoint type: {endpoint_type}")
 
         datetime_str = str(datetime.now().strftime("%Y-%m-%dT%H-%M-%S"))
         void_filename = f"/tmp/void_{datetime_str}_{domain_name}.ttl"
@@ -79,8 +90,15 @@ async def run_generator(test_file_mode: bool = False, filepath: str = None, repo
             "--max-concurrency=200"
         ]
 
+        if endpoint_type_checking:
+            endpoint_type = check_endpoint_type(repository)
+            logging.info(f"Endpoint type: {endpoint_type}")
+            args += [
+                f"--optimize-for={endpoint_type}",
+            ]
+
         if select_topk_graphs:
-            topk_graphs = get_topk_graphs(repository, topk)
+            topk_graphs = get_topk_graphs(repository, topk, pick_graphs_from_tail=pick_graphs_from_tail)
             
             logging.info(f"Top-k graphs selected for void generation: {topk_graphs}")
             args += [
@@ -105,5 +123,6 @@ async def run_generator(test_file_mode: bool = False, filepath: str = None, repo
 if __name__ == "__main__":
     # result = asyncio.run(run_generator(test_file_mode=True, filepath=f"{current_dir}/test/artifacts/data/tutorial.trig"))
     # result = asyncio.run(run_generator(test_file_mode=False, repository="https://data.gesis.org/gesiskg/sparql")) # 00:12:56
-    result = asyncio.run(run_generator(test_file_mode=False, repository="https://bso.swissartresearch.net/sparql", select_topk_graphs=True, topk=20))
+    result = asyncio.run(
+        run_generator(test_file_mode=False, repository="https://bso.swissartresearch.net/sparql", select_topk_graphs=True, topk=20))
     logging.info(f"result: {result}")

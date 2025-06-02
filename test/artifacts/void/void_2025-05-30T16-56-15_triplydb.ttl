@@ -1,0 +1,2204 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix : <http://www.w3.org/ns/sparql-service-description#> .
+@prefix void_ext: <http://ldf.fi/void-ext#> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://api.triplydb.com/datasets/smithsonian/american-art-museum/services/american-art-museum/sparql>
+  a :Service;
+  :defaultDataset <https://api.triplydb.com/datasets/smithsonian/american-art-museum/services/american-art-museum/sparql#sparql-default-dataset>;
+  :endpoint <https://api.triplydb.com/datasets/smithsonian/american-art-museum/services/american-art-museum/sparql>;
+  :resultFormat formats:SPARQL_Results_CSV, formats:SPARQL_Results_JSON, formats:N-Triples,
+    formats:RDF_XML, formats:SPARQL_Results_TSV, formats:Turtle, formats:SPARQL_Results_XML;
+  :supportedLanguage :SPARQL11Query;
+  :feature :UnionDefaultGraph, :BasicFederatedQuery;
+  :availableGraphs <https://rdf.triplydb.org/.well-known/void#sparql-graph-collection> .
+
+<https://api.triplydb.com/datasets/smithsonian/american-art-museum/services/american-art-museum/sparql#sparql-default-dataset>
+  a :Dataset;
+  :defaultGraph <https://rdf.triplydb.org/.well-known/void#sparql-default-graph>;
+  :namedGraph <https://triplydb.com/thomasdegroot/SAAM/graphs/default>, <https://iisg.amsterdam/graph/cshapes/data>,
+    <https://triplydb.com/cidoc/crm/graphs/default>, <https://iisg.amsterdam/graph/cshapes/vocab>,
+    <https://iisg.amsterdam/graph/cshapes/meta> .
+
+<https://rdf.triplydb.org/.well-known/void#sparql-default-graph> a :Graph;
+  void:triples "2802768"^^xsd:long;
+  void:distinctObjects "1174189"^^xsd:long;
+  void_ext:distinctLiterals "250815"^^xsd:long;
+  void_ext:distinctIRIReferenceObjects "923374"^^xsd:long;
+  void:distinctSubjects "720808"^^xsd:long;
+  void_ext:distinctIRIReferenceSubjects "720808"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#sparql-graph-collection> :namedGraph <https://triplydb.com/thomasdegroot/SAAM/graphs/default>,
+    <https://iisg.amsterdam/graph/cshapes/data>, <https://triplydb.com/cidoc/crm/graphs/default>,
+    <https://iisg.amsterdam/graph/cshapes/vocab>, <https://iisg.amsterdam/graph/cshapes/meta> .
+
+<https://triplydb.com/thomasdegroot/SAAM/graphs/default> a :NamedGraph;
+  :name <https://triplydb.com/thomasdegroot/SAAM/graphs/default>;
+  :graph <https://rdf.triplydb.org/.well-known/void#_graph_default!7d58b0ac> .
+
+<https://rdf.triplydb.org/.well-known/void#_graph_default!7d58b0ac> a :Graph;
+  void:triples "2792865"^^xsd:long;
+  void:classes "22"^^xsd:long;
+  void:classPartition <https://rdf.triplydb.org/.well-known/void#default!3fb6ff86!Dataset>,
+    <https://rdf.triplydb.org/.well-known/void#default!766c8598!DatasetDescription>, <https://rdf.triplydb.org/.well-known/void#default!bfcba7a7!E12_Production>,
+    <https://rdf.triplydb.org/.well-known/void#default!3037e75b!E17_Type_Assignment>,
+    <https://rdf.triplydb.org/.well-known/void#default!a2693a88!E18_Physical_Thing>, <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>,
+    <https://rdf.triplydb.org/.well-known/void#default!3a4115a1!E33_Linguistic_Object>,
+    <https://rdf.triplydb.org/.well-known/void#default!46974013!E35_Title>, <https://rdf.triplydb.org/.well-known/void#default!370b85c0!E38_Image>,
+    <https://rdf.triplydb.org/.well-known/void#default!08bffd3b!E39_Actor>, <https://rdf.triplydb.org/.well-known/void#default!89967c6f!E40_Legal_Body>,
+    <https://rdf.triplydb.org/.well-known/void#default!4111624a!E42_Identifier>, <https://rdf.triplydb.org/.well-known/void#default!96549030!E52_Time-Span>,
+    <https://rdf.triplydb.org/.well-known/void#default!a063a3cf!E53_Place>, <https://rdf.triplydb.org/.well-known/void#default!27cda6f5!E54_Dimension>,
+    <https://rdf.triplydb.org/.well-known/void#default!981410ae!E55_Type>, <https://rdf.triplydb.org/.well-known/void#default!b236dd14!E58_Measurement_Unit>,
+    <https://rdf.triplydb.org/.well-known/void#default!103544bb!E63_Beginning_of_Existence>,
+    <https://rdf.triplydb.org/.well-known/void#default!89d4a83f!E64_End_of_Existence>,
+    <https://rdf.triplydb.org/.well-known/void#default!33f35ad4!E74_Group>, <https://rdf.triplydb.org/.well-known/void#default!95d3f750!E82_Actor_Appellation>,
+    <https://rdf.triplydb.org/.well-known/void#default!55a05e88!Document>;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/void#default!0f809227!contributor>,
+    <https://rdf.triplydb.org/.well-known/void#default!f31288f4!created>, <https://rdf.triplydb.org/.well-known/void#default!abcbc6c6!creator>,
+    <https://rdf.triplydb.org/.well-known/void#default!65564f6f!date>, <https://rdf.triplydb.org/.well-known/void#default!feda1d30!description>,
+    <https://rdf.triplydb.org/.well-known/void#default!c86e1300!issued>, <https://rdf.triplydb.org/.well-known/void#default!3494e2ce!license>,
+    <https://rdf.triplydb.org/.well-known/void#default!3e2f60da!modified>, <https://rdf.triplydb.org/.well-known/void#default!9259d4c1!publisher>,
+    <https://rdf.triplydb.org/.well-known/void#default!0db2db6b!source>, <https://rdf.triplydb.org/.well-known/void#default!256bd150!subject>,
+    <https://rdf.triplydb.org/.well-known/void#default!3f2ae919!title>, <https://rdf.triplydb.org/.well-known/void#default!08f75ea5!classes>,
+    <https://rdf.triplydb.org/.well-known/void#default!4c6fe9ae!dataDump>, <https://rdf.triplydb.org/.well-known/void#default!52f602fa!entities>,
+    <https://rdf.triplydb.org/.well-known/void#default!c4ea875c!exampleResource>, <https://rdf.triplydb.org/.well-known/void#default!92413d47!feature>,
+    <https://rdf.triplydb.org/.well-known/void#default!35ff777c!properties>, <https://rdf.triplydb.org/.well-known/void#default!64fc923b!sparqlEndpoint>,
+    <https://rdf.triplydb.org/.well-known/void#default!b5b09137!triples>, <https://rdf.triplydb.org/.well-known/void#default!9fe4bbe8!uriSpace>,
+    <https://rdf.triplydb.org/.well-known/void#default!9bd910c3!vocabulary>, <https://rdf.triplydb.org/.well-known/void#default!6fb43f60!P102_has_title>,
+    <https://rdf.triplydb.org/.well-known/void#default!adedaa2d!P106_is_composed_of>,
+    <https://rdf.triplydb.org/.well-known/void#default!be7e8275!P107i_is_current_or_former_member_of>,
+    <https://rdf.triplydb.org/.well-known/void#default!244037f0!P108i_was_produced_by>,
+    <https://rdf.triplydb.org/.well-known/void#default!d36f4a3b!P129i_is_subject_of>,
+    <https://rdf.triplydb.org/.well-known/void#default!bc6fa4a1!P131_is_identified_by>,
+    <https://rdf.triplydb.org/.well-known/void#default!43693f3f!P14_carried_out_by>, <https://rdf.triplydb.org/.well-known/void#default!569c870e!P1_is_identified_by>,
+    <https://rdf.triplydb.org/.well-known/void#default!a1863bfa!P21_had_general_purpose>,
+    <https://rdf.triplydb.org/.well-known/void#default!d8bae48c!P2_has_type>, <https://rdf.triplydb.org/.well-known/void#default!4952a3a3!P41i_was_classified_by>,
+    <https://rdf.triplydb.org/.well-known/void#default!dbfd9011!P42_assigned>, <https://rdf.triplydb.org/.well-known/void#default!4229e2aa!P43_has_dimension>,
+    <https://rdf.triplydb.org/.well-known/void#default!659cbfd8!P46_is_composed_of>, <https://rdf.triplydb.org/.well-known/void#default!734bfcae!P4_has_time-span>,
+    <https://rdf.triplydb.org/.well-known/void#default!103fd29f!P52_has_current_owner>,
+    <https://rdf.triplydb.org/.well-known/void#default!80008085!P67i_is_referred_to_by>,
+    <https://rdf.triplydb.org/.well-known/void#default!45eee039!P7_took_place_at>, <https://rdf.triplydb.org/.well-known/void#default!a2021591!P82a_begin_of_the_begin>,
+    <https://rdf.triplydb.org/.well-known/void#default!bfc6c9d1!P82b_end_of_the_end>,
+    <https://rdf.triplydb.org/.well-known/void#default!39cf6675!P91_has_unit>, <https://rdf.triplydb.org/.well-known/void#default!60a062f8!P92i_was_brought_into_existence_by>,
+    <https://rdf.triplydb.org/.well-known/void#default!90f7488c!P93i_was_taken_out_of_existence_by>,
+    <https://rdf.triplydb.org/.well-known/void#default!c74e2b73!type>, <https://rdf.triplydb.org/.well-known/void#default!ee5b34c7!value>,
+    <https://rdf.triplydb.org/.well-known/void#default!4f75ce12!label>, <https://rdf.triplydb.org/.well-known/void#default!aac69a68!broadMatch>,
+    <https://rdf.triplydb.org/.well-known/void#default!061414c2!exactMatch>, <https://rdf.triplydb.org/.well-known/void#default!8d3b7b43!prefLabel>,
+    <https://rdf.triplydb.org/.well-known/void#default!07fe8d09!depiction>, <https://rdf.triplydb.org/.well-known/void#default!0d30180e!homepage>,
+    <https://rdf.triplydb.org/.well-known/void#default!44e48c09!primaryTopic>;
+  void:distinctObjects "1163678"^^xsd:long;
+  void_ext:distinctLiterals "246127"^^xsd:long;
+  void_ext:distinctIRIReferenceObjects "917551"^^xsd:long;
+  void:distinctSubjects "719226"^^xsd:long;
+  void_ext:distinctIRIReferenceSubjects "719226"^^xsd:long;
+  void:subset <https://rdf.triplydb.org/.well-known/void#linkset_8dcdacc6>, <https://rdf.triplydb.org/.well-known/void#linkset_bc4f7e3c>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_111e34aa>, <https://rdf.triplydb.org/.well-known/void#linkset_3e6e0f04>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_8b8bc5de>, <https://rdf.triplydb.org/.well-known/void#linkset_3eecfedb>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_a79f2085>, <https://rdf.triplydb.org/.well-known/void#linkset_351a0210>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_d75639c6>, <https://rdf.triplydb.org/.well-known/void#linkset_81ddbea7>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_1befcf54>, <https://rdf.triplydb.org/.well-known/void#linkset_af314c49>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_50705b0a>, <https://rdf.triplydb.org/.well-known/void#linkset_e9119478>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_25d68ce9>, <https://rdf.triplydb.org/.well-known/void#linkset_0dcb272a>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_bdbd2f68>, <https://rdf.triplydb.org/.well-known/void#linkset_d4ccbaa9>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_764c2691>, <https://rdf.triplydb.org/.well-known/void#linkset_0a8fb85c>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_9762bf49>, <https://rdf.triplydb.org/.well-known/void#linkset_7722e6e6>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_6ecd6cdd>, <https://rdf.triplydb.org/.well-known/void#linkset_51442fe2>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_03386b40>, <https://rdf.triplydb.org/.well-known/void#linkset_79ee0a59>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_4b068a01>, <https://rdf.triplydb.org/.well-known/void#linkset_c5e39092>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_0e86d45c>, <https://rdf.triplydb.org/.well-known/void#linkset_0e78b001>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_e6d5fc28> .
+
+<https://rdf.triplydb.org/.well-known/void#default!3fb6ff86!Dataset> a void:Dataset;
+  void:class void:Dataset;
+  void:entities "1"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!e125b8c2!-Dataset-contributor>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!b71d96af!-Dataset-created>, <https://rdf.triplydb.org/.well-known/voiddefault!f64f6d7d!-Dataset-creator>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!b362df3e!-Dataset-date>, <https://rdf.triplydb.org/.well-known/voiddefault!271510da!-Dataset-description>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!36a15584!-Dataset-issued>, <https://rdf.triplydb.org/.well-known/voiddefault!a90e20e8!-Dataset-license>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!458ec2fe!-Dataset-modified>, <https://rdf.triplydb.org/.well-known/voiddefault!ef8e60d7!-Dataset-publisher>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!529c178d!-Dataset-source>, <https://rdf.triplydb.org/.well-known/voiddefault!6ea63bf4!-Dataset-subject>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!6a7e6d1c!-Dataset-title>, <https://rdf.triplydb.org/.well-known/voiddefault!5f1174e3!-Dataset-classes>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!f0967eb3!-Dataset-dataDump>, <https://rdf.triplydb.org/.well-known/voiddefault!0075d432!-Dataset-entities>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!9bc242dd!-Dataset-exampleResource>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!8b22d729!-Dataset-feature>, <https://rdf.triplydb.org/.well-known/voiddefault!44792e59!-Dataset-properties>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!a836d9ec!-Dataset-sparqlEndpoint>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!0a48822f!-Dataset-triples>, <https://rdf.triplydb.org/.well-known/voiddefault!4df80a8b!-Dataset-uriSpace>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!92ca99d7!-Dataset-vocabulary>, <https://rdf.triplydb.org/.well-known/voiddefault!365164f5!-Dataset-homepage> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e125b8c2!-Dataset-contributor> a
+    void:Dataset;
+  void:property dcterms:contributor;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!fd9da642!-contributor-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!fd9da642!-contributor-string> a
+    void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!b71d96af!-Dataset-created> a void:Dataset;
+  void:property dcterms:created;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!054928ab!-created-date>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!054928ab!-created-date> a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!f64f6d7d!-Dataset-creator> a void:Dataset;
+  void:property dcterms:creator;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!8696fc44!-creator-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!8696fc44!-creator-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!b362df3e!-Dataset-date> a void:Dataset;
+  void:property dcterms:date;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!bda26dcd!-date-date>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!bda26dcd!-date-date> a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!271510da!-Dataset-description> a
+    void:Dataset;
+  void:property dcterms:description;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!59e509ae!-description-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!59e509ae!-description-string> a
+    void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!36a15584!-Dataset-issued> a void:Dataset;
+  void:property dcterms:issued;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!416c8492!-issued-date>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!416c8492!-issued-date> a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!a90e20e8!-Dataset-license> a void:Dataset;
+  void:property dcterms:license;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!e47024ba!-license-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e47024ba!-license-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!458ec2fe!-Dataset-modified> a void:Dataset;
+  void:property dcterms:modified;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!52cdc466!-modified-date>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!52cdc466!-modified-date> a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!ef8e60d7!-Dataset-publisher> a void:Dataset;
+  void:property dcterms:publisher;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!28532ddb!-publisher-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!28532ddb!-publisher-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!529c178d!-Dataset-source> a void:Dataset;
+  void:property dcterms:source;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!ebadd3ef!-source-string>;
+  void:triples "14"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!ebadd3ef!-source-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!6ea63bf4!-Dataset-subject> a void:Dataset;
+  void:property dcterms:subject;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!ccea7874!-subject-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!ccea7874!-subject-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!6a7e6d1c!-Dataset-title> a void:Dataset;
+  void:property dcterms:title;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!f55650bc!-title-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!f55650bc!-title-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!5f1174e3!-Dataset-classes> a void:Dataset;
+  void:property void:classes;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d41b1511!-classes-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!d41b1511!-classes-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!f0967eb3!-Dataset-dataDump> a void:Dataset;
+  void:property void:dataDump;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!13552da5!-dataDump-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!13552da5!-dataDump-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!0075d432!-Dataset-entities> a void:Dataset;
+  void:property void:entities;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!969adb7f!-entities-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!969adb7f!-entities-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!9bc242dd!-Dataset-exampleResource>
+  a void:Dataset;
+  void:property void:exampleResource;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!7ba6e68d!-exampleResource-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!7ba6e68d!-exampleResource-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!8b22d729!-Dataset-feature> a void:Dataset;
+  void:property void:feature;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!e5870ca2!-feature-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e5870ca2!-feature-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!44792e59!-Dataset-properties> a
+    void:Dataset;
+  void:property void:properties;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d367ee34!-properties-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!d367ee34!-properties-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!a836d9ec!-Dataset-sparqlEndpoint>
+  a void:Dataset;
+  void:property void:sparqlEndpoint;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!f83bd70d!-sparqlEndpoint-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!f83bd70d!-sparqlEndpoint-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!0a48822f!-Dataset-triples> a void:Dataset;
+  void:property void:triples;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!2e08ab23!-triples-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!2e08ab23!-triples-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!4df80a8b!-Dataset-uriSpace> a void:Dataset;
+  void:property void:uriSpace;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!1cad2aff!-uriSpace-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!1cad2aff!-uriSpace-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!92ca99d7!-Dataset-vocabulary> a
+    void:Dataset;
+  void:property void:vocabulary;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!6a17fc2a!-vocabulary-string>;
+  void:triples "7"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!6a17fc2a!-vocabulary-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!365164f5!-Dataset-homepage> a void:Dataset;
+  void:property <http://xmlns.com/foaf/0.1/homepage>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!d5973e46!-Dataset-homepage-Document>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!d5973e46!-Dataset-homepage-Document>
+  a void:Dataset;
+  void:class <http://xmlns.com/foaf/0.1/Document>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_8dcdacc6> a void:Linkset;
+  void:linkPredicate <http://xmlns.com/foaf/0.1/homepage>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!3fb6ff86!Dataset>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!55a05e88!Document> .
+
+<https://rdf.triplydb.org/.well-known/void#default!766c8598!DatasetDescription> a
+    void:Dataset;
+  void:class void:DatasetDescription;
+  void:entities "1"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!526c494c!-DatasetDescription-creator>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!4a85f971!-DatasetDescription-title>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!1018b7a0!-DatasetDescription-primaryTopic> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!526c494c!-DatasetDescription-creator>
+  a void:Dataset;
+  void:property dcterms:creator;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!8696fc44!-creator-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!4a85f971!-DatasetDescription-title>
+  a void:Dataset;
+  void:property dcterms:title;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!f55650bc!-title-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!1018b7a0!-DatasetDescription-primaryTopic>
+  a void:Dataset;
+  void:property <http://xmlns.com/foaf/0.1/primaryTopic>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!7c3a92c8!-DatasetDescription-primaryTopic-Dataset>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!7c3a92c8!-DatasetDescription-primaryTopic-Dataset>
+  a void:Dataset;
+  void:class void:Dataset;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_bc4f7e3c> a void:Linkset;
+  void:linkPredicate <http://xmlns.com/foaf/0.1/primaryTopic>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!766c8598!DatasetDescription>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!3fb6ff86!Dataset> .
+
+<https://rdf.triplydb.org/.well-known/void#default!bfcba7a7!E12_Production> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E12_Production>;
+  void:entities "42535"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!fa71930f!-E12_Production-P14_carried_out_by>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!3beb71cc!-E12_Production-P4_has_time-span> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!fa71930f!-E12_Production-P14_carried_out_by>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P14_carried_out_by>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!e624a506!-E12_Production-P14_carried_out_by-E39_Actor>;
+  void:triples "41299"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e624a506!-E12_Production-P14_carried_out_by-E39_Actor>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E39_Actor>;
+  void:triples "41299"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_111e34aa> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P14_carried_out_by>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!bfcba7a7!E12_Production>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!08bffd3b!E39_Actor> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!3beb71cc!-E12_Production-P4_has_time-span>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!6a91023a!-E12_Production-P4_has_time-span-E52_Time-Span>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!6a91023a!-E12_Production-P4_has_time-span-E52_Time-Span>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E52_Time-Span>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_3e6e0f04> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!bfcba7a7!E12_Production>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!96549030!E52_Time-Span> .
+
+<https://rdf.triplydb.org/.well-known/void#default!3037e75b!E17_Type_Assignment> a
+    void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E17_Type_Assignment>;
+  void:entities "42428"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!1d78af37!-E17_Type_Assignment-P21_had_general_purpose>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!36b461bb!-E17_Type_Assignment-P42_assigned> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!1d78af37!-E17_Type_Assignment-P21_had_general_purpose>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P21_had_general_purpose>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!36b461bb!-E17_Type_Assignment-P42_assigned>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P42_assigned>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!9958384d!-E17_Type_Assignment-P42_assigned-E55_Type>;
+  void:triples "41305"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!9958384d!-E17_Type_Assignment-P42_assigned-E55_Type>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E55_Type>;
+  void:triples "41305"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_8b8bc5de> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P42_assigned>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!3037e75b!E17_Type_Assignment>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!981410ae!E55_Type> .
+
+<https://rdf.triplydb.org/.well-known/void#default!a2693a88!E18_Physical_Thing> a
+    void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>;
+  void:entities "34986"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!8bcb7694!-E18_Physical_Thing-P43_has_dimension>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!e42148f5!-E18_Physical_Thing-label> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!8bcb7694!-E18_Physical_Thing-P43_has_dimension>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P43_has_dimension>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!62bf232c!-E18_Physical_Thing-P43_has_dimension-E54_Dimension>;
+  void:triples "72009"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!62bf232c!-E18_Physical_Thing-P43_has_dimension-E54_Dimension>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E54_Dimension>;
+  void:triples "72009"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_3eecfedb> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P43_has_dimension>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!a2693a88!E18_Physical_Thing>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!27cda6f5!E54_Dimension> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e42148f5!-E18_Physical_Thing-label>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "34986"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object> a
+    void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E22_Man-Made_Object>;
+  void:entities "42649"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!ca2d2fd3!-E22_Man-Made_Object-P102_has_title>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!dc0080a1!-E22_Man-Made_Object-P108i_was_produced_by>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!54646ebc!-E22_Man-Made_Object-P129i_is_subject_of>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!58692d59!-E22_Man-Made_Object-P1_is_identified_by>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!15eb7cd1!-E22_Man-Made_Object-P2_has_type>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!0c8fe1d5!-E22_Man-Made_Object-P41i_was_classified_by>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!be289a6a!-E22_Man-Made_Object-P46_is_composed_of>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!a029dace!-E22_Man-Made_Object-P52_has_current_owner>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!7f7e0382!-E22_Man-Made_Object-P67i_is_referred_to_by>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!77ae0dda!-E22_Man-Made_Object-label>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!1f7221f3!-E22_Man-Made_Object-depiction>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!c8cbf0f6!-E22_Man-Made_Object-homepage> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!ca2d2fd3!-E22_Man-Made_Object-P102_has_title>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P102_has_title>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!f1db2944!-E22_Man-Made_Object-P102_has_title-E35_Title>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!f1db2944!-E22_Man-Made_Object-P102_has_title-E35_Title>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E35_Title>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_a79f2085> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P102_has_title>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!46974013!E35_Title> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!dc0080a1!-E22_Man-Made_Object-P108i_was_produced_by>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P108i_was_produced_by>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!ea1765d8!-E22_Man-Made_Object-P108i_was_produced_by-E12_Production>;
+  void:triples "42535"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!ea1765d8!-E22_Man-Made_Object-P108i_was_produced_by-E12_Production>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E12_Production>;
+  void:triples "42535"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_351a0210> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P108i_was_produced_by>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!bfcba7a7!E12_Production> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!54646ebc!-E22_Man-Made_Object-P129i_is_subject_of>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!ade5c6a3!-E22_Man-Made_Object-P129i_is_subject_of-E33_Linguistic_Object>;
+  void:triples "4073"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!ade5c6a3!-E22_Man-Made_Object-P129i_is_subject_of-E33_Linguistic_Object>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E33_Linguistic_Object>;
+  void:triples "4073"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_d75639c6> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!3a4115a1!E33_Linguistic_Object> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!58692d59!-E22_Man-Made_Object-P1_is_identified_by>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!774721f2!-E22_Man-Made_Object-P1_is_identified_by-E42_Identifier>;
+  void:triples "84856"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!774721f2!-E22_Man-Made_Object-P1_is_identified_by-E42_Identifier>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E42_Identifier>;
+  void:triples "84856"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_81ddbea7> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!4111624a!E42_Identifier> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!15eb7cd1!-E22_Man-Made_Object-P2_has_type>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!98a89ebe!-E22_Man-Made_Object-P2_has_type-E55_Type>;
+  void:triples "41305"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!98a89ebe!-E22_Man-Made_Object-P2_has_type-E55_Type>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E55_Type>;
+  void:triples "41305"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_1befcf54> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!981410ae!E55_Type> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!0c8fe1d5!-E22_Man-Made_Object-P41i_was_classified_by>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P41i_was_classified_by>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!91b52122!-E22_Man-Made_Object-P41i_was_classified_by-E17_Type_Assignment>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!91b52122!-E22_Man-Made_Object-P41i_was_classified_by-E17_Type_Assignment>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E17_Type_Assignment>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_af314c49> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P41i_was_classified_by>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!3037e75b!E17_Type_Assignment> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!be289a6a!-E22_Man-Made_Object-P46_is_composed_of>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P46_is_composed_of>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!d6bedaf9!-E22_Man-Made_Object-P46_is_composed_of-E18_Physical_Thing>;
+  void:triples "34986"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!d6bedaf9!-E22_Man-Made_Object-P46_is_composed_of-E18_Physical_Thing>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>;
+  void:triples "34986"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_50705b0a> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P46_is_composed_of>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!a2693a88!E18_Physical_Thing> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!a029dace!-E22_Man-Made_Object-P52_has_current_owner>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P52_has_current_owner>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!af9d3812!-E22_Man-Made_Object-P52_has_current_owner-E40_Legal_Body>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!af9d3812!-E22_Man-Made_Object-P52_has_current_owner-E40_Legal_Body>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E40_Legal_Body>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_e9119478> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P52_has_current_owner>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!89967c6f!E40_Legal_Body> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!7f7e0382!-E22_Man-Made_Object-P67i_is_referred_to_by>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!bc73a2be!-E22_Man-Made_Object-P67i_is_referred_to_by-E33_Linguistic_Object>;
+  void:triples "127284"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!bc73a2be!-E22_Man-Made_Object-P67i_is_referred_to_by-E33_Linguistic_Object>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E33_Linguistic_Object>;
+  void:triples "127284"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_25d68ce9> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!3a4115a1!E33_Linguistic_Object> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!77ae0dda!-E22_Man-Made_Object-label>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!1f7221f3!-E22_Man-Made_Object-depiction>
+  a void:Dataset;
+  void:property <http://xmlns.com/foaf/0.1/depiction>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!b5b08559!-E22_Man-Made_Object-depiction-E38_Image>;
+  void:triples "41758"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!b5b08559!-E22_Man-Made_Object-depiction-E38_Image>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E38_Image>;
+  void:triples "41758"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_0dcb272a> a void:Linkset;
+  void:linkPredicate <http://xmlns.com/foaf/0.1/depiction>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!370b85c0!E38_Image> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!c8cbf0f6!-E22_Man-Made_Object-homepage>
+  a void:Dataset;
+  void:property <http://xmlns.com/foaf/0.1/homepage>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!f679d5f9!-E22_Man-Made_Object-homepage-Document>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!f679d5f9!-E22_Man-Made_Object-homepage-Document>
+  a void:Dataset;
+  void:class <http://xmlns.com/foaf/0.1/Document>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_bdbd2f68> a void:Linkset;
+  void:linkPredicate <http://xmlns.com/foaf/0.1/homepage>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!00b0593d!E22_Man-Made_Object>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!55a05e88!Document> .
+
+<https://rdf.triplydb.org/.well-known/void#default!3a4115a1!E33_Linguistic_Object>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E33_Linguistic_Object>;
+  void:entities "133609"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!8d57d589!-E33_Linguistic_Object-P2_has_type>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!934f6126!-E33_Linguistic_Object-value> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!8d57d589!-E33_Linguistic_Object-P2_has_type>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:triples "139934"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!934f6126!-E33_Linguistic_Object-value>
+  a void:Dataset;
+  void:property rdf:value;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!69893143!-value-string>;
+  void:triples "127647"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!69893143!-value-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/void#default!46974013!E35_Title> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E35_Title>;
+  void:entities "42428"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!d309bc9d!-E35_Title-P2_has_type>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!99fbe3c1!-E35_Title-value> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!d309bc9d!-E35_Title-P2_has_type>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!99fbe3c1!-E35_Title-value> a void:Dataset;
+  void:property rdf:value;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!69893143!-value-string>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!370b85c0!E38_Image> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E38_Image>;
+  void:entities "40879"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!08bffd3b!E39_Actor> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E39_Actor>;
+  void:entities "12873"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!81f8c794!-E39_Actor-P107i_is_current_or_former_member_of>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!03c3d7f5!-E39_Actor-P129i_is_subject_of>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!aa787476!-E39_Actor-P131_is_identified_by>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!909c8995!-E39_Actor-P1_is_identified_by>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!2327afbd!-E39_Actor-P92i_was_brought_into_existence_by>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!872b3efe!-E39_Actor-P93i_was_taken_out_of_existence_by>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!9920dd1e!-E39_Actor-label> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!81f8c794!-E39_Actor-P107i_is_current_or_former_member_of>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P107i_is_current_or_former_member_of>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!1972ab85!-E39_Actor-P107i_is_current_or_former_member_of-E74_Group>;
+  void:triples "7915"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!1972ab85!-E39_Actor-P107i_is_current_or_former_member_of-E74_Group>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E74_Group>;
+  void:triples "7915"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_d4ccbaa9> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P107i_is_current_or_former_member_of>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!08bffd3b!E39_Actor>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!33f35ad4!E74_Group> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!03c3d7f5!-E39_Actor-P129i_is_subject_of>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!e7df96a2!-E39_Actor-P129i_is_subject_of-E33_Linguistic_Object>;
+  void:triples "2252"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e7df96a2!-E39_Actor-P129i_is_subject_of-E33_Linguistic_Object>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E33_Linguistic_Object>;
+  void:triples "2252"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_764c2691> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!08bffd3b!E39_Actor>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!3a4115a1!E33_Linguistic_Object> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!aa787476!-E39_Actor-P131_is_identified_by>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P131_is_identified_by>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!a7f80009!-E39_Actor-P131_is_identified_by-E82_Actor_Appellation>;
+  void:triples "24372"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!a7f80009!-E39_Actor-P131_is_identified_by-E82_Actor_Appellation>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E82_Actor_Appellation>;
+  void:triples "24372"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_0a8fb85c> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P131_is_identified_by>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!08bffd3b!E39_Actor>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!95d3f750!E82_Actor_Appellation> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!909c8995!-E39_Actor-P1_is_identified_by>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!ea471a37!-E39_Actor-P1_is_identified_by-E42_Identifier>;
+  void:triples "8523"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!ea471a37!-E39_Actor-P1_is_identified_by-E42_Identifier>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E42_Identifier>;
+  void:triples "8523"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_9762bf49> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!08bffd3b!E39_Actor>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!4111624a!E42_Identifier> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!2327afbd!-E39_Actor-P92i_was_brought_into_existence_by>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P92i_was_brought_into_existence_by>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!7820bf0e!-E39_Actor-P92i_was_brought_into_existence_by-E63_Beginning_of_Existence>;
+  void:triples "11169"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!7820bf0e!-E39_Actor-P92i_was_brought_into_existence_by-E63_Beginning_of_Existence>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E63_Beginning_of_Existence>;
+  void:triples "11169"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_7722e6e6> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P92i_was_brought_into_existence_by>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!08bffd3b!E39_Actor>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!103544bb!E63_Beginning_of_Existence> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!872b3efe!-E39_Actor-P93i_was_taken_out_of_existence_by>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P93i_was_taken_out_of_existence_by>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!36888a9c!-E39_Actor-P93i_was_taken_out_of_existence_by-E64_End_of_Existence>;
+  void:triples "5356"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!36888a9c!-E39_Actor-P93i_was_taken_out_of_existence_by-E64_End_of_Existence>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E64_End_of_Existence>;
+  void:triples "5356"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_6ecd6cdd> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P93i_was_taken_out_of_existence_by>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!08bffd3b!E39_Actor>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!89d4a83f!E64_End_of_Existence> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!9920dd1e!-E39_Actor-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "8523"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!89967c6f!E40_Legal_Body> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E40_Legal_Body>;
+  void:entities "1"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!470965bd!-E40_Legal_Body-label>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!fe518829!-E40_Legal_Body-exactMatch> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!470965bd!-E40_Legal_Body-label>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!fe518829!-E40_Legal_Body-exactMatch>
+  a void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#exactMatch>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!4111624a!E42_Identifier> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E42_Identifier>;
+  void:entities "93379"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!8d6964de!-E42_Identifier-P2_has_type>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!928f040b!-E42_Identifier-value>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!bb98b8be!-E42_Identifier-label> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!8d6964de!-E42_Identifier-P2_has_type>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:triples "93379"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!928f040b!-E42_Identifier-value>
+  a void:Dataset;
+  void:property rdf:value;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!69893143!-value-string>;
+  void:triples "93379"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!bb98b8be!-E42_Identifier-label>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "50951"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!96549030!E52_Time-Span> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E52_Time-Span>;
+  void:entities "58439"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!420279d3!-E52_Time-Span-P82a_begin_of_the_begin>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!5bff713a!-E52_Time-Span-P82b_end_of_the_end>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!3169d59a!-E52_Time-Span-label> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!420279d3!-E52_Time-Span-P82a_begin_of_the_begin>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P82a_begin_of_the_begin>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!7b5b4e98!-P82a_begin_of_the_begin-date>;
+  void:triples "58513"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!7b5b4e98!-P82a_begin_of_the_begin-date>
+  a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!5bff713a!-E52_Time-Span-P82b_end_of_the_end>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P82b_end_of_the_end>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!e0e01b64!-P82b_end_of_the_end-date>;
+  void:triples "58513"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e0e01b64!-P82b_end_of_the_end-date>
+  a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!3169d59a!-E52_Time-Span-label> a
+    void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "48749"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!a063a3cf!E53_Place> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E53_Place>;
+  void:entities "3636"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!486e12d4!-E53_Place-label> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!486e12d4!-E53_Place-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "3641"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!27cda6f5!E54_Dimension> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E54_Dimension>;
+  void:entities "72009"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!52564764!-E54_Dimension-P2_has_type>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!687872eb!-E54_Dimension-value> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!52564764!-E54_Dimension-P2_has_type>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!d45d545e!-E54_Dimension-P2_has_type-E55_Type>;
+  void:triples "72009"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!d45d545e!-E54_Dimension-P2_has_type-E55_Type>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E55_Type>;
+  void:triples "72009"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_51442fe2> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!27cda6f5!E54_Dimension>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!981410ae!E55_Type> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!687872eb!-E54_Dimension-value> a
+    void:Dataset;
+  void:property rdf:value;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!69893143!-value-string>;
+  void:triples "144648"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!981410ae!E55_Type> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E55_Type>;
+  void:entities "47"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!11bf2f41!-E55_Type-P2_has_type>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!45317cb3!-E55_Type-P91_has_unit>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!101ca91d!-E55_Type-label>, <https://rdf.triplydb.org/.well-known/voiddefault!362a4556!-E55_Type-broadMatch>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!f30af02c!-E55_Type-prefLabel> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!11bf2f41!-E55_Type-P2_has_type>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!45317cb3!-E55_Type-P91_has_unit>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P91_has_unit>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!69944689!-E55_Type-P91_has_unit-E58_Measurement_Unit>;
+  void:triples "10"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!69944689!-E55_Type-P91_has_unit-E58_Measurement_Unit>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E58_Measurement_Unit>;
+  void:triples "10"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_03386b40> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P91_has_unit>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!981410ae!E55_Type>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!b236dd14!E58_Measurement_Unit> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!101ca91d!-E55_Type-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "30"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!362a4556!-E55_Type-broadMatch> a
+    void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#broadMatch>;
+  void:triples "4"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!f30af02c!-E55_Type-prefLabel> a
+    void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#prefLabel>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!f4197c2c!-prefLabel-string>;
+  void:triples "15"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!f4197c2c!-prefLabel-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/void#default!b236dd14!E58_Measurement_Unit>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E58_Measurement_Unit>;
+  void:entities "2"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!145ad6db!-E58_Measurement_Unit-prefLabel> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!145ad6db!-E58_Measurement_Unit-prefLabel>
+  a void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#prefLabel>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!f4197c2c!-prefLabel-string>;
+  void:triples "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!103544bb!E63_Beginning_of_Existence>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E63_Beginning_of_Existence>;
+  void:entities "11169"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!6dfd2b52!-E63_Beginning_of_Existence-P4_has_time-span>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!91e540c4!-E63_Beginning_of_Existence-P7_took_place_at> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!6dfd2b52!-E63_Beginning_of_Existence-P4_has_time-span>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!7864c12c!-E63_Beginning_of_Existence-P4_has_time-span-E52_Time-Span>;
+  void:triples "10853"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!7864c12c!-E63_Beginning_of_Existence-P4_has_time-span-E52_Time-Span>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E52_Time-Span>;
+  void:triples "10853"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_79ee0a59> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!103544bb!E63_Beginning_of_Existence>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!96549030!E52_Time-Span> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!91e540c4!-E63_Beginning_of_Existence-P7_took_place_at>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!9fa4e40e!-E63_Beginning_of_Existence-P7_took_place_at-E53_Place>;
+  void:triples "6778"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!9fa4e40e!-E63_Beginning_of_Existence-P7_took_place_at-E53_Place>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E53_Place>;
+  void:triples "6778"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_4b068a01> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!103544bb!E63_Beginning_of_Existence>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!a063a3cf!E53_Place> .
+
+<https://rdf.triplydb.org/.well-known/void#default!89d4a83f!E64_End_of_Existence>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E64_End_of_Existence>;
+  void:entities "5356"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!4276cf10!-E64_End_of_Existence-P4_has_time-span>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!e50148b5!-E64_End_of_Existence-P7_took_place_at> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!4276cf10!-E64_End_of_Existence-P4_has_time-span>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!acecf761!-E64_End_of_Existence-P4_has_time-span-E52_Time-Span>;
+  void:triples "5158"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!acecf761!-E64_End_of_Existence-P4_has_time-span-E52_Time-Span>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E52_Time-Span>;
+  void:triples "5158"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_c5e39092> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!89d4a83f!E64_End_of_Existence>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!96549030!E52_Time-Span> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e50148b5!-E64_End_of_Existence-P7_took_place_at>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!660342da!-E64_End_of_Existence-P7_took_place_at-E53_Place>;
+  void:triples "3878"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!660342da!-E64_End_of_Existence-P7_took_place_at-E53_Place>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E53_Place>;
+  void:triples "3878"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_0e86d45c> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!89d4a83f!E64_End_of_Existence>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!a063a3cf!E53_Place> .
+
+<https://rdf.triplydb.org/.well-known/void#default!33f35ad4!E74_Group> a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E74_Group>;
+  void:entities "58"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!1b61ab66!-E74_Group-P2_has_type>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!12353f15!-E74_Group-label> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!1b61ab66!-E74_Group-P2_has_type>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:triples "58"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!12353f15!-E74_Group-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "63"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!95d3f750!E82_Actor_Appellation>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E82_Actor_Appellation>;
+  void:entities "40312"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!ff8990de!-E82_Actor_Appellation-P106_is_composed_of>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!6c730b03!-E82_Actor_Appellation-P2_has_type>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!7215d8c4!-E82_Actor_Appellation-value> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!ff8990de!-E82_Actor_Appellation-P106_is_composed_of>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!4edac1ba!-E82_Actor_Appellation-P106_is_composed_of-E82_Actor_Appellation>;
+  void:triples "15940"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!4edac1ba!-E82_Actor_Appellation-P106_is_composed_of-E82_Actor_Appellation>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E82_Actor_Appellation>;
+  void:triples "15940"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_0e78b001> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!95d3f750!E82_Actor_Appellation>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!95d3f750!E82_Actor_Appellation> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!6c730b03!-E82_Actor_Appellation-P2_has_type>
+  a void:Dataset;
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!38c94a0d!-E82_Actor_Appellation-P2_has_type-E55_Type>;
+  void:triples "40312"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!38c94a0d!-E82_Actor_Appellation-P2_has_type-E55_Type>
+  a void:Dataset;
+  void:class <http://www.cidoc-crm.org/cidoc-crm/E55_Type>;
+  void:triples "31306"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_e6d5fc28> a void:Linkset;
+  void:linkPredicate <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!95d3f750!E82_Actor_Appellation>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!981410ae!E55_Type> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!7215d8c4!-E82_Actor_Appellation-value>
+  a void:Dataset;
+  void:property rdf:value;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!69893143!-value-string>;
+  void:triples "40341"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!55a05e88!Document> a void:Dataset;
+  void:class <http://xmlns.com/foaf/0.1/Document>;
+  void:entities "42429"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!46c5c1e7!-Document-label> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!46c5c1e7!-Document-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddefault!d78095e2!-label-string>;
+  void:triples "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!0f809227!contributor> void:property
+    dcterms:contributor;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!f31288f4!created> void:property
+    dcterms:created;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!abcbc6c6!creator> void:property
+    dcterms:creator;
+  void:triples "2"^^xsd:long;
+  void:distinctSubjects "2"^^xsd:long;
+  void:distinctObjects "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!65564f6f!date> void:property dcterms:date;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!feda1d30!description> void:property
+    dcterms:description;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!c86e1300!issued> void:property
+    dcterms:issued;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!3494e2ce!license> void:property
+    dcterms:license;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!3e2f60da!modified> void:property
+    dcterms:modified;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!9259d4c1!publisher> void:property
+    dcterms:publisher;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!0db2db6b!source> void:property
+    dcterms:source;
+  void:triples "14"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "14"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!256bd150!subject> void:property
+    dcterms:subject;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!3f2ae919!title> void:property dcterms:title;
+  void:triples "2"^^xsd:long;
+  void:distinctSubjects "2"^^xsd:long;
+  void:distinctObjects "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!08f75ea5!classes> void:property
+    void:classes;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!4c6fe9ae!dataDump> void:property
+    void:dataDump;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!52f602fa!entities> void:property
+    void:entities;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!c4ea875c!exampleResource> void:property
+    void:exampleResource;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!92413d47!feature> void:property
+    void:feature;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!35ff777c!properties> void:property
+    void:properties;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!64fc923b!sparqlEndpoint> void:property
+    void:sparqlEndpoint;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!b5b09137!triples> void:property
+    void:triples;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!9fe4bbe8!uriSpace> void:property
+    void:uriSpace;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!9bd910c3!vocabulary> void:property
+    void:vocabulary;
+  void:triples "7"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "7"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!6fb43f60!P102_has_title> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P102_has_title>;
+  void:triples "42428"^^xsd:long;
+  void:distinctSubjects "42428"^^xsd:long;
+  void:distinctObjects "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!adedaa2d!P106_is_composed_of> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of>;
+  void:triples "15940"^^xsd:long;
+  void:distinctSubjects "8038"^^xsd:long;
+  void:distinctObjects "15940"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!be7e8275!P107i_is_current_or_former_member_of>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P107i_is_current_or_former_member_of>;
+  void:triples "7915"^^xsd:long;
+  void:distinctSubjects "7915"^^xsd:long;
+  void:distinctObjects "58"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!244037f0!P108i_was_produced_by>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P108i_was_produced_by>;
+  void:triples "42535"^^xsd:long;
+  void:distinctSubjects "42535"^^xsd:long;
+  void:distinctObjects "42535"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!d36f4a3b!P129i_is_subject_of> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P129i_is_subject_of>;
+  void:triples "6325"^^xsd:long;
+  void:distinctSubjects "6109"^^xsd:long;
+  void:distinctObjects "6325"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!bc6fa4a1!P131_is_identified_by>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P131_is_identified_by>;
+  void:triples "24372"^^xsd:long;
+  void:distinctSubjects "8844"^^xsd:long;
+  void:distinctObjects "24372"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!43693f3f!P14_carried_out_by> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P14_carried_out_by>;
+  void:triples "41299"^^xsd:long;
+  void:distinctSubjects "39561"^^xsd:long;
+  void:distinctObjects "7684"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!569c870e!P1_is_identified_by> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by>;
+  void:triples "93379"^^xsd:long;
+  void:distinctSubjects "50951"^^xsd:long;
+  void:distinctObjects "93379"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!a1863bfa!P21_had_general_purpose>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P21_had_general_purpose>;
+  void:triples "42428"^^xsd:long;
+  void:distinctSubjects "42428"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!d8bae48c!P2_has_type> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P2_has_type>;
+  void:triples "429426"^^xsd:long;
+  void:distinctSubjects "423101"^^xsd:long;
+  void:distinctObjects "56"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!4952a3a3!P41i_was_classified_by>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P41i_was_classified_by>;
+  void:triples "42428"^^xsd:long;
+  void:distinctSubjects "42428"^^xsd:long;
+  void:distinctObjects "42428"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!dbfd9011!P42_assigned> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P42_assigned>;
+  void:triples "41305"^^xsd:long;
+  void:distinctSubjects "41305"^^xsd:long;
+  void:distinctObjects "28"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!4229e2aa!P43_has_dimension> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P43_has_dimension>;
+  void:triples "72009"^^xsd:long;
+  void:distinctSubjects "34986"^^xsd:long;
+  void:distinctObjects "72009"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!659cbfd8!P46_is_composed_of> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P46_is_composed_of>;
+  void:triples "34986"^^xsd:long;
+  void:distinctSubjects "28884"^^xsd:long;
+  void:distinctObjects "34986"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!734bfcae!P4_has_time-span> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span>;
+  void:triples "58439"^^xsd:long;
+  void:distinctSubjects "58429"^^xsd:long;
+  void:distinctObjects "58439"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!103fd29f!P52_has_current_owner>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P52_has_current_owner>;
+  void:triples "42428"^^xsd:long;
+  void:distinctSubjects "42428"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!80008085!P67i_is_referred_to_by>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by>;
+  void:triples "127284"^^xsd:long;
+  void:distinctSubjects "42428"^^xsd:long;
+  void:distinctObjects "127284"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!45eee039!P7_took_place_at> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at>;
+  void:triples "10656"^^xsd:long;
+  void:distinctSubjects "10648"^^xsd:long;
+  void:distinctObjects "3636"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!a2021591!P82a_begin_of_the_begin>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P82a_begin_of_the_begin>;
+  void:triples "58513"^^xsd:long;
+  void:distinctSubjects "58439"^^xsd:long;
+  void:distinctObjects "543"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!bfc6c9d1!P82b_end_of_the_end> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P82b_end_of_the_end>;
+  void:triples "58513"^^xsd:long;
+  void:distinctSubjects "58439"^^xsd:long;
+  void:distinctObjects "549"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!39cf6675!P91_has_unit> void:property
+    <http://www.cidoc-crm.org/cidoc-crm/P91_has_unit>;
+  void:triples "10"^^xsd:long;
+  void:distinctSubjects "5"^^xsd:long;
+  void:distinctObjects "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!60a062f8!P92i_was_brought_into_existence_by>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P92i_was_brought_into_existence_by>;
+  void:triples "11169"^^xsd:long;
+  void:distinctSubjects "11169"^^xsd:long;
+  void:distinctObjects "11169"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!90f7488c!P93i_was_taken_out_of_existence_by>
+  void:property <http://www.cidoc-crm.org/cidoc-crm/P93i_was_taken_out_of_existence_by>;
+  void:triples "5356"^^xsd:long;
+  void:distinctSubjects "5356"^^xsd:long;
+  void:distinctObjects "5356"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!c74e2b73!type> void:property rdf:type;
+  void:triples "719226"^^xsd:long, "371"^^xsd:long;
+  void:distinctSubjects "719226"^^xsd:long, "371"^^xsd:long;
+  void:distinctObjects "22"^^xsd:long, "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!ee5b34c7!value> void:property rdf:value;
+  void:triples "448443"^^xsd:long;
+  void:distinctSubjects "373836"^^xsd:long;
+  void:distinctObjects "196558"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!4f75ce12!label> void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "231800"^^xsd:long, "2352"^^xsd:long;
+  void:distinctSubjects "231714"^^xsd:long, "371"^^xsd:long;
+  void:distinctObjects "140525"^^xsd:long, "2198"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!aac69a68!broadMatch> void:property
+    <http://www.w3.org/2004/02/skos/core#broadMatch>;
+  void:triples "4"^^xsd:long;
+  void:distinctSubjects "4"^^xsd:long;
+  void:distinctObjects "4"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!061414c2!exactMatch> void:property
+    <http://www.w3.org/2004/02/skos/core#exactMatch>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!8d3b7b43!prefLabel> void:property
+    <http://www.w3.org/2004/02/skos/core#prefLabel>;
+  void:triples "17"^^xsd:long;
+  void:distinctSubjects "16"^^xsd:long;
+  void:distinctObjects "17"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!07fe8d09!depiction> void:property
+    <http://xmlns.com/foaf/0.1/depiction>;
+  void:triples "41758"^^xsd:long;
+  void:distinctSubjects "35226"^^xsd:long;
+  void:distinctObjects "40879"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!0d30180e!homepage> void:property
+    <http://xmlns.com/foaf/0.1/homepage>;
+  void:triples "42429"^^xsd:long;
+  void:distinctSubjects "42429"^^xsd:long;
+  void:distinctObjects "42429"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!44e48c09!primaryTopic> void:property
+    <http://xmlns.com/foaf/0.1/primaryTopic>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://api.triplydb.com/datasets/smithsonian/american-art-museum/services/american-art-museum/sparql#sparql-default-dataset>
+  :namedGraph <https://iisg.amsterdam/graph/cshapes/data>, <https://triplydb.com/cidoc/crm/graphs/default>,
+    <https://iisg.amsterdam/graph/cshapes/vocab>, <https://iisg.amsterdam/graph/cshapes/meta> .
+
+<https://iisg.amsterdam/graph/cshapes/data> a :NamedGraph;
+  :name <https://iisg.amsterdam/graph/cshapes/data>;
+  :graph <https://rdf.triplydb.org/.well-known/void#_graph_data!48c586bf> .
+
+<https://rdf.triplydb.org/.well-known/void#_graph_data!48c586bf> a :Graph;
+  void:triples "5953"^^xsd:long;
+  void:classes "4"^^xsd:long;
+  void:classPartition <https://rdf.triplydb.org/.well-known/void#data!9e81a854!Geometry>,
+    <https://rdf.triplydb.org/.well-known/void#data!c27b9bc2!Capital>, <https://rdf.triplydb.org/.well-known/void#data!a4ad6e97!Country>,
+    <https://rdf.triplydb.org/.well-known/void#data!e1f53c02!CountrySlice>;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/void#data!ea758cf9!asWKT>,
+    <https://rdf.triplydb.org/.well-known/void#data!3348f96c!hasGeometry>, <https://rdf.triplydb.org/.well-known/void#data!c74e2b73!type>,
+    <https://rdf.triplydb.org/.well-known/void#data!4f75ce12!label>, <https://rdf.triplydb.org/.well-known/void#data!3bb1bd14!area>,
+    <https://rdf.triplydb.org/.well-known/void#data!6669ace2!capital>, <https://rdf.triplydb.org/.well-known/void#data!9efbaceb!cowCode>,
+    <https://rdf.triplydb.org/.well-known/void#data!1db2b817!cowEnd>, <https://rdf.triplydb.org/.well-known/void#data!144999b3!cowStart>,
+    <https://rdf.triplydb.org/.well-known/void#data!cb97b80f!gwCode>, <https://rdf.triplydb.org/.well-known/void#data!523f6bf0!gwEnd>,
+    <https://rdf.triplydb.org/.well-known/void#data!2a7ba387!gwStart>, <https://rdf.triplydb.org/.well-known/void#data!1cd3f5c7!hasTemporalSlice>,
+    <https://rdf.triplydb.org/.well-known/void#data!b135171a!isoAlpha2>, <https://rdf.triplydb.org/.well-known/void#data!15c98607!isoAlpha3>,
+    <https://rdf.triplydb.org/.well-known/void#data!6e9fb846!isoName>, <https://rdf.triplydb.org/.well-known/void#data!9c98e405!isoNumber>;
+  void:distinctObjects "5817"^^xsd:long;
+  void_ext:distinctLiterals "2428"^^xsd:long;
+  void_ext:distinctIRIReferenceObjects "3389"^^xsd:long;
+  void:distinctSubjects "1164"^^xsd:long;
+  void_ext:distinctIRIReferenceSubjects "1164"^^xsd:long;
+  void:subset <https://rdf.triplydb.org/.well-known/void#linkset_335bcf69>, <https://rdf.triplydb.org/.well-known/void#linkset_5798f86e>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_229e5f55>, <https://rdf.triplydb.org/.well-known/void#linkset_2d27528a> .
+
+<https://rdf.triplydb.org/.well-known/void#data!9e81a854!Geometry> a void:Dataset;
+  void:class <http://www.opengis.net/ont/geosparql#Geometry>;
+  void:entities "510"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddata!9ba57d3b!-Geometry-asWKT> .
+
+<https://rdf.triplydb.org/.well-known/voiddata!9ba57d3b!-Geometry-asWKT> a void:Dataset;
+  void:property <http://www.opengis.net/ont/geosparql#asWKT>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!b4d680db!-asWKT-Geometry>;
+  void:triples "510"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!b4d680db!-asWKT-Geometry> a void:Dataset;
+  void_ext:datatype <http://www.openlinksw.com/schemas/virtrdf#Geometry> .
+
+<https://rdf.triplydb.org/.well-known/void#data!c27b9bc2!Capital> a void:Dataset;
+  void:class <https://iisg.amsterdam/vocab/Capital>;
+  void:entities "201"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddata!c7064488!-Capital-hasGeometry>,
+    <https://rdf.triplydb.org/.well-known/voiddata!86a3daab!-Capital-label> .
+
+<https://rdf.triplydb.org/.well-known/voiddata!c7064488!-Capital-hasGeometry> a void:Dataset;
+  void:property <http://www.opengis.net/ont/geosparql#hasGeometry>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddata!0d7082df!-Capital-hasGeometry-Geometry>;
+  void:triples "255"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!0d7082df!-Capital-hasGeometry-Geometry>
+  a void:Dataset;
+  void:class <http://www.opengis.net/ont/geosparql#Geometry>;
+  void:triples "255"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_335bcf69> a void:Linkset;
+  void:linkPredicate <http://www.opengis.net/ont/geosparql#hasGeometry>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#data!c27b9bc2!Capital>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#data!9e81a854!Geometry> .
+
+<https://rdf.triplydb.org/.well-known/voiddata!86a3daab!-Capital-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "201"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!a4ad6e97!Country> a void:Dataset;
+  void:class <https://iisg.amsterdam/vocab/Country>;
+  void:entities "207"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddata!74e9a9b7!-Country-label>,
+    <https://rdf.triplydb.org/.well-known/voiddata!6491985a!-Country-hasTemporalSlice> .
+
+<https://rdf.triplydb.org/.well-known/voiddata!74e9a9b7!-Country-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "207"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!6491985a!-Country-hasTemporalSlice>
+  a void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/hasTemporalSlice>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddata!0ec70164!-Country-hasTemporalSlice-CountrySlice>;
+  void:triples "246"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!0ec70164!-Country-hasTemporalSlice-CountrySlice>
+  a void:Dataset;
+  void:class <https://iisg.amsterdam/vocab/CountrySlice>;
+  void:triples "246"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_5798f86e> a void:Linkset;
+  void:linkPredicate <https://iisg.amsterdam/vocab/hasTemporalSlice>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#data!a4ad6e97!Country>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#data!e1f53c02!CountrySlice> .
+
+<https://rdf.triplydb.org/.well-known/void#data!e1f53c02!CountrySlice> a void:Dataset;
+  void:class <https://iisg.amsterdam/vocab/CountrySlice>;
+  void:entities "246"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddata!7bfd0a10!-CountrySlice-hasGeometry>,
+    <https://rdf.triplydb.org/.well-known/voiddata!e9470052!-CountrySlice-label>, <https://rdf.triplydb.org/.well-known/voiddata!ab7da38f!-CountrySlice-area>,
+    <https://rdf.triplydb.org/.well-known/voiddata!20ae5560!-CountrySlice-capital>, <https://rdf.triplydb.org/.well-known/voiddata!a809eae7!-CountrySlice-cowCode>,
+    <https://rdf.triplydb.org/.well-known/voiddata!7f40ea33!-CountrySlice-cowEnd>, <https://rdf.triplydb.org/.well-known/voiddata!f40a6b83!-CountrySlice-cowStart>,
+    <https://rdf.triplydb.org/.well-known/voiddata!5f3f965c!-CountrySlice-gwCode>, <https://rdf.triplydb.org/.well-known/voiddata!17716a00!-CountrySlice-gwEnd>,
+    <https://rdf.triplydb.org/.well-known/voiddata!021f5af5!-CountrySlice-gwStart>, <https://rdf.triplydb.org/.well-known/voiddata!6d8d1c0c!-CountrySlice-isoAlpha2>,
+    <https://rdf.triplydb.org/.well-known/voiddata!934c63f1!-CountrySlice-isoAlpha3>,
+    <https://rdf.triplydb.org/.well-known/voiddata!b10cbc98!-CountrySlice-isoName>, <https://rdf.triplydb.org/.well-known/voiddata!f653a089!-CountrySlice-isoNumber> .
+
+<https://rdf.triplydb.org/.well-known/voiddata!7bfd0a10!-CountrySlice-hasGeometry>
+  a void:Dataset;
+  void:property <http://www.opengis.net/ont/geosparql#hasGeometry>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddata!c2d3f593!-CountrySlice-hasGeometry-Geometry>;
+  void:triples "255"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!c2d3f593!-CountrySlice-hasGeometry-Geometry>
+  a void:Dataset;
+  void:class <http://www.opengis.net/ont/geosparql#Geometry>;
+  void:triples "255"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_229e5f55> a void:Linkset;
+  void:linkPredicate <http://www.opengis.net/ont/geosparql#hasGeometry>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#data!e1f53c02!CountrySlice>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#data!9e81a854!Geometry> .
+
+<https://rdf.triplydb.org/.well-known/voiddata!e9470052!-CountrySlice-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "246"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!ab7da38f!-CountrySlice-area> a void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/area>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!d1c555cd!-area-double>;
+  void:triples "255"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!d1c555cd!-area-double> a void:Dataset;
+  void_ext:datatype xsd:double .
+
+<https://rdf.triplydb.org/.well-known/voiddata!20ae5560!-CountrySlice-capital> a void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/capital>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddata!de27b527!-CountrySlice-capital-Capital>;
+  void:triples "246"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!de27b527!-CountrySlice-capital-Capital>
+  a void:Dataset;
+  void:class <https://iisg.amsterdam/vocab/Capital>;
+  void:triples "246"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_2d27528a> a void:Linkset;
+  void:linkPredicate <https://iisg.amsterdam/vocab/capital>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#data!e1f53c02!CountrySlice>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#data!c27b9bc2!Capital> .
+
+<https://rdf.triplydb.org/.well-known/voiddata!a809eae7!-CountrySlice-cowCode> a void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/cowCode>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!47c42eea!-cowCode-string>;
+  void:triples "245"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!47c42eea!-cowCode-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddata!7f40ea33!-CountrySlice-cowEnd> a void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/cowEnd>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!a9d3d91f!-cowEnd-date>;
+  void:triples "246"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!a9d3d91f!-cowEnd-date> a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddata!f40a6b83!-CountrySlice-cowStart> a
+    void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/cowStart>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!dac9564a!-cowStart-date>;
+  void:triples "246"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!dac9564a!-cowStart-date> a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddata!5f3f965c!-CountrySlice-gwCode> a void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/gwCode>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!e9ff23b2!-gwCode-string>;
+  void:triples "247"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!e9ff23b2!-gwCode-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddata!17716a00!-CountrySlice-gwEnd> a void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/gwEnd>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!b85f2d75!-gwEnd-date>;
+  void:triples "248"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!b85f2d75!-gwEnd-date> a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddata!021f5af5!-CountrySlice-gwStart> a void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/gwStart>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!3d524310!-gwStart-date>;
+  void:triples "248"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!3d524310!-gwStart-date> a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voiddata!6d8d1c0c!-CountrySlice-isoAlpha2> a
+    void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/isoAlpha2>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!7951cc64!-isoAlpha2-string>;
+  void:triples "222"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!7951cc64!-isoAlpha2-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddata!934c63f1!-CountrySlice-isoAlpha3> a
+    void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/isoAlpha3>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!d8974843!-isoAlpha3-string>;
+  void:triples "222"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!d8974843!-isoAlpha3-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voiddata!b10cbc98!-CountrySlice-isoName> a void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/isoName>;
+  void:triples "222"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!f653a089!-CountrySlice-isoNumber> a
+    void:Dataset;
+  void:property <https://iisg.amsterdam/vocab/isoNumber>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voiddata!2f11d9e0!-isoNumber-positiveInteger>;
+  void:triples "222"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddata!2f11d9e0!-isoNumber-positiveInteger>
+  a void:Dataset;
+  void_ext:datatype xsd:positiveInteger .
+
+<https://rdf.triplydb.org/.well-known/void#data!ea758cf9!asWKT> void:property <http://www.opengis.net/ont/geosparql#asWKT>;
+  void:triples "510"^^xsd:long;
+  void:distinctSubjects "510"^^xsd:long;
+  void:distinctObjects "456"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!3348f96c!hasGeometry> void:property
+    <http://www.opengis.net/ont/geosparql#hasGeometry>;
+  void:triples "510"^^xsd:long;
+  void:distinctSubjects "447"^^xsd:long;
+  void:distinctObjects "510"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!c74e2b73!type> void:property rdf:type;
+  void:triples "1164"^^xsd:long;
+  void:distinctSubjects "1164"^^xsd:long;
+  void:distinctObjects "4"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!4f75ce12!label> void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "654"^^xsd:long;
+  void:distinctSubjects "654"^^xsd:long;
+  void:distinctObjects "649"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!3bb1bd14!area> void:property <https://iisg.amsterdam/vocab/area>;
+  void:triples "255"^^xsd:long;
+  void:distinctSubjects "246"^^xsd:long;
+  void:distinctObjects "248"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!6669ace2!capital> void:property <https://iisg.amsterdam/vocab/capital>;
+  void:triples "246"^^xsd:long;
+  void:distinctSubjects "246"^^xsd:long;
+  void:distinctObjects "201"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!9efbaceb!cowCode> void:property <https://iisg.amsterdam/vocab/cowCode>;
+  void:triples "245"^^xsd:long;
+  void:distinctSubjects "245"^^xsd:long;
+  void:distinctObjects "202"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!1db2b817!cowEnd> void:property <https://iisg.amsterdam/vocab/cowEnd>;
+  void:triples "246"^^xsd:long;
+  void:distinctSubjects "245"^^xsd:long;
+  void:distinctObjects "41"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!144999b3!cowStart> void:property <https://iisg.amsterdam/vocab/cowStart>;
+  void:triples "246"^^xsd:long;
+  void:distinctSubjects "245"^^xsd:long;
+  void:distinctObjects "145"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!cb97b80f!gwCode> void:property <https://iisg.amsterdam/vocab/gwCode>;
+  void:triples "247"^^xsd:long;
+  void:distinctSubjects "246"^^xsd:long;
+  void:distinctObjects "202"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!523f6bf0!gwEnd> void:property <https://iisg.amsterdam/vocab/gwEnd>;
+  void:triples "248"^^xsd:long;
+  void:distinctSubjects "241"^^xsd:long;
+  void:distinctObjects "43"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!2a7ba387!gwStart> void:property <https://iisg.amsterdam/vocab/gwStart>;
+  void:triples "248"^^xsd:long;
+  void:distinctSubjects "241"^^xsd:long;
+  void:distinctObjects "138"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!1cd3f5c7!hasTemporalSlice> void:property
+    <https://iisg.amsterdam/vocab/hasTemporalSlice>;
+  void:triples "246"^^xsd:long;
+  void:distinctSubjects "207"^^xsd:long;
+  void:distinctObjects "246"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!b135171a!isoAlpha2> void:property
+    <https://iisg.amsterdam/vocab/isoAlpha2>;
+  void:triples "222"^^xsd:long;
+  void:distinctSubjects "222"^^xsd:long;
+  void:distinctObjects "200"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!15c98607!isoAlpha3> void:property
+    <https://iisg.amsterdam/vocab/isoAlpha3>;
+  void:triples "222"^^xsd:long;
+  void:distinctSubjects "222"^^xsd:long;
+  void:distinctObjects "201"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!6e9fb846!isoName> void:property <https://iisg.amsterdam/vocab/isoName>;
+  void:triples "222"^^xsd:long;
+  void:distinctSubjects "222"^^xsd:long;
+  void:distinctObjects "203"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#data!9c98e405!isoNumber> void:property
+    <https://iisg.amsterdam/vocab/isoNumber>;
+  void:triples "222"^^xsd:long;
+  void:distinctSubjects "222"^^xsd:long;
+  void:distinctObjects "205"^^xsd:long .
+
+<https://triplydb.com/cidoc/crm/graphs/default> a :NamedGraph;
+  :name <https://triplydb.com/cidoc/crm/graphs/default>;
+  :graph <https://rdf.triplydb.org/.well-known/void#_graph_default!92532c9d> .
+
+<https://rdf.triplydb.org/.well-known/void#_graph_default!92532c9d> a :Graph;
+  void:triples "3790"^^xsd:long;
+  void:classes "2"^^xsd:long;
+  void:classPartition <https://rdf.triplydb.org/.well-known/void#default!80029ef2!Property>,
+    <https://rdf.triplydb.org/.well-known/void#default!ad808933!Class>;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/void#default!c74e2b73!type>,
+    <https://rdf.triplydb.org/.well-known/void#default!dacf627f!comment>, <https://rdf.triplydb.org/.well-known/void#default!d89567f0!domain>,
+    <https://rdf.triplydb.org/.well-known/void#default!4f75ce12!label>, <https://rdf.triplydb.org/.well-known/void#default!578d0880!range>,
+    <https://rdf.triplydb.org/.well-known/void#default!b6c99360!subClassOf>, <https://rdf.triplydb.org/.well-known/void#default!b60d90ef!subPropertyOf>;
+  void:distinctObjects "5006"^^xsd:long;
+  void_ext:distinctLiterals "2435"^^xsd:long;
+  void_ext:distinctIRIReferenceObjects "2571"^^xsd:long;
+  void:distinctSubjects "371"^^xsd:long;
+  void_ext:distinctIRIReferenceSubjects "371"^^xsd:long;
+  void:subset <https://rdf.triplydb.org/.well-known/void#linkset_7d0d6e69>, <https://rdf.triplydb.org/.well-known/void#linkset_9fe6a9f8>,
+    <https://rdf.triplydb.org/.well-known/void#linkset_a63e4789>, <https://rdf.triplydb.org/.well-known/void#linkset_17adf65a> .
+
+<https://rdf.triplydb.org/.well-known/void#default!80029ef2!Property> a void:Dataset;
+  void:class rdf:Property;
+  void:entities "287"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!e1e9f836!-Property-comment>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!09cce937!-Property-domain>, <https://rdf.triplydb.org/.well-known/voiddefault!a8f3565c!-Property-label>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!d92f1470!-Property-range>, <https://rdf.triplydb.org/.well-known/voiddefault!26059b72!-Property-subPropertyOf> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e1e9f836!-Property-comment> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#comment>;
+  void:triples "153"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!09cce937!-Property-domain> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#domain>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!9ad64f36!-Property-domain-Class>;
+  void:triples "287"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!9ad64f36!-Property-domain-Class>
+  a void:Dataset;
+  void:class <http://www.w3.org/2000/01/rdf-schema#Class>;
+  void:triples "287"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_7d0d6e69> a void:Linkset;
+  void:linkPredicate <http://www.w3.org/2000/01/rdf-schema#domain>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!80029ef2!Property>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!ad808933!Class> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!a8f3565c!-Property-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "1796"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!d92f1470!-Property-range> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#range>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!29f46405!-Property-range-Class>;
+  void:triples "287"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!29f46405!-Property-range-Class>
+  a void:Dataset;
+  void:class <http://www.w3.org/2000/01/rdf-schema#Class>;
+  void:triples "275"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_9fe6a9f8> a void:Linkset;
+  void:linkPredicate <http://www.w3.org/2000/01/rdf-schema#range>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!80029ef2!Property>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!ad808933!Class> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!26059b72!-Property-subPropertyOf>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!3b0bb3fa!-Property-subPropertyOf-Property>;
+  void:triples "158"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!3b0bb3fa!-Property-subPropertyOf-Property>
+  a void:Dataset;
+  void:class rdf:Property;
+  void:triples "158"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_a63e4789> a void:Linkset;
+  void:linkPredicate <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!80029ef2!Property>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!80029ef2!Property> .
+
+<https://rdf.triplydb.org/.well-known/void#default!ad808933!Class> a void:Dataset;
+  void:class <http://www.w3.org/2000/01/rdf-schema#Class>;
+  void:entities "84"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voiddefault!d1201ec1!-Class-comment>,
+    <https://rdf.triplydb.org/.well-known/voiddefault!929f81f3!-Class-label>, <https://rdf.triplydb.org/.well-known/voiddefault!90f24eb2!-Class-subClassOf> .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!d1201ec1!-Class-comment> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#comment>;
+  void:triples "84"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!929f81f3!-Class-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "556"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!90f24eb2!-Class-subClassOf> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#subClassOf>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voiddefault!e6bea7a5!-Class-subClassOf-Class>;
+  void:triples "98"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voiddefault!e6bea7a5!-Class-subClassOf-Class>
+  a void:Dataset;
+  void:class <http://www.w3.org/2000/01/rdf-schema#Class>;
+  void:triples "98"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_17adf65a> a void:Linkset;
+  void:linkPredicate <http://www.w3.org/2000/01/rdf-schema#subClassOf>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#default!ad808933!Class>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#default!ad808933!Class> .
+
+<https://rdf.triplydb.org/.well-known/void#default!dacf627f!comment> void:property
+    <http://www.w3.org/2000/01/rdf-schema#comment>;
+  void:triples "237"^^xsd:long;
+  void:distinctSubjects "237"^^xsd:long;
+  void:distinctObjects "237"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!d89567f0!domain> void:property
+    <http://www.w3.org/2000/01/rdf-schema#domain>;
+  void:triples "287"^^xsd:long;
+  void:distinctSubjects "287"^^xsd:long;
+  void:distinctObjects "71"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!578d0880!range> void:property <http://www.w3.org/2000/01/rdf-schema#range>;
+  void:triples "287"^^xsd:long;
+  void:distinctSubjects "287"^^xsd:long;
+  void:distinctObjects "73"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!b6c99360!subClassOf> void:property
+    <http://www.w3.org/2000/01/rdf-schema#subClassOf>;
+  void:triples "98"^^xsd:long;
+  void:distinctSubjects "83"^^xsd:long;
+  void:distinctObjects "36"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#default!b60d90ef!subPropertyOf> void:property
+    <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>;
+  void:triples "158"^^xsd:long;
+  void:distinctSubjects "148"^^xsd:long;
+  void:distinctObjects "58"^^xsd:long .
+
+<https://iisg.amsterdam/graph/cshapes/vocab> a :NamedGraph;
+  :name <https://iisg.amsterdam/graph/cshapes/vocab>;
+  :graph <https://rdf.triplydb.org/.well-known/void#_graph_vocab!7a4ab253> .
+
+<https://rdf.triplydb.org/.well-known/void#_graph_vocab!7a4ab253> a :Graph;
+  void:triples "147"^^xsd:long;
+  void:classes "2"^^xsd:long;
+  void:classPartition <https://rdf.triplydb.org/.well-known/void#vocab!00a4a1cd!Feature>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!f455feb0!NodeShape>;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/void#vocab!3536baaa!first>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!6a744d33!rest>, <https://rdf.triplydb.org/.well-known/void#vocab!c74e2b73!type>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!dacf627f!comment>, <https://rdf.triplydb.org/.well-known/void#vocab!d89567f0!domain>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!4f75ce12!label>, <https://rdf.triplydb.org/.well-known/void#vocab!578d0880!range>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!b6c99360!subClassOf>, <https://rdf.triplydb.org/.well-known/void#vocab!6151af14!class>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!5f51410e!closed>, <https://rdf.triplydb.org/.well-known/void#vocab!7a2b1e65!datatype>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!9fc80c6d!ignoredProperties>, <https://rdf.triplydb.org/.well-known/void#vocab!1e75423e!maxCount>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!a50ff82b!minCount>, <https://rdf.triplydb.org/.well-known/void#vocab!50c71b37!nodeKind>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!5a9b4967!path>, <https://rdf.triplydb.org/.well-known/void#vocab!625d6b31!property>,
+    <https://rdf.triplydb.org/.well-known/void#vocab!006e3d85!targetClass>;
+  void:distinctObjects "121"^^xsd:long;
+  void_ext:distinctLiterals "33"^^xsd:long;
+  void_ext:distinctIRIReferenceObjects "88"^^xsd:long;
+  void:distinctSubjects "42"^^xsd:long;
+  void_ext:distinctIRIReferenceSubjects "42"^^xsd:long;
+  void:subset <https://rdf.triplydb.org/.well-known/void#linkset_13480b60> .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!00a4a1cd!Feature> a void:Dataset;
+  void:class <http://www.w3.org/2003/01/geo/wgs84_pos#Feature>;
+  void:entities "2"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voidvocab!f8431539!-Feature-label> .
+
+<https://rdf.triplydb.org/.well-known/voidvocab!f8431539!-Feature-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!f455feb0!NodeShape> a void:Dataset;
+  void:class <http://www.w3.org/ns/shacl#NodeShape>;
+  void:entities "3"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voidvocab!e590913a!-NodeShape-closed>,
+    <https://rdf.triplydb.org/.well-known/voidvocab!6daf4838!-NodeShape-ignoredProperties>,
+    <https://rdf.triplydb.org/.well-known/voidvocab!76b06457!-NodeShape-property>, <https://rdf.triplydb.org/.well-known/voidvocab!07d89a76!-NodeShape-targetClass> .
+
+<https://rdf.triplydb.org/.well-known/voidvocab!e590913a!-NodeShape-closed> a void:Dataset;
+  void:property <http://www.w3.org/ns/shacl#closed>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voidvocab!584d4040!-closed-boolean>;
+  void:triples "3"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidvocab!584d4040!-closed-boolean> a void:Dataset;
+  void_ext:datatype xsd:boolean .
+
+<https://rdf.triplydb.org/.well-known/voidvocab!6daf4838!-NodeShape-ignoredProperties>
+  a void:Dataset;
+  void:property <http://www.w3.org/ns/shacl#ignoredProperties>;
+  void:triples "3"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidvocab!76b06457!-NodeShape-property> a void:Dataset;
+  void:property <http://www.w3.org/ns/shacl#property>;
+  void:triples "17"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidvocab!07d89a76!-NodeShape-targetClass> a
+    void:Dataset;
+  void:property <http://www.w3.org/ns/shacl#targetClass>;
+  void:classPartition <https://rdf.triplydb.org/.well-known/voidvocab!bbd95f30!-NodeShape-targetClass-Feature>;
+  void:triples "3"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidvocab!bbd95f30!-NodeShape-targetClass-Feature>
+  a void:Dataset;
+  void:class <http://www.w3.org/2003/01/geo/wgs84_pos#Feature>;
+  void:triples "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#linkset_13480b60> a void:Linkset;
+  void:linkPredicate <http://www.w3.org/ns/shacl#targetClass>;
+  void:subjectsTarget <https://rdf.triplydb.org/.well-known/void#vocab!f455feb0!NodeShape>;
+  void:objectsTarget <https://rdf.triplydb.org/.well-known/void#vocab!00a4a1cd!Feature> .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!3536baaa!first> void:property rdf:first;
+  void:triples "5"^^xsd:long;
+  void:distinctSubjects "5"^^xsd:long;
+  void:distinctObjects "3"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!6a744d33!rest> void:property rdf:rest;
+  void:triples "5"^^xsd:long;
+  void:distinctSubjects "5"^^xsd:long;
+  void:distinctObjects "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!c74e2b73!type> void:property rdf:type;
+  void:triples "5"^^xsd:long;
+  void:distinctSubjects "5"^^xsd:long;
+  void:distinctObjects "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!dacf627f!comment> void:property <http://www.w3.org/2000/01/rdf-schema#comment>;
+  void:triples "14"^^xsd:long;
+  void:distinctSubjects "14"^^xsd:long;
+  void:distinctObjects "14"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!d89567f0!domain> void:property <http://www.w3.org/2000/01/rdf-schema#domain>;
+  void:triples "13"^^xsd:long;
+  void:distinctSubjects "13"^^xsd:long;
+  void:distinctObjects "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!4f75ce12!label> void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "17"^^xsd:long;
+  void:distinctSubjects "17"^^xsd:long;
+  void:distinctObjects "17"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!578d0880!range> void:property <http://www.w3.org/2000/01/rdf-schema#range>;
+  void:triples "13"^^xsd:long;
+  void:distinctSubjects "13"^^xsd:long;
+  void:distinctObjects "7"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!b6c99360!subClassOf> void:property
+    <http://www.w3.org/2000/01/rdf-schema#subClassOf>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!6151af14!class> void:property <http://www.w3.org/ns/shacl#class>;
+  void:triples "2"^^xsd:long;
+  void:distinctSubjects "2"^^xsd:long;
+  void:distinctObjects "2"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!5f51410e!closed> void:property <http://www.w3.org/ns/shacl#closed>;
+  void:triples "3"^^xsd:long;
+  void:distinctSubjects "3"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!7a2b1e65!datatype> void:property
+    <http://www.w3.org/ns/shacl#datatype>;
+  void:triples "15"^^xsd:long;
+  void:distinctSubjects "15"^^xsd:long;
+  void:distinctObjects "6"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!9fc80c6d!ignoredProperties> void:property
+    <http://www.w3.org/ns/shacl#ignoredProperties>;
+  void:triples "3"^^xsd:long;
+  void:distinctSubjects "3"^^xsd:long;
+  void:distinctObjects "3"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!1e75423e!maxCount> void:property
+    <http://www.w3.org/ns/shacl#maxCount>;
+  void:triples "8"^^xsd:long;
+  void:distinctSubjects "8"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!a50ff82b!minCount> void:property
+    <http://www.w3.org/ns/shacl#minCount>;
+  void:triples "4"^^xsd:long;
+  void:distinctSubjects "4"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!50c71b37!nodeKind> void:property
+    <http://www.w3.org/ns/shacl#nodeKind>;
+  void:triples "2"^^xsd:long;
+  void:distinctSubjects "2"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!5a9b4967!path> void:property <http://www.w3.org/ns/shacl#path>;
+  void:triples "17"^^xsd:long;
+  void:distinctSubjects "17"^^xsd:long;
+  void:distinctObjects "16"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!625d6b31!property> void:property
+    <http://www.w3.org/ns/shacl#property>;
+  void:triples "17"^^xsd:long;
+  void:distinctSubjects "3"^^xsd:long;
+  void:distinctObjects "17"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#vocab!006e3d85!targetClass> void:property
+    <http://www.w3.org/ns/shacl#targetClass>;
+  void:triples "3"^^xsd:long;
+  void:distinctSubjects "3"^^xsd:long;
+  void:distinctObjects "3"^^xsd:long .
+
+<https://iisg.amsterdam/graph/cshapes/meta> a :NamedGraph;
+  :name <https://iisg.amsterdam/graph/cshapes/meta>;
+  :graph <https://rdf.triplydb.org/.well-known/void#_graph_meta!e26e9117> .
+
+<https://rdf.triplydb.org/.well-known/void#_graph_meta!e26e9117> a :Graph;
+  void:triples "13"^^xsd:long;
+  void:classes "1"^^xsd:long;
+  void:classPartition <https://rdf.triplydb.org/.well-known/void#meta!3fb6ff86!Dataset>;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/void#meta!109080f4!created>,
+    <https://rdf.triplydb.org/.well-known/void#meta!d8448f7d!creator>, <https://rdf.triplydb.org/.well-known/void#meta!38e1536b!description>,
+    <https://rdf.triplydb.org/.well-known/void#meta!cd513c65!license>, <https://rdf.triplydb.org/.well-known/void#meta!19fbad00!subset>,
+    <https://rdf.triplydb.org/.well-known/void#meta!c74e2b73!type>, <https://rdf.triplydb.org/.well-known/void#meta!4f75ce12!label>,
+    <https://rdf.triplydb.org/.well-known/void#meta!a545e9ae!page>;
+  void:distinctObjects "22"^^xsd:long;
+  void_ext:distinctLiterals "9"^^xsd:long;
+  void_ext:distinctIRIReferenceObjects "13"^^xsd:long;
+  void:distinctSubjects "4"^^xsd:long;
+  void_ext:distinctIRIReferenceSubjects "4"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#meta!3fb6ff86!Dataset> a void:Dataset;
+  void:class void:Dataset;
+  void:entities "1"^^xsd:long;
+  void:propertyPartition <https://rdf.triplydb.org/.well-known/voidmeta!02d9b493!-Dataset-created>,
+    <https://rdf.triplydb.org/.well-known/voidmeta!1632abe1!-Dataset-creator>, <https://rdf.triplydb.org/.well-known/voidmeta!736a4c62!-Dataset-description>,
+    <https://rdf.triplydb.org/.well-known/voidmeta!fc4abbf6!-Dataset-license>, <https://rdf.triplydb.org/.well-known/voidmeta!de4167e1!-Dataset-subset>,
+    <https://rdf.triplydb.org/.well-known/voidmeta!2fd2a8e0!-Dataset-label>, <https://rdf.triplydb.org/.well-known/voidmeta!e0ac7756!-Dataset-page> .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!02d9b493!-Dataset-created> a void:Dataset;
+  void:property <http://purl.org/dc/elements/1.1/created>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voidmeta!2fed4f8e!-created-date>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!2fed4f8e!-created-date> a void:Dataset;
+  void_ext:datatype xsd:date .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!1632abe1!-Dataset-creator> a void:Dataset;
+  void:property <http://purl.org/dc/elements/1.1/creator>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voidmeta!e772999a!-creator-string>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!e772999a!-creator-string> a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!736a4c62!-Dataset-description> a void:Dataset;
+  void:property <http://purl.org/dc/elements/1.1/description>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!fc4abbf6!-Dataset-license> a void:Dataset;
+  void:property <http://purl.org/dc/elements/1.1/license>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voidmeta!5d487b85!-license-anyURI>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!5d487b85!-license-anyURI> a void:Dataset;
+  void_ext:datatype xsd:anyURI .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!de4167e1!-Dataset-subset> a void:Dataset;
+  void:property void:subset;
+  void:triples "3"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!2fd2a8e0!-Dataset-label> a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!e0ac7756!-Dataset-page> a void:Dataset;
+  void:property <http://xmlns.com/foaf/0.1/page>;
+  void_ext:datatypePartition <https://rdf.triplydb.org/.well-known/voidmeta!abdf00a1!-page-anyURI>;
+  void:triples "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/voidmeta!abdf00a1!-page-anyURI> a void:Dataset;
+  void_ext:datatype xsd:anyURI .
+
+<https://rdf.triplydb.org/.well-known/void#meta!109080f4!created> void:property <http://purl.org/dc/elements/1.1/created>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#meta!d8448f7d!creator> void:property <http://purl.org/dc/elements/1.1/creator>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#meta!38e1536b!description> void:property
+    <http://purl.org/dc/elements/1.1/description>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#meta!cd513c65!license> void:property <http://purl.org/dc/elements/1.1/license>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#meta!19fbad00!subset> void:property void:subset;
+  void:triples "3"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "3"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#meta!c74e2b73!type> void:property rdf:type;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#meta!4f75ce12!label> void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "4"^^xsd:long;
+  void:distinctSubjects "4"^^xsd:long;
+  void:distinctObjects "4"^^xsd:long .
+
+<https://rdf.triplydb.org/.well-known/void#meta!a545e9ae!page> void:property <http://xmlns.com/foaf/0.1/page>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .

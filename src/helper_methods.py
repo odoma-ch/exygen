@@ -1,4 +1,5 @@
 import rdflib
+import random
 import logging
 import requests
 from datetime import datetime
@@ -6,6 +7,7 @@ from rdflib.plugins.sparql import prepareQuery
 from SPARQLWrapper import SPARQLWrapper, TURTLE, XML
 from rdflib import Graph, ConjunctiveGraph, Namespace, URIRef, Literal
 
+random.seed(42)
 logging.getLogger().setLevel(logging.INFO)
 
 
@@ -204,15 +206,17 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
 
     all_virtuoso_queries_passed = all(virtuoso_results)
     if all_virtuoso_queries_passed:
+        # TODO: set it to virtuoso, but for some endpoints it is not working
         endpoint_type = "virtuoso"
 
     # if the endpoint fails the header and query syntax check, it is not Qlever
     if endpoint_type is None:
+        logging.info("Endpoint type is neither Qlever nor Virtuoso, defaulting to SPARQL")
         return "sparql"
     return endpoint_type
 
 
-def get_topk_graphs(endpoint_uri: str, topk: int = 10) -> list[str]:
+def get_topk_graphs(endpoint_uri: str, topk: int = 10, pick_graphs_from_tail: bool = False) -> list[str]:
     """
     Get the topk graphs from the SPARQL endpoint
 
@@ -229,6 +233,7 @@ def get_topk_graphs(endpoint_uri: str, topk: int = 10) -> list[str]:
         GRAPH ?graph {{
             ?subject ?predicate ?object .
         }}
+        FILTER(STRSTARTS(STR(?graph), "http"))
     }} 
     GROUP BY ?graph
     ORDER BY DESC(?tripletCount)
@@ -239,14 +244,41 @@ def get_topk_graphs(endpoint_uri: str, topk: int = 10) -> list[str]:
         params={"query": test_query, "format": "json"},
         headers={"Accept": "application/sparql-results+json"},
     )
-    result_bindings = response.json()["results"]["bindings"]
-    if len(result_bindings) == 0:
+    top20_result_bindings = response.json()["results"]["bindings"]
+    if len(top20_result_bindings) == 0:
         logging.error("No graphs found in the SPARQL endpoint")
         return []
-    
+
     graph_uris_with_count = [
-        (_["graph"]["value"], int(_["tripletCount"]["value"])) for _ in response.json()["results"]["bindings"]]
-    logging.info(f"Found {sum([_[1] for _ in graph_uris_with_count])} triplets for {topk} graphs")
+        (_["graph"]["value"], int(_["tripletCount"]["value"])) for _ in top20_result_bindings]
+
+    if pick_graphs_from_tail:
+        # get all the graphs which were not selected in the previous query
+        test_offset_query = f"""
+        SELECT ?graph (COUNT(*) as ?tripletCount)
+        WHERE {{
+            GRAPH ?graph {{
+                ?subject ?predicate ?object .
+            }}
+            FILTER(STRSTARTS(STR(?graph), "http"))
+        }}
+        GROUP BY ?graph
+        ORDER BY DESC(?tripletCount)
+        OFFSET {topk}
+        """
+        response = requests.get(
+            endpoint_uri,
+            params={"query": test_offset_query, "format": "json"},
+            headers={"Accept": "application/sparql-results+json"},
+        )
+        result_bindings = response.json()["results"]["bindings"]
+        tail_graph_count = [
+            (_["graph"]["value"], int(_["tripletCount"]["value"])) for _ in result_bindings]
+        selected_tail_graphs = random.sample(tail_graph_count, topk)
+        logging.info(f"Selected {len(selected_tail_graphs)} tail graphs from the SPARQL endpoint")
+        graph_uris_with_count.extend(selected_tail_graphs)
+
+    logging.info(f"Found {sum([_[1] for _ in graph_uris_with_count])} triplets for {topk if not pick_graphs_from_tail else topk * 2} graphs")
     return [graph_uri for graph_uri, _ in graph_uris_with_count]
 
 
