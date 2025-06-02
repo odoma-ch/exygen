@@ -1,0 +1,417 @@
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX : <http://www.w3.org/ns/sparql-service-description#>
+PREFIX void_ext: <http://ldf.fi/void-ext#>
+PREFIX formats: <http://www.w3.org/ns/formats/>
+PREFIX pav: <http://purl.org/pav/>
+PREFIX dl: <http://rdf-vocabulary.ddialliance.org/lifecycle#>
+PREFIX gesisGS: <https://data.gesis.org/gesiskg/schema/>
+PREFIX fiz-karlsruheO: <https://nfdi.fiz-karlsruhe.de/ontology/>
+PREFIX gesisGR: <https://data.gesis.org/gesiskg/resource/>
+
+        
+dl:Instrument {
+    a [ dl:Instrument ]* ;
+    a . + ;
+    gesisGS:constructs (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR IRI)* ;
+    gesisGS:criteria xsd:string* ;
+    gesisGS:development xsd:string* ;
+    gesisGS:doi schema:identifier* ;
+    gesisGS:hasFulltext xsd:boolean* ;
+    gesisGS:hasSocialSurveyItems xsd:boolean* ;
+    gesisGS:linksDocumentation (@schema:Collection OR IRI)* ;
+    gesisGS:linksResponseSheet (@schema:Collection OR IRI)* ;
+    gesisGS:numberOfItems xsd:int* ;
+    gesisGS:portalUrl (@schema:Collection OR IRI)* ;
+    gesisGS:quality xsd:string* ;
+    gesisGS:reference (@gesisGS:DatasetReference OR @gesisGS:PublicationReference OR IRI)* ;
+    gesisGS:sourceInfo xsd:string* ;
+    gesisGS:system (@gesisGR:Topic OR @schema:DefinedTerm OR @schema:Organization OR @schema:SoftwareApplication OR IRI)* ;
+    gesisGS:theory xsd:string* ;
+    gesisGS:validity xsd:string* ;
+    schema:about (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:author (@schema:Person OR IRI)* ;
+    schema:citation (@schema:ScholarlyArticle OR IRI)* ;
+    schema:dateCreated xsd:gyear* ;
+    schema:dateModified xsd:gyear* ;
+    schema:datePublished xsd:gyear* ;
+    schema:description xsd:string* ;
+    schema:endDate xsd:date* ;
+    schema:inLanguage xsd:string* ;
+    schema:name xsd:string* ;
+    schema:startDate xsd:date* ;
+    schema:status xsd:string* ;
+    schema:usedIn (@gesisGR:Dataset OR @schema:Dataset OR IRI)* 
+}
+                
+gesisGR:Topic {
+    a [ gesisGR:Topic ]* ;
+    a . + ;
+    gesisGS:mentionID xsd:string* ;
+    schema:name xsd:string* 
+}
+                
+schema:CreativeWorkSeries {
+    a [ schema:CreativeWorkSeries ]* ;
+    a . + ;
+    gesisGS:mentionID xsd:string* ;
+    schema:name xsd:string* 
+}
+                
+schema:DefinedTerm {
+    a [ schema:DefinedTerm ]* ;
+    a . + ;
+    gesisGS:mentionID xsd:string* ;
+    schema:name xsd:string* 
+}
+                
+schema:Collection {
+    a [ schema:Collection ]* ;
+    a . + ;
+    schema:hasPart (@dl:Instrument OR @dl:Variable OR @gesisGR:Dataset OR @schema:Dataset OR @schema:ScholarlyArticle OR IRI)* 
+}
+                
+gesisGS:DatasetReference {
+    a [ gesisGS:DatasetReference ]* ;
+    a . + ;
+    gesisGS:doi schema:identifier* ;
+    gesisGS:referenceMetadata (@gesisGS:LinkMetadata OR IRI)* ;
+    schema:name xsd:string* 
+}
+                
+gesisGS:PublicationReference {
+    a [ gesisGS:PublicationReference ]* ;
+    a . + ;
+    gesisGS:referenceMetadata (@gesisGS:LinkMetadata OR IRI)* ;
+    schema:name xsd:string* 
+}
+                
+schema:Organization {
+    a [ schema:Organization ]* ;
+    a . + ;
+    gesisGS:mentionID xsd:string* ;
+    schema:name xsd:string* 
+}
+                
+schema:SoftwareApplication {
+    a [ schema:SoftwareApplication ]* ;
+    a . + ;
+    schema:name xsd:string* 
+}
+                
+schema:Place {
+    a [ schema:Place ]* ;
+    a . + ;
+    schema:name xsd:string* 
+}
+                
+schema:Person {
+    a [ schema:Person ]* ;
+    a . + ;
+    gesisGS:initsFirst xsd:string* ;
+    gesisGS:mentionID xsd:string* ;
+    schema:familyName xsd:string* ;
+    schema:givenName xsd:string* ;
+    schema:name xsd:string* 
+}
+                
+schema:ScholarlyArticle {
+    a [ schema:ScholarlyArticle ]* ;
+    a . + ;
+    gesisGS:abstractiveSummary xsd:string* ;
+    gesisGS:citeIdentifier xsd:string* ;
+    gesisGS:dataSource xsd:string* ;
+    gesisGS:doi schema:identifier* ;
+    gesisGS:duplicate (@gesisGS:DuplicateMetadata OR IRI)* ;
+    gesisGS:editingInstitute (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR IRI)* ;
+    gesisGS:extractiveSummary xsd:string* ;
+    gesisGS:fromPage xsd:string* ;
+    gesisGS:hasFulltext xsd:boolean* ;
+    gesisGS:libraryLocation (@schema:DefinedTerm OR @schema:Place OR IRI)* ;
+    gesisGS:linksDOI (@schema:Collection OR IRI)* ;
+    gesisGS:linksLabel xsd:string* ;
+    gesisGS:linksURN (@schema:Collection OR IRI)* ;
+    gesisGS:reference (@gesisGS:DatasetReference OR @gesisGS:PublicationReference OR @gesisGS:VariableReference OR IRI)* ;
+    gesisGS:sourceCollection xsd:string* ;
+    gesisGS:sourceInfo xsd:string* ;
+    gesisGS:studyComponent xsd:string* ;
+    gesisGS:studyGroup xsd:string* ;
+    gesisGS:tags xsd:string* ;
+    gesisGS:toPage xsd:string* ;
+    gesisGS:urn schema:identifier* ;
+    schema:about (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR @schema:SoftwareApplication OR IRI)* ;
+    schema:abstract xsd:string* ;
+    schema:author (@schema:Person OR IRI)* ;
+    schema:citation (@dl:Variable OR @gesisGR:Dataset OR @schema:DataCatalog OR @schema:Dataset OR IRI)* ;
+    schema:comment xsd:string* ;
+    schema:contributor (@schema:Person OR IRI)* ;
+    schema:dateCreated xsd:gyear* ;
+    schema:dateModified xsd:gyear* ;
+    schema:datePublished xsd:gyear* ;
+    schema:editor (@schema:Person OR IRI)* ;
+    schema:inLanguage xsd:string* ;
+    schema:isPartOf (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:isbn schema:identifier* ;
+    schema:issn schema:identifier* ;
+    schema:issueNumber xsd:string* ;
+    schema:location (@gesisGR:Topic OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:name xsd:string* ;
+    schema:provider (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:publicationType xsd:string* ;
+    schema:publisher (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR @schema:SoftwareApplication OR IRI)* ;
+    schema:startDate xsd:gyear* ;
+    schema:uploadDate xsd:gyear* ;
+    schema:url (@schema:Collection OR IRI)* ;
+    schema:volumeNumber xsd:string* 
+}
+                
+gesisGR:Dataset {
+    a [ gesisGR:Dataset ]* ;
+    a . + ;
+    gesisGS:advisoryInstitution (@schema:Organization OR IRI)* ;
+    gesisGS:altID schema:identifier* ;
+    gesisGS:currentVersion xsd:string* ;
+    gesisGS:dateVersion xsd:date* ;
+    gesisGS:doi schema:identifier* ;
+    gesisGS:groupNumber schema:identifier* ;
+    gesisGS:hasFulltext xsd:boolean* ;
+    gesisGS:license xsd:string* ;
+    gesisGS:linksExternal (@schema:Collection OR IRI)* ;
+    gesisGS:linksQuestionnaire (@schema:Collection OR IRI)* ;
+    gesisGS:linksRemarks (@schema:Collection OR IRI)* ;
+    gesisGS:locationsId xsd:string* ;
+    gesisGS:numberOfUnits xsd:string* ;
+    gesisGS:numberOfVariables xsd:string* ;
+    gesisGS:principalInvestigator xsd:string* ;
+    gesisGS:sourceInfo xsd:string* ;
+    gesisGS:studyNumber schema:identifier* ;
+    gesisGS:studyPublications xsd:string* ;
+    gesisGS:system (@gesisGR:Topic OR @schema:DefinedTerm OR @schema:Organization OR @schema:SoftwareApplication OR IRI)* ;
+    gesisGS:timeCollection xsd:string* ;
+    schema:about (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR IRI)* ;
+    schema:abstract xsd:string* ;
+    schema:conditionsOfAccess xsd:string* ;
+    schema:dateCreated xsd:gyear* ;
+    schema:dateModified xsd:date* ;
+    schema:datePublished xsd:gyear* ;
+    schema:endDate (xsd:date OR xsd:gyear OR IRI)* ;
+    schema:name xsd:string* ;
+    schema:provider (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:publisher (@schema:DefinedTerm OR @schema:Organization OR IRI)* ;
+    schema:spatialCoverage (@gesisGR:Topic OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:startDate (xsd:date OR xsd:gyear OR IRI)* ;
+    schema:version xsd:string* 
+}
+                
+schema:Dataset {
+    a [ schema:Dataset ]* ;
+    a . + ;
+    gesisGS:advisoryInstitution (@schema:Organization OR IRI)* ;
+    gesisGS:altID schema:identifier* ;
+    gesisGS:currentVersion xsd:string* ;
+    gesisGS:dateEmbargoEnd xsd:date* ;
+    gesisGS:dateVersion xsd:date* ;
+    gesisGS:doi schema:identifier* ;
+    gesisGS:groupNumber schema:identifier* ;
+    gesisGS:hasFulltext xsd:boolean* ;
+    gesisGS:license xsd:string* ;
+    gesisGS:linksExternal (@schema:Collection OR IRI)* ;
+    gesisGS:linksQuestionnaire (@schema:Collection OR IRI)* ;
+    gesisGS:linksRemarks (@schema:Collection OR IRI)* ;
+    gesisGS:locationsId xsd:string* ;
+    gesisGS:numberOfUnits xsd:string* ;
+    gesisGS:numberOfVariables xsd:string* ;
+    gesisGS:principalInvestigator xsd:string* ;
+    gesisGS:sourceInfo xsd:string* ;
+    gesisGS:studyNumber schema:identifier* ;
+    gesisGS:studyPublications xsd:string* ;
+    gesisGS:system (@gesisGR:Topic OR @schema:DefinedTerm OR @schema:Organization OR @schema:SoftwareApplication OR IRI)* ;
+    gesisGS:timeCollection xsd:string* ;
+    schema:about (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:abstract xsd:string* ;
+    schema:comment xsd:string* ;
+    schema:conditionsOfAccess xsd:string* ;
+    schema:dateCreated xsd:gyear* ;
+    schema:dateModified xsd:date* ;
+    schema:datePublished xsd:gyear* ;
+    schema:endDate (xsd:date OR xsd:gyear OR IRI)* ;
+    schema:funder (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:isPartOf (@schema:CreativeWorkSeries OR IRI)* ;
+    schema:name xsd:string* ;
+    schema:provider (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:publisher (@schema:DefinedTerm OR @schema:Organization OR IRI)* ;
+    schema:spatialCoverage (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:startDate (xsd:date OR xsd:gyear OR IRI)* ;
+    schema:variableMeasured xsd:string* ;
+    schema:version xsd:string* 
+}
+                
+dl:Variable {
+    a [ dl:Variable ]* ;
+    a . + ;
+    dl:variableName xsd:string* ;
+    gesisGS:hasFulltext xsd:boolean* ;
+    gesisGS:linksGroup (@schema:Collection OR IRI)* ;
+    gesisGS:linksQuestionnaire (@schema:Collection OR IRI)* ;
+    gesisGS:locationsId xsd:string* ;
+    gesisGS:relatedDataset (@gesisGR:Dataset OR @schema:Dataset OR IRI)* ;
+    gesisGS:sourceInfo xsd:string* ;
+    gesisGS:thematicClassification xsd:string* ;
+    gesisGS:variableType xsd:string* ;
+    schema:about (@gesisGR:Topic OR @schema:CreativeWorkSeries OR @schema:DefinedTerm OR IRI)* ;
+    schema:dateCreated xsd:gyear* ;
+    schema:dateModified xsd:date* ;
+    schema:endDate xsd:gyear* ;
+    schema:name xsd:string* ;
+    schema:spatialCoverage (@gesisGR:Topic OR @schema:DefinedTerm OR @schema:Organization OR @schema:Place OR IRI)* ;
+    schema:startDate xsd:gyear* 
+}
+                
+owl:Class {
+    a [ owl:Class ]* ;
+    a . + ;
+    rdfs:label xsd:string* 
+}
+                
+owl:DatatypeProperty {
+    a [ owl:DatatypeProperty ]* ;
+    a . + ;
+    rdfs:domain (@owl:Class OR IRI)* 
+}
+                
+owl:ObjectProperty {
+    a [ owl:ObjectProperty ]* ;
+    a . + ;
+    rdfs:domain (@owl:Class OR IRI)* ;
+    rdfs:range (@owl:Class OR IRI)* 
+}
+                
+owl:Ontology {
+    a [ owl:Ontology ]* ;
+    a . + ;
+    rdfs:comment xsd:string* ;
+    rdfs:label xsd:string* ;
+    rdfs:seeAlso xsd:anyURI* ;
+    owl:versionInfo (xsd:decimal OR xsd:string OR IRI)* 
+}
+                
+gesisGS:LinkMetadata {
+    a [ gesisGS:LinkMetadata ]* ;
+    a . + ;
+    gesisGS:altID xsd:string* ;
+    gesisGS:altId xsd:string* ;
+    gesisGS:linkContext xsd:string* ;
+    gesisGS:linkScore xsd:float* ;
+    gesisGS:linkSource xsd:string* ;
+    gesisGS:linkType xsd:string* ;
+    gesisGS:linkingMethod xsd:string* ;
+    gesisGS:toSource xsd:string* ;
+    schema:mainEntity (@dl:Variable OR @gesisGR:Dataset OR @schema:DataCatalog OR @schema:Dataset OR @schema:ScholarlyArticle OR IRI)* ;
+    schema:name xsd:string* 
+}
+                
+gesisGS:DuplicateMetadata {
+    a [ gesisGS:DuplicateMetadata ]* ;
+    a . + ;
+    gesisGS:altId xsd:string* ;
+    gesisGS:linkContext xsd:string* ;
+    gesisGS:linkScore xsd:float* ;
+    gesisGS:toSource xsd:string* ;
+    schema:mainEntity (@schema:ScholarlyArticle OR IRI)* ;
+    schema:name xsd:string* 
+}
+                
+schema:DataCatalog {
+    a [ schema:DataCatalog ]* ;
+    a . + ;
+     
+}
+                
+gesisGS:VariableReference {
+    a [ gesisGS:VariableReference ]* ;
+    a . + ;
+    gesisGS:commonWords xsd:string* ;
+    gesisGS:methodology xsd:string* ;
+    gesisGS:referenceMetadata (@gesisGS:LinkMetadata OR IRI)* ;
+    gesisGS:sentence xsd:string* ;
+    gesisGS:sentenceID schema:identifier* 
+}
+                
+fiz-karlsruheO:Person {
+    a [ fiz-karlsruheO:Person ]* ;
+    a . + ;
+    schema:email xsd:string* ;
+    schema:name xsd:string* 
+}
+                
+fiz-karlsruheO:Service {
+    a [ fiz-karlsruheO:Service ]* ;
+    a . + ;
+    fiz-karlsruheO:contactPoint (@fiz-karlsruheO:Person OR IRI)* ;
+    fiz-karlsruheO:contributor (@fiz-karlsruheO:Person OR IRI)* ;
+    schema:datePublished xsd:string* ;
+    schema:keywords (@schema:DefinedTerm OR IRI)* ;
+    schema:publisher (@fiz-karlsruheO:Organization OR IRI)* ;
+    schema:version xsd:string* 
+}
+                
+fiz-karlsruheO:Organization {
+    a [ fiz-karlsruheO:Organization ]* ;
+    a . + ;
+     
+}
+                
+rdf:Property {
+    a [ rdf:Property ]* ;
+    a . + ;
+    rdfs:domain (@rdfs:Class OR @owl:Class OR IRI)* ;
+    rdfs:label xsd:string* ;
+    rdfs:range (@rdfs:Class OR @owl:Class OR IRI)* 
+}
+                
+rdfs:Class {
+    a [ rdfs:Class ]* ;
+    a . + ;
+    rdfs:label xsd:string* 
+}
+                
+owl:AnnotationProperty {
+    a [ owl:AnnotationProperty ]* ;
+    a . + ;
+    rdfs:label xsd:string* 
+}
+                
+owl:OntologyProperty {
+    a [ owl:OntologyProperty ]* ;
+    a . + ;
+    rdfs:domain (@rdfs:Class OR IRI)* ;
+    rdfs:label xsd:string* ;
+    rdfs:range (@rdfs:Class OR IRI)* 
+}
