@@ -87,7 +87,7 @@ To run the ShEx converter, provide a path to the VOID file.
 
 | SPARQL endpoint/Database | Num of triplets | VOID | SHEX | Comments |
 |--------------------------|-----------------|------|------|----------|
-| Fruits database | 10 triplets | &#x2705; | &#x2705; | Simple database constructed for dummy testing. |
+| [Fruits database](https://github.com/odoma-ch/ques-to-kg/blob/main/test/artifacts/data/tutorial.trig) | 10 triplets | &#x2705; | &#x2705; | Simple database constructed for dummy testing. |
 | [Smithsonian American Art Museum](https://api.triplydb.com/datasets/smithsonian/american-art-museum/services/american-art-museum/sparql) | ~3M triplets | &#x2705; | &#x2705; | Endpoint checking leads to qlever which gives better performance. No top-k graphs required. |
 | [Gesis-Old](http://data.gesis.org/gesiskg/sparql) | ~51M triplets | &#x2705; | &#x2705; | No endpoint checking is required, neither top-k graphs required (only 5 exist). |
 | [Gesis-New](http://data.gesis.org/gesiskg/sparql) | ~97M triplets | &#x2705; | &#x2705; | No endpoint checking is required, neither top-k graphs required (only 5 exist). |
