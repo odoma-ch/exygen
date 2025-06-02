@@ -86,7 +86,6 @@ async def run_generator(
             f"-r={repository}",
             f"--void-file={void_filename}",
             f"--iri-of-void=https://rdf.{domain_name}.org/.well-known/void",
-            f"--optimize-for={endpoint_type}",
             "--max-concurrency=200"
         ]
 
