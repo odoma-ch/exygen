@@ -1,0 +1,16 @@
+RANDOMIZED_NODE_SELECTION_QUERY = f"""
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?node WHERE {{
+  ?node a ?type .
+  BIND(SHA512(CONCAT(str(?node), str(RAND()))) as ?random)
+}}
+ORDER BY ?random
+LIMIT {num_nodes}
+"""
+
+TRIPLET_COUNT_QUERY = """
+SELECT (COUNT(*) AS ?count) WHERE {
+  ?s ?p ?o .
+}
+"""

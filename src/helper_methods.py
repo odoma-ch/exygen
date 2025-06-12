@@ -33,6 +33,32 @@ def convert_trig_to_turtle(trig_file_path: str, turtle_file_path: str) -> None:
         file.write(turtle_data)
 
 
+def convert_turtle_to_trig(turtle_file, trig_file, graph_uri=None):
+    """
+    Convert a Turtle file to TriG format.
+
+    Args:
+        turtle_file (str): Path to input Turtle file
+        trig_file (str): Path to output TriG file
+        graph_uri (str, optional): URI for the named graph. If None, uses default graph.
+    """
+    dataset = ConjunctiveGraph()
+
+    g = Graph()
+    g.parse(turtle_file, format="turtle")
+
+    if graph_uri:
+        named_graph = dataset.get_context(graph_uri)
+        for triple in g:
+            named_graph.add(triple)
+    else:
+        for triple in g:
+            dataset.add(triple)
+
+    dataset.serialize(destination=trig_file, format="trig")
+    logging.info(f"Converted {turtle_file} to {trig_file}")
+
+
 def convert_ntriples_to_turtle(input_file: str, output_file: str) -> None:
     """
     Convert an N-Triples file to Turtle format
@@ -188,7 +214,7 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
             FILTER(DATATYPE(?o) = xsd:dateTime)
         } 
         LIMIT 1
-        """
+        """,
     ]
     virtuoso_results = []
     for i, query in enumerate(virtuoso_queries):
@@ -211,12 +237,16 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
 
     # if the endpoint fails the header and query syntax check, it is not Qlever
     if endpoint_type is None:
-        logging.info("Endpoint type is neither Qlever nor Virtuoso, defaulting to SPARQL")
+        logging.info(
+            "Endpoint type is neither Qlever nor Virtuoso, defaulting to SPARQL"
+        )
         return "sparql"
     return endpoint_type
 
 
-def get_topk_graphs(endpoint_uri: str, topk: int = 10, pick_graphs_from_tail: bool = False) -> list[str]:
+def get_topk_graphs(
+    endpoint_uri: str, topk: int = 10, pick_graphs_from_tail: bool = False
+) -> list[str]:
     """
     Get the topk graphs from the SPARQL endpoint
 
@@ -250,7 +280,9 @@ def get_topk_graphs(endpoint_uri: str, topk: int = 10, pick_graphs_from_tail: bo
         return []
 
     graph_uris_with_count = [
-        (_["graph"]["value"], int(_["tripletCount"]["value"])) for _ in top20_result_bindings]
+        (_["graph"]["value"], int(_["tripletCount"]["value"]))
+        for _ in top20_result_bindings
+    ]
 
     if pick_graphs_from_tail:
         # get all the graphs which were not selected in the previous query
@@ -273,12 +305,18 @@ def get_topk_graphs(endpoint_uri: str, topk: int = 10, pick_graphs_from_tail: bo
         )
         result_bindings = response.json()["results"]["bindings"]
         tail_graph_count = [
-            (_["graph"]["value"], int(_["tripletCount"]["value"])) for _ in result_bindings]
+            (_["graph"]["value"], int(_["tripletCount"]["value"]))
+            for _ in result_bindings
+        ]
         selected_tail_graphs = random.sample(tail_graph_count, topk)
-        logging.info(f"Selected {len(selected_tail_graphs)} tail graphs from the SPARQL endpoint")
+        logging.info(
+            f"Selected {len(selected_tail_graphs)} tail graphs from the SPARQL endpoint"
+        )
         graph_uris_with_count.extend(selected_tail_graphs)
 
-    logging.info(f"Found {sum([_[1] for _ in graph_uris_with_count])} triplets for {topk if not pick_graphs_from_tail else topk * 2} graphs")
+    logging.info(
+        f"Found {sum([_[1] for _ in graph_uris_with_count])} triplets for {topk if not pick_graphs_from_tail else topk * 2} graphs"
+    )
     return [graph_uri for graph_uri, _ in graph_uris_with_count]
 
 
@@ -290,7 +328,9 @@ def make_test_dbpedia_dump(endpoint_uri: str, sparql_query: str, filename: str):
         endpoint_uri (str): The URI of the SPARQL endpoint.
     """
     if format_type not in ["turtle"]:
-        raise ValueError("Format type must be either turtle as it is suported only downstream")
+        raise ValueError(
+            "Format type must be either turtle as it is suported only downstream"
+        )
 
     sparql = SPARQLWrapper(endpoint_uri)
     sparql.setQuery(sparql_query)
@@ -301,7 +341,9 @@ def make_test_dbpedia_dump(endpoint_uri: str, sparql_query: str, filename: str):
     if len(results) > 1000:
         logging.info(f"Query completed. Found {len(results)} results.")
     else:
-        logging.error("Potential issue with the query, size returned might be too small.")
+        logging.error(
+            "Potential issue with the query, size returned might be too small."
+        )
 
     logging.info(f"Created RDF graph with {len(g)} triples.")
     with open(filename, "w", encoding="utf-8") as f:

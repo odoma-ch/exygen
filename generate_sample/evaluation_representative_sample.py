@@ -1,0 +1,76 @@
+import rdflib
+import logging
+from scipy import stats
+from datetime import datetime
+
+
+logging.getLogger().setLevel(logging.INFO)
+
+
+def get_predicates(graph: rdflib.Graph, debug: bool = False):
+    """
+    Using graph.predicates() method from rdflib to get all the predicates in the graph.
+    """
+    start_time = datetime.now()
+    predicates = set(graph.predicates())
+    end_time = datetime.now()
+    
+    logging.info(f"Found {len(predicates)} unique predicates")
+    logging.info(f"Time taken: {end_time - start_time}")
+    
+    if debug:
+        for predicate in sorted(predicates):
+            logging.info(f"  {predicate}")
+    
+    return predicates
+
+
+def get_predicates_with_counts(graph: rdflib.Graph, debug: bool = False):
+    """
+    Calculating SPARQL queries for predicate with counts.
+    """
+    start_time = datetime.now()
+    
+    query = """
+    SELECT ?predicate (COUNT(?predicate) as ?count) WHERE {
+        ?subject ?predicate ?object .
+    }
+    GROUP BY ?predicate
+    ORDER BY DESC(?count)
+    """
+    
+    results = graph.query(query)
+    predicates = set()
+    
+    if debug:
+        for row in results:
+            predicates.add(row.predicate)
+            logging.info(f"  {row.predicate}: {row.count} occurrences")
+    
+    end_time = datetime.now()
+    logging.info(f"Time taken: {end_time - start_time}")
+    
+    return predicates
+
+
+def scipy_mann_whitney_basic(degree_sequence_1: list[int], degree_sequence_2: list[int]):
+    """
+    Use the SciPy library to perform a Mann-Whitney U test on two degree sequences.
+
+    Reference: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html
+    """
+    logging.info(f"Network 1 size: {len(degree_sequence_1)} nodes")
+    logging.info(f"Network 2 size: {len(degree_sequence_2)} nodes")
+
+    statistic, p_value = stats.mannwhitneyu(
+        degree_sequence_1, 
+        degree_sequence_2, 
+        alternative="two-sided",
+        method="auto"
+    )
+
+    logging.info(f"Mann-Whitney U statistic: {statistic}")
+    logging.info(f"p-value: {p_value}")
+
+    # p-value < 0.05 means that the two degree sequences are significantly different.
+    return statistic, p_value

@@ -1,0 +1,234 @@
+import time
+import random
+import logging
+from tqdm import tqdm
+from datetime import datetime
+from rdflib import Graph, URIRef
+from rdflib.plugins.stores import sparqlstore
+from concurrent.futures import ThreadPoolExecutor
+from rdflib.namespace import RDF, RDFS, FOAF, XSD
+
+import torch
+import torch.nn.functional as F
+from transformers import AutoTokenizer, AutoModel
+
+from generate_sample.sparql_queries import (
+    TRIPLET_COUNT_QUERY, RANDOMIZED_NODE_SELECTION_QUERY
+)
+
+
+logging.getLogger().setLevel(logging.INFO)
+
+
+def get_graph_and_store(endpoint: str):
+    """
+    Get the graph and store from the endpoint.
+    """
+    store = sparqlstore.SPARQLStore(query_endpoint=endpoint)
+    g = Graph(store=store)
+
+    return g, store
+
+
+def get_number_of_triples(g: Graph, store: sparqlstore.SPARQLStore, threshold: float = 0.15):
+    start_time = datetime.now()
+    results = g.query(TRIPLET_COUNT_QUERY)
+    total_triples = int([str(row[0]) for row in results][0])
+    logging.info(f"Total triples: {total_triples} with threshold: {threshold}")
+    threshold = int(total_triples * threshold)
+    end_time = datetime.now()
+    logging.info(f"Time taken to get total triples: {end_time - start_time}")
+
+    return total_triples, threshold
+
+
+def get_random_nodes(g: Graph, num_nodes: int = 10):
+    start_time = datetime.now()
+    results = g.query(RANDOMIZED_NODE_SELECTION_QUERY)
+    random_nodes = [row[0] for row in results]
+    end_time = datetime.now()
+    logging.info(f"Time taken to get random nodes: {end_time - start_time}")
+    return random_nodes
+
+
+def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
+  """
+  Get the neighbors of a node by serializing and looking at both the incoming and outgoing edges.
+
+  Args:
+    node: The node to get the neighbors of
+
+  Returns:
+    A list of neighbors
+  """
+  try:
+    GET_NEIGHBORS_QUERY = f"""
+    SELECT DISTINCT ?subject ?predicate ?object
+    WHERE {{
+        {{
+            {node.n3()} ?predicate ?object .
+            BIND({node.n3()} AS ?subject)
+        }}
+        UNION
+        {{
+            ?subject ?predicate {node.n3()} .
+            BIND({node.n3()} AS ?object)
+        }}
+    }}
+    """
+    g = Graph(store=store)
+    results = g.query(GET_NEIGHBORS_QUERY)
+    return results
+  except Exception as e:
+    logging.error(f"Error getting neighbors for {node}: {e}")
+    return []
+
+
+def triples_to_turtle(triples_list: list, output_file: str = None):
+    """
+    Convert a list of RDF triples to Turtle format.
+    
+    Args:
+        triples_list: List of tuples (subject, predicate, object)
+        output_file: Optional file path to save the turtle output
+    
+    Returns:
+        String containing the Turtle serialization
+    """
+    g = Graph()
+
+    g.bind("rdf", RDF)
+    g.bind("rdfs", RDFS)
+    g.bind("foaf", FOAF)
+    g.bind("xsd", XSD)
+    
+    for triple in triples_list:
+        subject, predicate, obj = triple
+        g.add((subject, predicate, obj))
+    
+    turtle_output = g.serialize(format="turtle")
+    
+    if output_file:
+        with open(output_file, "w", encoding="utf-8") as f:
+            f.write(turtle_output)
+        print(f"Turtle output saved to {output_file}")
+
+    return turtle_output
+
+
+def get_model(model_name: str = "Qwen/Qwen3-Embedding-0.6B"):
+    # model_name = "w601sxs/b1ade-embed-kd"
+    mode_max_length = 4096
+
+    workers_num_for_query = 20
+    output_attentions = False
+    tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+    model = AutoModel.from_pretrained(model_name, trust_remote_code=True, output_attentions=output_attentions)
+    device_type = "cuda" if torch.cuda.is_available() else "cpu"
+    model = model.to(device_type)
+
+    return tokenizer, model, device_type
+
+
+def mean_pooling(model_output: torch.Tensor, attention_mask: torch.Tensor):
+    token_embeddings = model_output
+    input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
+    return torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(input_mask_expanded.sum(1), min=1e-9)
+
+
+def get_neighbor_description(node: URIRef, store: sparqlstore.SPARQLStore):
+  try:
+    time.sleep(random.uniform(0.1,0.5))
+    g = Graph(store=store)
+    return "\n".join(f"{pred}, {obj}" for pred, obj in g.predicate_objects(node))
+  except Exception as e:
+    logging.error(f"Error getting neighbor description for {node}: {e}")
+    return ""
+
+
+def get_neighbors_based_on_semantics(
+    node: URIRef, neighbors: list, tokenizer: AutoTokenizer, model: AutoModel, device_type: str, model_max_length: int = 4096, workers_num_for_query: int = 1, batch_size: int = 64):
+    """Get the neighbors of a node based on the semantics of the neighbors."""
+    nodes_for_embeddings = []
+    for n in neighbors:
+        if isinstance(n[0], URIRef) and n[0] != node and n[0] not in nodes_for_embeddings:
+        nodes_for_embeddings.append(n[0])
+        if isinstance(n[2], URIRef) and n[2] != node and n[2] not in nodes_for_embeddings:
+        nodes_for_embeddings.append(n[2])
+
+    nodes_for_embeddings = [node] + nodes_for_embeddings
+    with ThreadPoolExecutor(max_workers=workers_num_for_query) as executor:
+        neighborhood_descriptions = list(tqdm(executor.map(get_neighbor_description, nodes_for_embeddings), total=len(nodes_for_embeddings)))
+
+    # initialize list to store batch results (and concatenate them later)
+    all_outputs = []
+    attention_masks = []
+    total_samples = len(neighborhood_descriptions)
+
+    with torch.no_grad():
+        for i in tqdm(range(0, total_samples, batch_size)):
+            end_idx = min(i + batch_size, total_samples)
+
+            # calculate max length (512, tokenizer.model_max_length) since we are doing mean pooling later so that the attention mask is the same size
+            encoded_input = tokenizer(
+            neighborhood_descriptions[i:end_idx], padding="max_length", max_length=model_max_length, truncation=True, return_tensors="pt").to(device_type)
+            logging.info(f"Encoded input for {len(neighborhood_descriptions[i:end_idx])} descriptions")
+
+            batch_input_ids = encoded_input["input_ids"]
+            batch_attention_mask = encoded_input["attention_mask"]
+
+            batch_output = model(
+                input_ids=batch_input_ids,
+                attention_mask=batch_attention_mask
+            )
+            all_outputs.append(batch_output[0])
+            attention_masks.append(batch_attention_mask)
+
+    merged_output = torch.cat(all_outputs, dim=0)
+    merged_attention_masks = torch.cat(attention_masks, dim=0)
+
+    sentence_embeddings = mean_pooling(merged_output, merged_attention_masks)
+    similarity_scores = F.cosine_similarity(sentence_embeddings[0:1], sentence_embeddings[1:], dim=1).tolist()
+
+    scores_with_index = zip(range(len(similarity_scores)), similarity_scores)
+    sorted_scores_with_index = sorted(scores_with_index, key=lambda x: x[1], reverse=False)
+    selected_neighbors = [nodes_for_embeddings[_[0]] for _ in sorted_scores_with_index if _[1] < 0.98 and _[0] != 0]
+
+    return selected_neighbors
+
+
+def get_degree_of_nodes(neighbors: list, store: sparqlstore.SPARQLStore, top_n: int = 10, offset: int = 50):
+    """Get the degree of nodes in the neighbors list."""
+    nodes = []
+    degree_results = []
+
+    for row in neighbors:
+        # do not consider if the node is a literal or blank node
+        if isinstance(row[0], URIRef):
+        nodes.append(f"<{row[0]}>")
+        if isinstance(row[2], URIRef):
+        nodes.append(f"<{row[2]}>")
+
+    nodes_set = list(set(nodes))
+    g = Graph(store=store)
+
+    for i in tqdm(range(0, len(nodes_set), offset), desc="Getting degree of nodes"):
+        nodes_str = " ".join(nodes_set[i:i+offset])
+        degree_query = f"""
+        SELECT ?node (COUNT(?connection) as ?degree) 
+        WHERE {{
+            VALUES ?node {{ {nodes_str} }}
+            {{
+                ?node ?p ?connection .
+            }} UNION {{
+                ?connection ?p ?node .
+            }}
+        }}
+        GROUP BY ?node
+        """
+
+        chunked_results = g.query(degree_query)
+        degree_results.extend(list(chunked_results))
+
+    # take the neighbors with the highest degree and then return the neighbors
+    return [t[0] for t in sorted(degree_results, key=lambda x: int(x[1]), reverse=True)[:top_n]]
