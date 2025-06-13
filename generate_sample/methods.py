@@ -13,7 +13,8 @@ import torch.nn.functional as F
 from transformers import AutoTokenizer, AutoModel
 
 from generate_sample.sparql_queries import (
-    TRIPLET_COUNT_QUERY, RANDOMIZED_NODE_SELECTION_QUERY
+    TRIPLET_COUNT_QUERY,
+    RANDOMIZED_NODE_SELECTION_QUERY,
 )
 
 
@@ -30,7 +31,9 @@ def get_graph_and_store(endpoint: str):
     return g, store
 
 
-def get_number_of_triples(g: Graph, store: sparqlstore.SPARQLStore, threshold: float = 0.15):
+def get_number_of_triples(
+    g: Graph, store: sparqlstore.SPARQLStore, threshold: float = 0.15
+):
     start_time = datetime.now()
     results = g.query(TRIPLET_COUNT_QUERY)
     total_triples = int([str(row[0]) for row in results][0])
@@ -52,17 +55,17 @@ def get_random_nodes(g: Graph, num_nodes: int = 10):
 
 
 def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
-  """
-  Get the neighbors of a node by serializing and looking at both the incoming and outgoing edges.
+    """
+    Get the neighbors of a node by serializing and looking at both the incoming and outgoing edges.
 
-  Args:
-    node: The node to get the neighbors of
+    Args:
+      node: The node to get the neighbors of
 
-  Returns:
-    A list of neighbors
-  """
-  try:
-    GET_NEIGHBORS_QUERY = f"""
+    Returns:
+      A list of neighbors
+    """
+    try:
+        GET_NEIGHBORS_QUERY = f"""
     SELECT DISTINCT ?subject ?predicate ?object
     WHERE {{
         {{
@@ -76,22 +79,22 @@ def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
         }}
     }}
     """
-    g = Graph(store=store)
-    results = g.query(GET_NEIGHBORS_QUERY)
-    return results
-  except Exception as e:
-    logging.error(f"Error getting neighbors for {node}: {e}")
-    return []
+        g = Graph(store=store)
+        results = g.query(GET_NEIGHBORS_QUERY)
+        return results
+    except Exception as e:
+        logging.error(f"Error getting neighbors for {node}: {e}")
+        return []
 
 
 def triples_to_turtle(triples_list: list, output_file: str = None):
     """
     Convert a list of RDF triples to Turtle format.
-    
+
     Args:
         triples_list: List of tuples (subject, predicate, object)
         output_file: Optional file path to save the turtle output
-    
+
     Returns:
         String containing the Turtle serialization
     """
@@ -101,13 +104,13 @@ def triples_to_turtle(triples_list: list, output_file: str = None):
     g.bind("rdfs", RDFS)
     g.bind("foaf", FOAF)
     g.bind("xsd", XSD)
-    
+
     for triple in triples_list:
         subject, predicate, obj = triple
         g.add((subject, predicate, obj))
-    
+
     turtle_output = g.serialize(format="turtle")
-    
+
     if output_file:
         with open(output_file, "w", encoding="utf-8") as f:
             f.write(turtle_output)
@@ -123,7 +126,9 @@ def get_model(model_name: str = "Qwen/Qwen3-Embedding-0.6B"):
     workers_num_for_query = 20
     output_attentions = False
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
-    model = AutoModel.from_pretrained(model_name, trust_remote_code=True, output_attentions=output_attentions)
+    model = AutoModel.from_pretrained(
+        model_name, trust_remote_code=True, output_attentions=output_attentions
+    )
     device_type = "cuda" if torch.cuda.is_available() else "cpu"
     model = model.to(device_type)
 
@@ -132,33 +137,58 @@ def get_model(model_name: str = "Qwen/Qwen3-Embedding-0.6B"):
 
 def mean_pooling(model_output: torch.Tensor, attention_mask: torch.Tensor):
     token_embeddings = model_output
-    input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
-    return torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(input_mask_expanded.sum(1), min=1e-9)
+    input_mask_expanded = (
+        attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
+    )
+    return torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(
+        input_mask_expanded.sum(1), min=1e-9
+    )
 
 
 def get_neighbor_description(node: URIRef, store: sparqlstore.SPARQLStore):
-  try:
-    time.sleep(random.uniform(0.1,0.5))
-    g = Graph(store=store)
-    return "\n".join(f"{pred}, {obj}" for pred, obj in g.predicate_objects(node))
-  except Exception as e:
-    logging.error(f"Error getting neighbor description for {node}: {e}")
-    return ""
+    try:
+        time.sleep(random.uniform(0.1, 0.5))
+        g = Graph(store=store)
+        return "\n".join(f"{pred}, {obj}" for pred, obj in g.predicate_objects(node))
+    except Exception as e:
+        logging.error(f"Error getting neighbor description for {node}: {e}")
+        return ""
 
 
 def get_neighbors_based_on_semantics(
-    node: URIRef, neighbors: list, tokenizer: AutoTokenizer, model: AutoModel, device_type: str, model_max_length: int = 4096, workers_num_for_query: int = 1, batch_size: int = 64):
+    node: URIRef,
+    neighbors: list,
+    tokenizer: AutoTokenizer,
+    model: AutoModel,
+    device_type: str,
+    model_max_length: int = 4096,
+    workers_num_for_query: int = 1,
+    batch_size: int = 64,
+):
     """Get the neighbors of a node based on the semantics of the neighbors."""
     nodes_for_embeddings = []
     for n in neighbors:
-        if isinstance(n[0], URIRef) and n[0] != node and n[0] not in nodes_for_embeddings:
-        nodes_for_embeddings.append(n[0])
-        if isinstance(n[2], URIRef) and n[2] != node and n[2] not in nodes_for_embeddings:
-        nodes_for_embeddings.append(n[2])
+        if (
+            isinstance(n[0], URIRef)
+            and n[0] != node
+            and n[0] not in nodes_for_embeddings
+        ):
+            nodes_for_embeddings.append(n[0])
+        if (
+            isinstance(n[2], URIRef)
+            and n[2] != node
+            and n[2] not in nodes_for_embeddings
+        ):
+            nodes_for_embeddings.append(n[2])
 
     nodes_for_embeddings = [node] + nodes_for_embeddings
     with ThreadPoolExecutor(max_workers=workers_num_for_query) as executor:
-        neighborhood_descriptions = list(tqdm(executor.map(get_neighbor_description, nodes_for_embeddings), total=len(nodes_for_embeddings)))
+        neighborhood_descriptions = list(
+            tqdm(
+                executor.map(get_neighbor_description, nodes_for_embeddings),
+                total=len(nodes_for_embeddings),
+            )
+        )
 
     # initialize list to store batch results (and concatenate them later)
     all_outputs = []
@@ -171,15 +201,21 @@ def get_neighbors_based_on_semantics(
 
             # calculate max length (512, tokenizer.model_max_length) since we are doing mean pooling later so that the attention mask is the same size
             encoded_input = tokenizer(
-            neighborhood_descriptions[i:end_idx], padding="max_length", max_length=model_max_length, truncation=True, return_tensors="pt").to(device_type)
-            logging.info(f"Encoded input for {len(neighborhood_descriptions[i:end_idx])} descriptions")
+                neighborhood_descriptions[i:end_idx],
+                padding="max_length",
+                max_length=model_max_length,
+                truncation=True,
+                return_tensors="pt",
+            ).to(device_type)
+            logging.info(
+                f"Encoded input for {len(neighborhood_descriptions[i:end_idx])} descriptions"
+            )
 
             batch_input_ids = encoded_input["input_ids"]
             batch_attention_mask = encoded_input["attention_mask"]
 
             batch_output = model(
-                input_ids=batch_input_ids,
-                attention_mask=batch_attention_mask
+                input_ids=batch_input_ids, attention_mask=batch_attention_mask
             )
             all_outputs.append(batch_output[0])
             attention_masks.append(batch_attention_mask)
@@ -188,16 +224,26 @@ def get_neighbors_based_on_semantics(
     merged_attention_masks = torch.cat(attention_masks, dim=0)
 
     sentence_embeddings = mean_pooling(merged_output, merged_attention_masks)
-    similarity_scores = F.cosine_similarity(sentence_embeddings[0:1], sentence_embeddings[1:], dim=1).tolist()
+    similarity_scores = F.cosine_similarity(
+        sentence_embeddings[0:1], sentence_embeddings[1:], dim=1
+    ).tolist()
 
     scores_with_index = zip(range(len(similarity_scores)), similarity_scores)
-    sorted_scores_with_index = sorted(scores_with_index, key=lambda x: x[1], reverse=False)
-    selected_neighbors = [nodes_for_embeddings[_[0]] for _ in sorted_scores_with_index if _[1] < 0.98 and _[0] != 0]
+    sorted_scores_with_index = sorted(
+        scores_with_index, key=lambda x: x[1], reverse=False
+    )
+    selected_neighbors = [
+        nodes_for_embeddings[_[0]]
+        for _ in sorted_scores_with_index
+        if _[1] < 0.98 and _[0] != 0
+    ]
 
     return selected_neighbors
 
 
-def get_degree_of_nodes(neighbors: list, store: sparqlstore.SPARQLStore, top_n: int = 10, offset: int = 50):
+def get_degree_of_nodes(
+    neighbors: list, store: sparqlstore.SPARQLStore, top_n: int = 10, offset: int = 50
+):
     """Get the degree of nodes in the neighbors list."""
     nodes = []
     degree_results = []
@@ -205,15 +251,15 @@ def get_degree_of_nodes(neighbors: list, store: sparqlstore.SPARQLStore, top_n: 
     for row in neighbors:
         # do not consider if the node is a literal or blank node
         if isinstance(row[0], URIRef):
-        nodes.append(f"<{row[0]}>")
+            nodes.append(f"<{row[0]}>")
         if isinstance(row[2], URIRef):
-        nodes.append(f"<{row[2]}>")
+            nodes.append(f"<{row[2]}>")
 
     nodes_set = list(set(nodes))
     g = Graph(store=store)
 
     for i in tqdm(range(0, len(nodes_set), offset), desc="Getting degree of nodes"):
-        nodes_str = " ".join(nodes_set[i:i+offset])
+        nodes_str = " ".join(nodes_set[i : i + offset])
         degree_query = f"""
         SELECT ?node (COUNT(?connection) as ?degree) 
         WHERE {{
@@ -231,4 +277,7 @@ def get_degree_of_nodes(neighbors: list, store: sparqlstore.SPARQLStore, top_n: 
         degree_results.extend(list(chunked_results))
 
     # take the neighbors with the highest degree and then return the neighbors
-    return [t[0] for t in sorted(degree_results, key=lambda x: int(x[1]), reverse=True)[:top_n]]
+    return [
+        t[0]
+        for t in sorted(degree_results, key=lambda x: int(x[1]), reverse=True)[:top_n]
+    ]
