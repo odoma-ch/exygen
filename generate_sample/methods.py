@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoTokenizer, AutoModel
 
-from generate_sample.sparql_queries import (
+from sparql_queries import (
     TRIPLET_COUNT_QUERY,
     RANDOMIZED_NODE_SELECTION_QUERY,
 )
@@ -47,7 +47,7 @@ def get_number_of_triples(
 
 def get_random_nodes(g: Graph, num_nodes: int = 10):
     start_time = datetime.now()
-    results = g.query(RANDOMIZED_NODE_SELECTION_QUERY)
+    results = g.query(RANDOMIZED_NODE_SELECTION_QUERY.format(num_nodes=num_nodes))
     random_nodes = [row[0] for row in results]
     end_time = datetime.now()
     logging.info(f"Time taken to get random nodes: {end_time - start_time}")
@@ -81,7 +81,7 @@ def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
     """
         g = Graph(store=store)
         results = g.query(GET_NEIGHBORS_QUERY)
-        return results
+        return [(row[0], row[1], row[2]) for row in results]
     except Exception as e:
         logging.error(f"Error getting neighbors for {node}: {e}")
         return []
@@ -123,7 +123,6 @@ def get_model(model_name: str = "Qwen/Qwen3-Embedding-0.6B"):
     # model_name = "w601sxs/b1ade-embed-kd"
     mode_max_length = 4096
 
-    workers_num_for_query = 20
     output_attentions = False
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     model = AutoModel.from_pretrained(
@@ -162,7 +161,7 @@ def get_neighbors_based_on_semantics(
     model: AutoModel,
     device_type: str,
     model_max_length: int = 4096,
-    workers_num_for_query: int = 1,
+    workers_num_for_query: int = 10,
     batch_size: int = 64,
 ):
     """Get the neighbors of a node based on the semantics of the neighbors."""

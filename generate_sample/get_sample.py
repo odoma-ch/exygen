@@ -1,73 +1,95 @@
+import os
+import logging
+import argparse
 from tqdm import tqdm
+from rdflib import Graph
 from rdflib import URIRef
 from datetime import datetime
-
+from multiprocessing import Pool
+from rdflib.plugins.stores import sparqlstore
 
 from methods import (
   get_neighbors, get_neighbors_based_on_semantics, get_degree_of_nodes,
-  triples_to_turtle
+  triples_to_turtle, get_graph_and_store, get_random_nodes, get_model
 )
+from const import DEPTH, SELECTIVELY_CHOOSE_BY_DEGREE, SELECTIVELY_CHOOSE_BY_SIMILARITY
 
 
-depth = 2
-representative_sample_found = []
-selectively_choose_by_degree = False
-selectively_choose_by_similarity = True
+if SELECTIVELY_CHOOSE_BY_SIMILARITY:
+    tokenizer, model, device_type = get_model()
+    logging.info(f"Embedding model loaded")
 
-start_time = datetime.now()
 
-node_counter = 0
-for node in random_nodes: # (max calls: 10)
-  print(f"Node {node} with type: {type(node)} is starting")
-  walks = set()
-  walks.add(node)
+def run_sample_for_node(node: URIRef, g: Graph, store: sparqlstore.SPARQLStore):
+    logging.info(f"Node {node} with type: {type(node)} is starting")
+    walks = set()
+    walks.add(node)
+    local_sample = []  # Create a local list to store results
 
-  for i in range(depth): # (max calls: depth == 10):
+    for i in range(DEPTH):
+        walks_copy = list(walks.copy())
+        logging.info(f"\nUpdated walks: {len(walks_copy)} with depth: {i}\n")
 
-    walks_copy = list(walks.copy())
-    print(f"\n\nUpdated walks: {len(walks_copy)} with depth: {i}, nodes_completed: {node_counter}\n\n")
+        for node_index in tqdm(range(len(walks_copy))):
+            node = walks_copy[node_index]
+            neighbors = get_neighbors(node, store)
+            logging.info(f"Node {node} has {len(neighbors)} neighbors")
 
-    for node_index in tqdm(range(len(walks_copy))): 
-      node = walks_copy[node_index]
-      neighbors = get_neighbors(node)
-      print(f"Node {node} has {len(neighbors)} neighbors")
+            if len(neighbors) > 0:
+                walks.remove(node)
+                local_sample.extend(neighbors)
 
-      if len(neighbors) > 0:
-        walks.remove(node)
-        representative_sample_found.extend(neighbors)
+                if SELECTIVELY_CHOOSE_BY_DEGREE: 
+                    selected_neighbors_for_walk = get_degree_of_nodes(neighbors, store)
+                    for n in selected_neighbors_for_walk:
+                        walks.add(n)
+                elif SELECTIVELY_CHOOSE_BY_SIMILARITY:
+                    logging.info(f"Selecting neighbors based on similarity for node {node}")
+                    selected_neighbors_for_walk = get_neighbors_based_on_semantics(node, neighbors, tokenizer, model, device_type)
+                    for n in selected_neighbors_for_walk:
+                        walks.add(n)
+                else:
+                    # make every subject and object a node for starting the next walk
+                    for n in neighbors:
+                        if isinstance(n[0], URIRef):
+                            walks.add(n[0])
+                        if isinstance(n[2], URIRef):
+                            walks.add(n[2])
+    
+    logging.info(f"Node {node} exploration has finished with sample size at: {len(local_sample)}")
+    return local_sample  # Return the local results
 
-        # pick the nodes with the highest degree
-        if selectively_choose_by_degree: 
-          selected_neighbors_for_walk = get_degree_of_nodes(neighbors)
-          for n in selected_neighbors_for_walk:
-            walks.add(n)
-        elif selectively_choose_by_similarity:
-          logging.info(f"Selecting neighbors based on similarity for node {node}")
-          selected_neighbors_for_walk = get_neighbors_based_on_semantics(node, neighbors)
-          for n in selected_neighbors_for_walk:
-            walks.add(n)
-        else:
-          # make every subject and object a node for starting the next walk
-          for n in neighbors:
-            if isinstance(n[0], URIRef):
-              walks.add(n[0])
-            if isinstance(n[2], URIRef):
-              walks.add(n[2])
 
-    print(f"Node {node} inside has finished")
-    node_counter += 1
-  
-  print(f"All the depth {depth} walks are finished for node {node}")
+if __name__ == "__main__":
+    process_start_time = datetime.now()
 
-end_time = datetime.now()
-print(f"Time taken to get representative sample: {end_time - start_time}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output_filename", help="Name of the output file")
+    parser.add_argument("--num_nodes", help="Number of nodes to sample", type=int, default=10)
+    parser.add_argument("--endpoint", help="Endpoint of the graph")
 
-# save the representative sample found
-start_time = datetime.now()
-print(f"Total number of triples found: {len(representative_sample_found)}")
-triples_to_turtle(representative_sample_found, "representative_sample_found.ttl")
-end_time = datetime.now()
-print(f"Time taken to save the representative sample: {end_time - start_time}")
+    args = parser.parse_args()
 
-end_time_total = datetime.now()
-print(f"\n\nTotal time taken: {end_time_total - start_time_total}")
+    g, store = get_graph_and_store(args.endpoint)
+    logging.info(f"Graph and store loaded")
+    random_nodes = get_random_nodes(g, num_nodes=args.num_nodes)
+
+    with Pool(len(random_nodes)) as p:
+        results = p.starmap(run_sample_for_node, [(_node, g, store) for _node in random_nodes])
+    
+    logging.info(f"Local results have been collected")
+    # Combine results from all processes
+    representative_sample_found = []
+    for result in results:
+        representative_sample_found.extend(result)
+    del results
+
+    process_end_time = datetime.now()
+    logging.info(f"Time taken to get random nodes: {process_end_time - process_start_time}")
+
+    start_time = datetime.now()
+    logging.info(f"Total number of triples found: {len(representative_sample_found)}")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    triples_to_turtle(representative_sample_found, f"{script_dir}/{args.output_filename}")
+    end_time = datetime.now()
+    logging.info(f"Time taken to save the representative sample: {end_time - start_time}")
