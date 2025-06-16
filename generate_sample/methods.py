@@ -120,13 +120,13 @@ def triples_to_turtle(triples_list: list, output_file: str = None):
 
 
 def get_model(model_name: str = "Qwen/Qwen3-Embedding-0.6B"):
-    # model_name = "w601sxs/b1ade-embed-kd"
-    mode_max_length = 4096
+    # model_name = "w601sxs/b1ade-embed-kd" ## previous model embedding used
+    # mode_max_length = 4096
 
     output_attentions = False
-    tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+    tokenizer = AutoTokenizer.from_pretrained(model_name, padding_side="left", trust_remote_code=True)
     model = AutoModel.from_pretrained(
-        model_name, trust_remote_code=True, output_attentions=output_attentions
+        model_name, trust_remote_code=True, output_attentions=output_attentions, torch_dtype=torch.bfloat16
     )
     device_type = "cuda" if torch.cuda.is_available() else "cpu"
     model = model.to(device_type)
@@ -144,7 +144,8 @@ def mean_pooling(model_output: torch.Tensor, attention_mask: torch.Tensor):
     )
 
 
-def get_neighbor_description(node: URIRef, store: sparqlstore.SPARQLStore):
+def get_neighbor_description(tuple_: tuple[URIRef, sparqlstore.SPARQLStore]):
+    node, store = tuple_
     try:
         time.sleep(random.uniform(0.1, 0.5))
         g = Graph(store=store)
@@ -159,10 +160,11 @@ def get_neighbors_based_on_semantics(
     neighbors: list,
     tokenizer: AutoTokenizer,
     model: AutoModel,
+    store: sparqlstore.SPARQLStore,
     device_type: str,
-    model_max_length: int = 4096,
-    workers_num_for_query: int = 10,
-    batch_size: int = 64,
+    model_max_length: int = 2048,
+    workers_num_for_query: int = 20,
+    batch_size: int = 8,
 ):
     """Get the neighbors of a node based on the semantics of the neighbors."""
     nodes_for_embeddings = []
@@ -181,19 +183,21 @@ def get_neighbors_based_on_semantics(
             nodes_for_embeddings.append(n[2])
 
     nodes_for_embeddings = [node] + nodes_for_embeddings
+    logging.info(f"Nodes for embeddings before the query: {len(nodes_for_embeddings)} at device: {device_type}")
     with ThreadPoolExecutor(max_workers=workers_num_for_query) as executor:
         neighborhood_descriptions = list(
             tqdm(
-                executor.map(get_neighbor_description, nodes_for_embeddings),
+                executor.map(get_neighbor_description, [(node, store) for node in nodes_for_embeddings]),
                 total=len(nodes_for_embeddings),
             )
         )
 
     # initialize list to store batch results (and concatenate them later)
+    # attention_masks = [] # needed if the model output needs to be mean pooled
     all_outputs = []
-    attention_masks = []
     total_samples = len(neighborhood_descriptions)
 
+    logging.info(f"Starting to embed neighbors at device: {device_type}")
     with torch.no_grad():
         for i in tqdm(range(0, total_samples, batch_size)):
             end_idx = min(i + batch_size, total_samples)
@@ -206,9 +210,6 @@ def get_neighbors_based_on_semantics(
                 truncation=True,
                 return_tensors="pt",
             ).to(device_type)
-            logging.info(
-                f"Encoded input for {len(neighborhood_descriptions[i:end_idx])} descriptions"
-            )
 
             batch_input_ids = encoded_input["input_ids"]
             batch_attention_mask = encoded_input["attention_mask"]
@@ -216,15 +217,19 @@ def get_neighbors_based_on_semantics(
             batch_output = model(
                 input_ids=batch_input_ids, attention_mask=batch_attention_mask
             )
-            all_outputs.append(batch_output[0])
-            attention_masks.append(batch_attention_mask)
+            all_outputs.append(batch_output.last_hidden_state[:, -1].cpu())
+            # attention_masks.append(batch_attention_mask.cpu())
+
+            del batch_output, batch_input_ids, batch_attention_mask, encoded_input
+            torch.cuda.empty_cache()
 
     merged_output = torch.cat(all_outputs, dim=0)
-    merged_attention_masks = torch.cat(attention_masks, dim=0)
 
-    sentence_embeddings = mean_pooling(merged_output, merged_attention_masks)
+    # merged_attention_masks = torch.cat(attention_masks, dim=0)
+    # sentence_embeddings = mean_pooling(merged_output, merged_attention_masks)
+
     similarity_scores = F.cosine_similarity(
-        sentence_embeddings[0:1], sentence_embeddings[1:], dim=1
+        merged_output[0:1], merged_output[1:], dim=1
     ).tolist()
 
     scores_with_index = zip(range(len(similarity_scores)), similarity_scores)
@@ -234,7 +239,7 @@ def get_neighbors_based_on_semantics(
     selected_neighbors = [
         nodes_for_embeddings[_[0]]
         for _ in sorted_scores_with_index
-        if _[1] < 0.98 and _[0] != 0
+        if _[1] < 0.60 and _[0] != 0
     ]
 
     return selected_neighbors
@@ -271,12 +276,15 @@ def get_degree_of_nodes(
         }}
         GROUP BY ?node
         """
-
-        chunked_results = g.query(degree_query)
-        degree_results.extend(list(chunked_results))
+        try:
+            chunked_results = g.query(degree_query)
+            degree_results.extend(list(chunked_results))
+        except Exception as e:
+            logging.error(f"Error getting degree of nodes: {e}, skipping it with degree_results: {len(degree_results)}")
 
     # take the neighbors with the highest degree and then return the neighbors
     return [
         t[0]
         for t in sorted(degree_results, key=lambda x: int(x[1]), reverse=True)[:top_n]
     ]
+

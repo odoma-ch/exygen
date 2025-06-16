@@ -7,6 +7,14 @@ from datetime import datetime
 logging.getLogger().setLevel(logging.INFO)
 
 
+
+def get_graph_from_turtle_file(filename: str):
+    """Get a graph from a turtle file."""
+    g = rdflib.Graph()
+    g.parse(filename, format="turtle")
+    return g
+
+
 def get_predicates(graph: rdflib.Graph, debug: bool = False):
     """
     Using graph.predicates() method from rdflib to get all the predicates in the graph.
@@ -18,9 +26,9 @@ def get_predicates(graph: rdflib.Graph, debug: bool = False):
     logging.info(f"Found {len(predicates)} unique predicates")
     logging.info(f"Time taken: {end_time - start_time}")
     
-    if debug:
-        for predicate in sorted(predicates):
-            logging.info(f"  {predicate}")
+    # if debug:
+    #     for predicate in sorted(predicates):
+    #         logging.info(f"  {predicate}")
     
     return predicates
 
@@ -40,12 +48,12 @@ def get_predicates_with_counts(graph: rdflib.Graph, debug: bool = False):
     """
     
     results = graph.query(query)
-    predicates = set()
+    predicates = dict()
     
-    if debug:
-        for row in results:
-            predicates.add(row.predicate)
-            logging.info(f"  {row.predicate}: {row.count} occurrences")
+    for row in results:
+        predicates[str(row[0])] = int(row[1])
+        if debug:
+            logging.info(f"  {row[0]}: {int(row[1])} occurrences")
     
     end_time = datetime.now()
     logging.info(f"Time taken: {end_time - start_time}")
