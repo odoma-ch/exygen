@@ -126,7 +126,7 @@ def get_model(model_name: str = "Qwen/Qwen3-Embedding-0.6B"):
     output_attentions = False
     tokenizer = AutoTokenizer.from_pretrained(model_name, padding_side="left", trust_remote_code=True)
     model = AutoModel.from_pretrained(
-        model_name, trust_remote_code=True, output_attentions=output_attentions, torch_dtype=torch.bfloat16
+        model_name, trust_remote_code=True, output_attentions=output_attentions, torch_dtype=torch.bfloat16, attn_implementation="flash_attention_2",
     )
     device_type = "cuda" if torch.cuda.is_available() else "cpu"
     model = model.to(device_type)
@@ -163,8 +163,8 @@ def get_neighbors_based_on_semantics(
     store: sparqlstore.SPARQLStore,
     device_type: str,
     model_max_length: int = 2048,
-    workers_num_for_query: int = 20,
-    batch_size: int = 8,
+    workers_num_for_query: int = 30,
+    batch_size: int = 64,
 ):
     """Get the neighbors of a node based on the semantics of the neighbors."""
     nodes_for_embeddings = []
@@ -197,22 +197,25 @@ def get_neighbors_based_on_semantics(
     all_outputs = []
     total_samples = len(neighborhood_descriptions)
 
+    # update the first description to be the query
+    query = "Given this node, find the neighbors that are most similar to it: "
+    neighborhood_descriptions[0] = query + neighborhood_descriptions[0]
+    # calculate max length (512, tokenizer.model_max_length) since we are doing mean pooling later so that the attention mask is the same size
+    encoded_input = tokenizer(
+        neighborhood_descriptions,
+        padding="max_length",
+        max_length=model_max_length,
+        truncation=True,
+        return_tensors="pt",
+    )
+
     logging.info(f"Starting to embed neighbors at device: {device_type}")
     with torch.no_grad():
         for i in tqdm(range(0, total_samples, batch_size)):
             end_idx = min(i + batch_size, total_samples)
 
-            # calculate max length (512, tokenizer.model_max_length) since we are doing mean pooling later so that the attention mask is the same size
-            encoded_input = tokenizer(
-                neighborhood_descriptions[i:end_idx],
-                padding="max_length",
-                max_length=model_max_length,
-                truncation=True,
-                return_tensors="pt",
-            ).to(device_type)
-
-            batch_input_ids = encoded_input["input_ids"]
-            batch_attention_mask = encoded_input["attention_mask"]
+            batch_input_ids = encoded_input["input_ids"][i:end_idx].to(device_type)
+            batch_attention_mask = encoded_input["attention_mask"][i:end_idx].to(device_type)
 
             batch_output = model(
                 input_ids=batch_input_ids, attention_mask=batch_attention_mask
@@ -220,9 +223,10 @@ def get_neighbors_based_on_semantics(
             all_outputs.append(batch_output.last_hidden_state[:, -1].cpu())
             # attention_masks.append(batch_attention_mask.cpu())
 
-            del batch_output, batch_input_ids, batch_attention_mask, encoded_input
+            del batch_output, batch_input_ids, batch_attention_mask
             torch.cuda.empty_cache()
 
+    del encoded_input
     merged_output = torch.cat(all_outputs, dim=0)
 
     # merged_attention_masks = torch.cat(attention_masks, dim=0)
@@ -287,4 +291,3 @@ def get_degree_of_nodes(
         t[0]
         for t in sorted(degree_results, key=lambda x: int(x[1]), reverse=True)[:top_n]
     ]
-
