@@ -2,6 +2,7 @@ import rdflib
 import logging
 from scipy import stats
 from datetime import datetime
+from rdflib.plugins.stores import sparqlstore
 
 
 logging.getLogger().setLevel(logging.INFO)
@@ -13,6 +14,22 @@ def get_graph_from_turtle_file(filename: str):
     g = rdflib.Graph()
     g.parse(filename, format="turtle")
     return g
+
+
+def get_ground_truth_predicates(endpoint: str):
+    """Get the ground truth predicates from the graph."""
+    store = sparqlstore.SPARQLStore(query_endpoint=endpoint)
+    query = """
+    SELECT ?predicate (COUNT(?predicate) as ?count) WHERE {
+        ?subject ?predicate ?object .
+    }
+    GROUP BY ?predicate
+    ORDER BY DESC(?count)
+    """
+    results = store.query(query)
+    # remove the default to rdf to sql mapping predicates
+    predicates = [str(row[0]) for row in results if "openlinksw" not in str(row[0])]
+    return predicates
 
 
 def get_predicates(graph: rdflib.Graph, debug: bool = False):
