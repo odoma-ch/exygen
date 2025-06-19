@@ -74,6 +74,18 @@ python -m test.test_gesis_scholarly
 
 Two examples are provided in the main part of the function:
 - One with an RDF
+  ```
+  import requests
+
+  url = "http://localhost:8000/generate-void"
+  file_path = "samples.ttl"
+
+  with open(file_path, "rb") as f:
+    files = {"file": (file_path.split("/")[-1], f, "text/turtle")}
+    data = {"test_file_mode": True}
+
+    response = requests.post(url, files=files, data=data)
+  ```
 - Another with the SPARQL endpoint
 
 ### ShEx Converter
