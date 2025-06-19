@@ -199,7 +199,7 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
                 timeout=30,
                 headers={"Accept": "application/sparql-results+json"},
             )
-            virtuoso_results.append(response.status_code == 200)
+            virtuoso_results.append(response.status_code == 200 and "Yasgui" not in response.text)
         except Exception as e:
             virtuoso_results.append(False)
             logging.error(f"Virtuoso query {i+1} failed: {e}")
