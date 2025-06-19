@@ -1,0 +1,143 @@
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcmitype: <http://purl.org/dc/dcmitype/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcam: <http://purl.org/dc/dcam/>
+PREFIX doap: <http://usefulinc.com/ns/doap#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX xml: <http://www.w3.org/XML/1998/namespace>
+PREFIX : <http://www.w3.org/ns/sparql-service-description#>
+PREFIX void_ext: <http://ldf.fi/void-ext#>
+PREFIX formats: <http://www.w3.org/ns/formats/>
+PREFIX pav: <http://purl.org/pav/>
+PREFIX io: <https://www.ica.org/standards/RiC/ontology#>
+PREFIX ehri-project-test: <http://lod.ehri-project-test.eu/>
+PREFIX purlDE1: <http://purl.org/dc/elements/1.1/>
+
+        
+schema:ArchiveOrganization {
+    a [ schema:ArchiveOrganization ]* ;
+    a . + ;
+    ehri-project-test:conditions rdf:langString* ;
+    ehri-project-test:generalContext rdf:langString* ;
+    ehri-project-test:reproductionServices rdf:langString* ;
+    schema:email xsd:string* ;
+    schema:faxNumber (xsd:decimal OR xsd:string OR IRI)* ;
+    schema:telephone xsd:string* ;
+    rdfs:label xsd:string* ;
+    io:descriptiveNote rdf:langString* ;
+    io:history rdf:langString* ;
+    io:isOrWasHolderOf (@io:Instantiation OR IRI)* 
+}
+                
+io:Instantiation {
+    a [ io:Instantiation ]* ;
+    a . + ;
+    rdfs:label rdf:langString* ;
+    io:hasOrHadHolder (@schema:ArchiveOrganization OR @io:CorporateBody OR IRI)* ;
+    io:history rdf:langString* ;
+    io:isInstantiationOf (@io:Record OR @io:RecordSet OR IRI)* ;
+    io:title rdf:langString* 
+}
+                
+skos:Concept {
+    a [ skos:Concept ]* ;
+    a . + ;
+    rdfs:seeAlso xsd:string* ;
+    skos:altLabel rdf:langString* ;
+    skos:inScheme (@skos:ConceptScheme OR IRI)* ;
+    skos:prefLabel rdf:langString* ;
+    skos:scopeNote rdf:langString* 
+}
+                
+skos:ConceptScheme {
+    a [ skos:ConceptScheme ]* ;
+    a . + ;
+    dc:namedescription rdf:langString* ;
+    dc:nametitle rdf:langString* ;
+    skos:topConceptOf (@skos:Concept OR IRI)* 
+}
+                
+io:Activity {
+    a [ io:Activity ]* ;
+    a . + ;
+    rdf:value rdf:langString* ;
+    io:type xsd:string* 
+}
+                
+io:CorporateBody {
+    a [ io:CorporateBody ]* ;
+    a . + ;
+    ehri-project-test:conditions rdf:langString* ;
+    ehri-project-test:generalContext rdf:langString* ;
+    ehri-project-test:reproductionServices rdf:langString* ;
+    schema:email xsd:string* ;
+    schema:faxNumber (xsd:decimal OR xsd:string OR IRI)* ;
+    schema:telephone xsd:string* ;
+    rdfs:label (rdf:langString OR xsd:string OR IRI)* ;
+    owl:sameAs xsd:string* ;
+    io:descriptiveNote rdf:langString* ;
+    io:history rdf:langString* ;
+    io:isOrWasHolderOf (@io:Instantiation OR IRI)* 
+}
+                
+io:Record {
+    a [ io:Record ]* ;
+    a . + ;
+    rdfs:label rdf:langString* ;
+    io:date (xsd:integer OR xsd:string OR IRI)* ;
+    io:hasInstantiation (@io:Instantiation OR IRI)* ;
+    io:hasOrHadLanguage (@io:Language OR IRI)* ;
+    io:hasOrHadSubject (@skos:Concept OR @io:CorporateBody OR IRI)* ;
+    io:includesOrIncluded (@io:RecordSet OR IRI)* ;
+    io:isOrWasIncludedIn (@io:RecordSet OR IRI)* ;
+    io:recordResourceExtent rdf:langString* ;
+    io:recordResourceStructure rdf:langString* ;
+    io:resultsOrResultedFrom (@io:Activity OR IRI)* ;
+    io:scopeAndContent rdf:langString* ;
+    io:title rdf:langString* 
+}
+                
+io:RecordSet {
+    a [ io:RecordSet ]* ;
+    a . + ;
+    rdfs:label rdf:langString* ;
+    io:date (xsd:integer OR xsd:string OR IRI)* ;
+    io:hasInstantiation (@io:Instantiation OR IRI)* ;
+    io:hasOrHadLanguage (@io:Language OR IRI)* ;
+    io:hasOrHadSubject (@skos:Concept OR @io:CorporateBody OR IRI)* ;
+    io:includesOrIncluded (@io:Record OR IRI)* ;
+    io:isOrWasIncludedIn (@io:Record OR IRI)* ;
+    io:recordResourceExtent rdf:langString* ;
+    io:recordResourceStructure rdf:langString* ;
+    io:resultsOrResultedFrom (@io:Activity OR IRI)* ;
+    io:scopeAndContent rdf:langString* ;
+    io:title rdf:langString* 
+}
+                
+io:Language {
+    a [ io:Language ]* ;
+    a . + ;
+    io:name xsd:string* 
+}
