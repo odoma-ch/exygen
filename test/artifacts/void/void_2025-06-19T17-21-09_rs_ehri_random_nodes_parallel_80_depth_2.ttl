@@ -1,0 +1,1339 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix : <http://www.w3.org/ns/sparql-service-description#> .
+@prefix void_ext: <http://ldf.fi/void-ext#> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://example.org/sparql> a :Service;
+  :defaultDataset <https://example.org/sparql#sparql-default-dataset>;
+  :endpoint <https://example.org/sparql>;
+  :resultFormat formats:SPARQL_Results_CSV, formats:SPARQL_Results_JSON, formats:N-Triples,
+    formats:RDF_XML, formats:SPARQL_Results_TSV, formats:Turtle, formats:SPARQL_Results_XML;
+  :supportedLanguage :SPARQL11Query;
+  :feature :UnionDefaultGraph, :BasicFederatedQuery;
+  :availableGraphs <https://example.org/test/.well-known/void#sparql-graph-collection> .
+
+<https://example.org/sparql#sparql-default-dataset> a :Dataset;
+  :defaultGraph <https://example.org/test/.well-known/void#sparql-default-graph>;
+  :namedGraph <file:/tmp/void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl> .
+
+<https://example.org/test/.well-known/void#sparql-default-graph> a :Graph;
+  void:triples "1982150"^^xsd:long;
+  void:distinctObjects "350471"^^xsd:long;
+  void_ext:distinctLiterals "706"^^xsd:long;
+  void_ext:distinctIRIReferenceObjects "349760"^^xsd:long;
+  void_ext:distinctBlankNodeObjects "5"^^xsd:long;
+  void:distinctSubjects "830716"^^xsd:long;
+  void_ext:distinctIRIReferenceSubjects "830716"^^xsd:long .
+
+<https://example.org/test/.well-known/void#sparql-graph-collection> :namedGraph <file:/tmp/void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl> .
+
+<file:/tmp/void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl>
+  a :NamedGraph;
+  :name <file:/tmp/void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl>;
+  :graph <https://example.org/test/.well-known/void#_graph_void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7de29415> .
+
+<https://example.org/test/.well-known/void#_graph_void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7de29415>
+  a :Graph;
+  void:triples "1982150"^^xsd:long;
+  void:classes "9"^^xsd:long;
+  void:classPartition <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fdca216d!ArchiveOrganization>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!aef1a780!ConceptScheme>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2bbb9c53!Activity>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!51a1196c!CorporateBody>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bd6fceb9!Language>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:propertyPartition <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c57a84fd!conditions>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7cdc33d9!generalContext>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b731a576!reproductionServices>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c0a7a79c!situation>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4c5369db!summary>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7e3cb64b!namedescription>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bad3b2c5!nametitle>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3eb15013!email>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2ac5d5d1!faxNumber>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fc0d21c7!name>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!16680823!telephone>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c74e2b73!type>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ee5b34c7!value>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4f75ce12!label>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7e72e214!seeAlso>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4534900f!sameAs>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!07d92ae6!altLabel>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!09f17fcc!broader>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!69bfc248!inScheme>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b314d2d6!narrower>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8d3b7b43!prefLabel>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!aba2d384!scopeNote>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5a45f730!topConceptOf>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c5bc87b7!authorizedBy>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9c39d98e!containsOrContained>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!518c8541!date>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!cfc04591!descriptiveNote>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!da7435f9!hasAgentName>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2d7377a4!hasDocumentaryFormType>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ed30f09c!hasInstantiation>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c7c37d9e!hasOrHadHolder>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bbba3453!hasOrHadLanguage>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7c9dd49f!hasOrHadLocation>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!afb1c2b2!hasOrHadSubject>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!17eae5a7!history>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5f94d75a!includesOrIncluded>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e8bdb5cb!isInstantiationOf>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c26bb6ef!isOrWasHolderOf>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f7cfb628!isOrWasIncludedIn>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!26813aa4!name>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4d8fa838!recordResourceExtent>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!81974306!recordResourceStructure>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!187565df!resultsOrResultedFrom>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4d5d1990!scopeAndContent>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4f461e83!title>,
+    <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e7d8a866!type>;
+  void:distinctObjects "350466"^^xsd:long;
+  void_ext:distinctLiterals "706"^^xsd:long;
+  void_ext:distinctIRIReferenceObjects "349760"^^xsd:long;
+  void:distinctSubjects "830716"^^xsd:long;
+  void_ext:distinctIRIReferenceSubjects "830716"^^xsd:long;
+  void:subset <https://example.org/test/.well-known/void#linkset_9b4a2ca3>, <https://example.org/test/.well-known/void#linkset_faed0951>,
+    <https://example.org/test/.well-known/void#linkset_1f3c308c>, <https://example.org/test/.well-known/void#linkset_2aa53218>,
+    <https://example.org/test/.well-known/void#linkset_9a598b27>, <https://example.org/test/.well-known/void#linkset_db016bf6>,
+    <https://example.org/test/.well-known/void#linkset_9eb0174c>, <https://example.org/test/.well-known/void#linkset_74756177>,
+    <https://example.org/test/.well-known/void#linkset_cd82f701>, <https://example.org/test/.well-known/void#linkset_38b13c9b>,
+    <https://example.org/test/.well-known/void#linkset_e65f4932>, <https://example.org/test/.well-known/void#linkset_75196fd6>,
+    <https://example.org/test/.well-known/void#linkset_bc9e99fe>, <https://example.org/test/.well-known/void#linkset_f287e8d7>,
+    <https://example.org/test/.well-known/void#linkset_94e52c5d>, <https://example.org/test/.well-known/void#linkset_6e88e5d5>,
+    <https://example.org/test/.well-known/void#linkset_ba3abac2>, <https://example.org/test/.well-known/void#linkset_5421b4f7>,
+    <https://example.org/test/.well-known/void#linkset_d109ea67>, <https://example.org/test/.well-known/void#linkset_a2b05765>,
+    <https://example.org/test/.well-known/void#linkset_df23af54>, <https://example.org/test/.well-known/void#linkset_da429d92>,
+    <https://example.org/test/.well-known/void#linkset_d96cf655>, <https://example.org/test/.well-known/void#linkset_9b56f12b>,
+    <https://example.org/test/.well-known/void#linkset_89b4095f>, <https://example.org/test/.well-known/void#linkset_5332c688>,
+    <https://example.org/test/.well-known/void#linkset_3dd6f9cb>, <https://example.org/test/.well-known/void#linkset_111cd169> .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fdca216d!ArchiveOrganization>
+  a void:Dataset;
+  void:class <http://schema.org/ArchiveOrganization>;
+  void:entities "18"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e76418c5!-ArchiveOrganization-conditions>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8b393239!-ArchiveOrganization-generalContext>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeec6e9!-ArchiveOrganization-reproductionServices>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74c34d8b!-ArchiveOrganization-email>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e3e4bbb4!-ArchiveOrganization-faxNumber>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9a657cea!-ArchiveOrganization-telephone>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b19c04e4!-ArchiveOrganization-label>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e6dfbff4!-ArchiveOrganization-sameAs>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!84b36e11!-ArchiveOrganization-authorizedBy>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1e856bc7!-ArchiveOrganization-descriptiveNote>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d57b4aae!-ArchiveOrganization-hasAgentName>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3c4cd52c!-ArchiveOrganization-hasOrHadLocation>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8c6aa92d!-ArchiveOrganization-history>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e793ca9b!-ArchiveOrganization-isOrWasHolderOf> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e76418c5!-ArchiveOrganization-conditions>
+  a void:Dataset;
+  void:property <http://lod.ehri-project-test.eu/conditions>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!117c3477!-conditions-langString>;
+  void:triples "11"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!117c3477!-conditions-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8b393239!-ArchiveOrganization-generalContext>
+  a void:Dataset;
+  void:property <http://lod.ehri-project-test.eu/generalContext>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ecc79c63!-generalContext-langString>;
+  void:triples "3"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ecc79c63!-generalContext-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeec6e9!-ArchiveOrganization-reproductionServices>
+  a void:Dataset;
+  void:property <http://lod.ehri-project-test.eu/reproductionServices>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4af04bb7!-reproductionServices-langString>;
+  void:triples "5"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4af04bb7!-reproductionServices-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74c34d8b!-ArchiveOrganization-email>
+  a void:Dataset;
+  void:property <http://schema.org/email>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3eb2d0ea!-email-string>;
+  void:triples "26"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3eb2d0ea!-email-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e3e4bbb4!-ArchiveOrganization-faxNumber>
+  a void:Dataset;
+  void:property <http://schema.org/faxNumber>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!58b6c4fb!-faxNumber-decimal>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ac101306!-faxNumber-string>;
+  void:triples "12"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!58b6c4fb!-faxNumber-decimal>
+  a void:Dataset;
+  void_ext:datatype xsd:decimal .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ac101306!-faxNumber-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9a657cea!-ArchiveOrganization-telephone>
+  a void:Dataset;
+  void:property <http://schema.org/telephone>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!37db41e3!-telephone-string>;
+  void:triples "25"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!37db41e3!-telephone-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b19c04e4!-ArchiveOrganization-label>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!dd5439ee!-label-string>;
+  void:triples "18"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!dd5439ee!-label-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e6dfbff4!-ArchiveOrganization-sameAs>
+  a void:Dataset;
+  void:property <http://www.w3.org/2002/07/owl#sameAs>;
+  void:triples "27"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!84b36e11!-ArchiveOrganization-authorizedBy>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#authorizedBy>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1e856bc7!-ArchiveOrganization-descriptiveNote>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#descriptiveNote>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!647f83e2!-descriptiveNote-langString>;
+  void:triples "15"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!647f83e2!-descriptiveNote-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d57b4aae!-ArchiveOrganization-hasAgentName>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasAgentName>;
+  void:triples "41"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3c4cd52c!-ArchiveOrganization-hasOrHadLocation>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadLocation>;
+  void:triples "18"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8c6aa92d!-ArchiveOrganization-history>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#history>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!79c70865!-history-langString>;
+  void:triples "17"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!79c70865!-history-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e793ca9b!-ArchiveOrganization-isOrWasHolderOf>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#isOrWasHolderOf>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!650329bd!-ArchiveOrganization-isOrWasHolderOf-Instantiation>;
+  void:triples "321673"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!650329bd!-ArchiveOrganization-isOrWasHolderOf-Instantiation>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Instantiation>;
+  void:triples "321673"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_9b4a2ca3> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#isOrWasHolderOf>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fdca216d!ArchiveOrganization>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation> .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept>
+  a void:Dataset;
+  void:class <http://www.w3.org/2004/02/skos/core#Concept>;
+  void:entities "5354"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3503bb96!-Concept-seeAlso>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8b3ff9dc!-Concept-altLabel>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!17fba243!-Concept-broader>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e634fb06!-Concept-inScheme>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ba12adca!-Concept-narrower>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7acab12a!-Concept-prefLabel>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!01939a95!-Concept-scopeNote> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3503bb96!-Concept-seeAlso>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#seeAlso>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1441206f!-seeAlso-string>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1441206f!-seeAlso-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8b3ff9dc!-Concept-altLabel>
+  a void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#altLabel>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!366dce81!-altLabel-langString>;
+  void:triples "11"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!366dce81!-altLabel-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!17fba243!-Concept-broader>
+  a void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#broader>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5d57eb42!-Concept-broader-Concept>;
+  void:triples "60"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5d57eb42!-Concept-broader-Concept>
+  a void:Dataset;
+  void:class <http://www.w3.org/2004/02/skos/core#Concept>;
+  void:triples "60"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_faed0951> a void:Linkset;
+  void:linkPredicate <http://www.w3.org/2004/02/skos/core#broader>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e634fb06!-Concept-inScheme>
+  a void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#inScheme>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b7df6d55!-Concept-inScheme-ConceptScheme>;
+  void:triples "3079"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b7df6d55!-Concept-inScheme-ConceptScheme>
+  a void:Dataset;
+  void:class <http://www.w3.org/2004/02/skos/core#ConceptScheme>;
+  void:triples "3074"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_1f3c308c> a void:Linkset;
+  void:linkPredicate <http://www.w3.org/2004/02/skos/core#inScheme>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!aef1a780!ConceptScheme> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ba12adca!-Concept-narrower>
+  a void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#narrower>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!857388ca!-Concept-narrower-Concept>;
+  void:triples "60"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!857388ca!-Concept-narrower-Concept>
+  a void:Dataset;
+  void:class <http://www.w3.org/2004/02/skos/core#Concept>;
+  void:triples "60"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_2aa53218> a void:Linkset;
+  void:linkPredicate <http://www.w3.org/2004/02/skos/core#narrower>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7acab12a!-Concept-prefLabel>
+  a void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#prefLabel>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d1591660!-prefLabel-langString>;
+  void:triples "71"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d1591660!-prefLabel-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!01939a95!-Concept-scopeNote>
+  a void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#scopeNote>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!793a0cd0!-scopeNote-langString>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!793a0cd0!-scopeNote-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!aef1a780!ConceptScheme>
+  a void:Dataset;
+  void:class <http://www.w3.org/2004/02/skos/core#ConceptScheme>;
+  void:entities "1"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f7cb2162!-ConceptScheme-namedescription>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3e9269cf!-ConceptScheme-nametitle>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ca395506!-ConceptScheme-topConceptOf> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f7cb2162!-ConceptScheme-namedescription>
+  a void:Dataset;
+  void:property <http://purl.org/dc/elements/1.1/namedescription>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9082aa12!-namedescription-langString>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9082aa12!-namedescription-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3e9269cf!-ConceptScheme-nametitle>
+  a void:Dataset;
+  void:property <http://purl.org/dc/elements/1.1/nametitle>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!a079ce0f!-nametitle-langString>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!a079ce0f!-nametitle-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ca395506!-ConceptScheme-topConceptOf>
+  a void:Dataset;
+  void:property <http://www.w3.org/2004/02/skos/core#topConceptOf>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!910b582f!-ConceptScheme-topConceptOf-Concept>;
+  void:triples "2010"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!910b582f!-ConceptScheme-topConceptOf-Concept>
+  a void:Dataset;
+  void:class <http://www.w3.org/2004/02/skos/core#Concept>;
+  void:triples "2010"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_9a598b27> a void:Linkset;
+  void:linkPredicate <http://www.w3.org/2004/02/skos/core#topConceptOf>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!aef1a780!ConceptScheme>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept> .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2bbb9c53!Activity>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Activity>;
+  void:entities "101162"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7ce0b4a0!-Activity-value>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!44e9f9d5!-Activity-type> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7ce0b4a0!-Activity-value>
+  a void:Dataset;
+  void:property rdf:value;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9c389d33!-value-langString>;
+  void:triples "19"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9c389d33!-value-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!44e9f9d5!-Activity-type>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#type>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d8499be2!-type-string>;
+  void:triples "19"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d8499be2!-type-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!51a1196c!CorporateBody>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#CorporateBody>;
+  void:entities "19"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!83a3dabd!-CorporateBody-conditions>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c98a9aa5!-CorporateBody-generalContext>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!57d107a7!-CorporateBody-reproductionServices>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1f4a3f15!-CorporateBody-email>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7ca86a03!-CorporateBody-faxNumber>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f6657a1f!-CorporateBody-telephone>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!6cfe4350!-CorporateBody-label>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d3d49282!-CorporateBody-sameAs>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1249df51!-CorporateBody-authorizedBy>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fe9ad6c4!-CorporateBody-descriptiveNote>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!92c0b16a!-CorporateBody-hasAgentName>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!efef1b72!-CorporateBody-hasOrHadLocation>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bd17ac27!-CorporateBody-history>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e69818b5!-CorporateBody-isOrWasHolderOf> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!83a3dabd!-CorporateBody-conditions>
+  a void:Dataset;
+  void:property <http://lod.ehri-project-test.eu/conditions>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!117c3477!-conditions-langString>;
+  void:triples "11"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c98a9aa5!-CorporateBody-generalContext>
+  a void:Dataset;
+  void:property <http://lod.ehri-project-test.eu/generalContext>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ecc79c63!-generalContext-langString>;
+  void:triples "3"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!57d107a7!-CorporateBody-reproductionServices>
+  a void:Dataset;
+  void:property <http://lod.ehri-project-test.eu/reproductionServices>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4af04bb7!-reproductionServices-langString>;
+  void:triples "5"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1f4a3f15!-CorporateBody-email>
+  a void:Dataset;
+  void:property <http://schema.org/email>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3eb2d0ea!-email-string>;
+  void:triples "26"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7ca86a03!-CorporateBody-faxNumber>
+  a void:Dataset;
+  void:property <http://schema.org/faxNumber>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!58b6c4fb!-faxNumber-decimal>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ac101306!-faxNumber-string>;
+  void:triples "12"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f6657a1f!-CorporateBody-telephone>
+  a void:Dataset;
+  void:property <http://schema.org/telephone>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!37db41e3!-telephone-string>;
+  void:triples "25"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!6cfe4350!-CorporateBody-label>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1d318e63!-label-langString>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!dd5439ee!-label-string>;
+  void:triples "19"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1d318e63!-label-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d3d49282!-CorporateBody-sameAs>
+  a void:Dataset;
+  void:property <http://www.w3.org/2002/07/owl#sameAs>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!121a473b!-sameAs-string>;
+  void:triples "28"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!121a473b!-sameAs-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1249df51!-CorporateBody-authorizedBy>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#authorizedBy>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fe9ad6c4!-CorporateBody-descriptiveNote>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#descriptiveNote>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!647f83e2!-descriptiveNote-langString>;
+  void:triples "15"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!92c0b16a!-CorporateBody-hasAgentName>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasAgentName>;
+  void:triples "41"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!efef1b72!-CorporateBody-hasOrHadLocation>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadLocation>;
+  void:triples "18"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bd17ac27!-CorporateBody-history>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#history>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!79c70865!-history-langString>;
+  void:triples "18"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e69818b5!-CorporateBody-isOrWasHolderOf>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#isOrWasHolderOf>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!94db8005!-CorporateBody-isOrWasHolderOf-Instantiation>;
+  void:triples "321673"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!94db8005!-CorporateBody-isOrWasHolderOf-Instantiation>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Instantiation>;
+  void:triples "321673"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_db016bf6> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#isOrWasHolderOf>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!51a1196c!CorporateBody>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation> .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Instantiation>;
+  void:entities "377205"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!559c3937!-Instantiation-label>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ef5deb37!-Instantiation-hasOrHadHolder>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!534dd194!-Instantiation-history>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!450e202e!-Instantiation-isInstantiationOf>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!08f973b3!-Instantiation-title> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!559c3937!-Instantiation-label>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1d318e63!-label-langString>;
+  void:triples "76"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ef5deb37!-Instantiation-hasOrHadHolder>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadHolder>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!235d3376!-Instantiation-hasOrHadHolder-ArchiveOrganization>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5c7d319a!-Instantiation-hasOrHadHolder-CorporateBody>;
+  void:triples "321675"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!235d3376!-Instantiation-hasOrHadHolder-ArchiveOrganization>
+  a void:Dataset;
+  void:class <http://schema.org/ArchiveOrganization>;
+  void:triples "321673"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5c7d319a!-Instantiation-hasOrHadHolder-CorporateBody>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#CorporateBody>;
+  void:triples "321673"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_9eb0174c> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasOrHadHolder>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fdca216d!ArchiveOrganization> .
+
+<https://example.org/test/.well-known/void#linkset_74756177> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasOrHadHolder>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!51a1196c!CorporateBody> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!534dd194!-Instantiation-history>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#history>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!79c70865!-history-langString>;
+  void:triples "6"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!450e202e!-Instantiation-isInstantiationOf>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#isInstantiationOf>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!62a59569!-Instantiation-isInstantiationOf-Record>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!568b08fa!-Instantiation-isInstantiationOf-RecordSet>;
+  void:triples "133"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!62a59569!-Instantiation-isInstantiationOf-Record>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Record>;
+  void:triples "133"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!568b08fa!-Instantiation-isInstantiationOf-RecordSet>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#RecordSet>;
+  void:triples "42"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_cd82f701> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#isInstantiationOf>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record> .
+
+<https://example.org/test/.well-known/void#linkset_38b13c9b> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#isInstantiationOf>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!08f973b3!-Instantiation-title>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#title>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ec05f69b!-title-langString>;
+  void:triples "76"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ec05f69b!-title-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bd6fceb9!Language>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Language>;
+  void:entities "6"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8649fba6!-Language-sameAs>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!69d6f9b7!-Language-name> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8649fba6!-Language-sameAs>
+  a void:Dataset;
+  void:property <http://www.w3.org/2002/07/owl#sameAs>;
+  void:triples "4"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!69d6f9b7!-Language-name>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#name>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!0e995db6!-name-string>;
+  void:triples "6"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!0e995db6!-name-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Record>;
+  void:entities "346900"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ac388988!-Record-label>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!54d21ef8!-Record-date>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f358b487!-Record-hasDocumentaryFormType>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!670867b2!-Record-hasInstantiation>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!36d4b718!-Record-hasOrHadLanguage>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c1cd6bc5!-Record-hasOrHadSubject>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!297a0550!-Record-includesOrIncluded>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!833b935a!-Record-isOrWasIncludedIn>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!499433e9!-Record-recordResourceExtent>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b6fd29c1!-Record-recordResourceStructure>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f097f3eb!-Record-resultsOrResultedFrom>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!133d64e4!-Record-scopeAndContent>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ccd291f9!-Record-title> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ac388988!-Record-label>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1d318e63!-label-langString>;
+  void:triples "133"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!54d21ef8!-Record-date>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#date>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!cbc5b72e!-date-integer>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9b653c1a!-date-string>;
+  void:triples "29"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!cbc5b72e!-date-integer>
+  a void:Dataset;
+  void_ext:datatype xsd:integer .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9b653c1a!-date-string>
+  a void:Dataset;
+  void_ext:datatype xsd:string .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f358b487!-Record-hasDocumentaryFormType>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasDocumentaryFormType>;
+  void:triples "346900"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!670867b2!-Record-hasInstantiation>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasInstantiation>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e04bcadb!-Record-hasInstantiation-Instantiation>;
+  void:triples "133"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e04bcadb!-Record-hasInstantiation-Instantiation>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Instantiation>;
+  void:triples "133"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_e65f4932> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasInstantiation>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!36d4b718!-Record-hasOrHadLanguage>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadLanguage>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!afbb7b41!-Record-hasOrHadLanguage-Language>;
+  void:triples "79955"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!afbb7b41!-Record-hasOrHadLanguage-Language>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Language>;
+  void:triples "79939"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_75196fd6> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasOrHadLanguage>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bd6fceb9!Language> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c1cd6bc5!-Record-hasOrHadSubject>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadSubject>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!53ad190c!-Record-hasOrHadSubject-Concept>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8094039b!-Record-hasOrHadSubject-CorporateBody>;
+  void:triples "5342"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!53ad190c!-Record-hasOrHadSubject-Concept>
+  a void:Dataset;
+  void:class <http://www.w3.org/2004/02/skos/core#Concept>;
+  void:triples "3834"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8094039b!-Record-hasOrHadSubject-CorporateBody>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#CorporateBody>;
+  void:triples "328"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_bc9e99fe> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasOrHadSubject>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept> .
+
+<https://example.org/test/.well-known/void#linkset_f287e8d7> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasOrHadSubject>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!51a1196c!CorporateBody> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!297a0550!-Record-includesOrIncluded>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#includesOrIncluded>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b4eca4e1!-Record-includesOrIncluded-Record>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5a0a7a5f!-Record-includesOrIncluded-RecordSet>;
+  void:triples "25097"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b4eca4e1!-Record-includesOrIncluded-Record>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Record>;
+  void:triples "25097"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5a0a7a5f!-Record-includesOrIncluded-RecordSet>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#RecordSet>;
+  void:triples "40"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_94e52c5d> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#includesOrIncluded>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record> .
+
+<https://example.org/test/.well-known/void#linkset_6e88e5d5> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#includesOrIncluded>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!833b935a!-Record-isOrWasIncludedIn>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#isOrWasIncludedIn>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!196c094d!-Record-isOrWasIncludedIn-Record>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b7847198!-Record-isOrWasIncludedIn-RecordSet>;
+  void:triples "25097"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!196c094d!-Record-isOrWasIncludedIn-Record>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Record>;
+  void:triples "25097"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b7847198!-Record-isOrWasIncludedIn-RecordSet>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#RecordSet>;
+  void:triples "25097"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_ba3abac2> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#isOrWasIncludedIn>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record> .
+
+<https://example.org/test/.well-known/void#linkset_5421b4f7> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#isOrWasIncludedIn>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!499433e9!-Record-recordResourceExtent>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#recordResourceExtent>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5f623949!-recordResourceExtent-langString>;
+  void:triples "57"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5f623949!-recordResourceExtent-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b6fd29c1!-Record-recordResourceStructure>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#recordResourceStructure>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b8248f42!-recordResourceStructure-langString>;
+  void:triples "4"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b8248f42!-recordResourceStructure-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f097f3eb!-Record-resultsOrResultedFrom>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#resultsOrResultedFrom>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2230f7d8!-Record-resultsOrResultedFrom-Activity>;
+  void:triples "31"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2230f7d8!-Record-resultsOrResultedFrom-Activity>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Activity>;
+  void:triples "31"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_d109ea67> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#resultsOrResultedFrom>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2bbb9c53!Activity> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!133d64e4!-Record-scopeAndContent>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#scopeAndContent>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f172c090!-scopeAndContent-langString>;
+  void:triples "52"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f172c090!-scopeAndContent-langString>
+  a void:Dataset;
+  void_ext:datatype rdf:langString .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ccd291f9!-Record-title>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#title>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ec05f69b!-title-langString>;
+  void:triples "133"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#RecordSet>;
+  void:entities "19108"^^xsd:long;
+  void:propertyPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2a9ab3e8!-RecordSet-label>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fa7b14e1!-RecordSet-date>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4c74f611!-RecordSet-hasDocumentaryFormType>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3b5a282c!-RecordSet-hasInstantiation>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d11c536b!-RecordSet-hasOrHadLanguage>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d12b68d5!-RecordSet-hasOrHadSubject>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9db7c9f2!-RecordSet-includesOrIncluded>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1909e050!-RecordSet-isOrWasIncludedIn>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!949b02d8!-RecordSet-recordResourceExtent>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d028a3d4!-RecordSet-recordResourceStructure>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c750d4f0!-RecordSet-resultsOrResultedFrom>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!30be9fb8!-RecordSet-scopeAndContent>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!42c854e8!-RecordSet-title> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2a9ab3e8!-RecordSet-label>
+  a void:Dataset;
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1d318e63!-label-langString>;
+  void:triples "42"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fa7b14e1!-RecordSet-date>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#date>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!cbc5b72e!-date-integer>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9b653c1a!-date-string>;
+  void:triples "4"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4c74f611!-RecordSet-hasDocumentaryFormType>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasDocumentaryFormType>;
+  void:triples "19105"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3b5a282c!-RecordSet-hasInstantiation>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasInstantiation>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!6bd86bf8!-RecordSet-hasInstantiation-Instantiation>;
+  void:triples "42"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!6bd86bf8!-RecordSet-hasInstantiation-Instantiation>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Instantiation>;
+  void:triples "42"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_a2b05765> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasInstantiation>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b9319f95!Instantiation> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d11c536b!-RecordSet-hasOrHadLanguage>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadLanguage>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c42c3600!-RecordSet-hasOrHadLanguage-Language>;
+  void:triples "892"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c42c3600!-RecordSet-hasOrHadLanguage-Language>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Language>;
+  void:triples "890"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_df23af54> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasOrHadLanguage>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bd6fceb9!Language> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d12b68d5!-RecordSet-hasOrHadSubject>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadSubject>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!af25783d!-RecordSet-hasOrHadSubject-Concept>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1f18ac97!-RecordSet-hasOrHadSubject-CorporateBody>;
+  void:triples "27"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!af25783d!-RecordSet-hasOrHadSubject-Concept>
+  a void:Dataset;
+  void:class <http://www.w3.org/2004/02/skos/core#Concept>;
+  void:triples "23"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1f18ac97!-RecordSet-hasOrHadSubject-CorporateBody>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#CorporateBody>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_da429d92> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasOrHadSubject>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ffeaf0d3!Concept> .
+
+<https://example.org/test/.well-known/void#linkset_d96cf655> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#hasOrHadSubject>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!51a1196c!CorporateBody> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9db7c9f2!-RecordSet-includesOrIncluded>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#includesOrIncluded>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!a9f78eec!-RecordSet-includesOrIncluded-Record>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b8aab79e!-RecordSet-includesOrIncluded-RecordSet>;
+  void:triples "25097"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!a9f78eec!-RecordSet-includesOrIncluded-Record>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Record>;
+  void:triples "25097"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b8aab79e!-RecordSet-includesOrIncluded-RecordSet>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#RecordSet>;
+  void:triples "40"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_9b56f12b> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#includesOrIncluded>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record> .
+
+<https://example.org/test/.well-known/void#linkset_89b4095f> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#includesOrIncluded>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!1909e050!-RecordSet-isOrWasIncludedIn>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#isOrWasIncludedIn>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c0e45628!-RecordSet-isOrWasIncludedIn-Record>,
+    <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4b664904!-RecordSet-isOrWasIncludedIn-RecordSet>;
+  void:triples "40"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c0e45628!-RecordSet-isOrWasIncludedIn-Record>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Record>;
+  void:triples "40"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4b664904!-RecordSet-isOrWasIncludedIn-RecordSet>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#RecordSet>;
+  void:triples "40"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_5332c688> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#isOrWasIncludedIn>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!74d2630e!Record> .
+
+<https://example.org/test/.well-known/void#linkset_3dd6f9cb> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#isOrWasIncludedIn>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!949b02d8!-RecordSet-recordResourceExtent>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#recordResourceExtent>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5f623949!-recordResourceExtent-langString>;
+  void:triples "5"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!d028a3d4!-RecordSet-recordResourceStructure>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#recordResourceStructure>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b8248f42!-recordResourceStructure-langString>;
+  void:triples "1"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c750d4f0!-RecordSet-resultsOrResultedFrom>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#resultsOrResultedFrom>;
+  void:classPartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4f808d6a!-RecordSet-resultsOrResultedFrom-Activity>;
+  void:triples "6"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4f808d6a!-RecordSet-resultsOrResultedFrom-Activity>
+  a void:Dataset;
+  void:class <https://www.ica.org/standards/RiC/ontology#Activity>;
+  void:triples "6"^^xsd:long .
+
+<https://example.org/test/.well-known/void#linkset_111cd169> a void:Linkset;
+  void:linkPredicate <https://www.ica.org/standards/RiC/ontology#resultsOrResultedFrom>;
+  void:subjectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7556a6fe!RecordSet>;
+  void:objectsTarget <https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2bbb9c53!Activity> .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!30be9fb8!-RecordSet-scopeAndContent>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#scopeAndContent>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f172c090!-scopeAndContent-langString>;
+  void:triples "8"^^xsd:long .
+
+<https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!42c854e8!-RecordSet-title>
+  a void:Dataset;
+  void:property <https://www.ica.org/standards/RiC/ontology#title>;
+  void_ext:datatypePartition <https://example.org/test/.well-known/voidvoid_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ec05f69b!-title-langString>;
+  void:triples "42"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c57a84fd!conditions>
+  void:property <http://lod.ehri-project-test.eu/conditions>;
+  void:triples "11"^^xsd:long;
+  void:distinctSubjects "11"^^xsd:long;
+  void:distinctObjects "11"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7cdc33d9!generalContext>
+  void:property <http://lod.ehri-project-test.eu/generalContext>;
+  void:triples "3"^^xsd:long;
+  void:distinctSubjects "3"^^xsd:long;
+  void:distinctObjects "3"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b731a576!reproductionServices>
+  void:property <http://lod.ehri-project-test.eu/reproductionServices>;
+  void:triples "5"^^xsd:long;
+  void:distinctSubjects "5"^^xsd:long;
+  void:distinctObjects "5"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c0a7a79c!situation>
+  void:property <http://lod.ehri-project-test.eu/situation>;
+  void:triples "63"^^xsd:long;
+  void:distinctSubjects "63"^^xsd:long;
+  void:distinctObjects "63"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4c5369db!summary>
+  void:property <http://lod.ehri-project-test.eu/summary>;
+  void:triples "63"^^xsd:long;
+  void:distinctSubjects "63"^^xsd:long;
+  void:distinctObjects "63"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7e3cb64b!namedescription>
+  void:property <http://purl.org/dc/elements/1.1/namedescription>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bad3b2c5!nametitle>
+  void:property <http://purl.org/dc/elements/1.1/nametitle>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!3eb15013!email>
+  void:property <http://schema.org/email>;
+  void:triples "26"^^xsd:long;
+  void:distinctSubjects "18"^^xsd:long;
+  void:distinctObjects "26"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2ac5d5d1!faxNumber>
+  void:property <http://schema.org/faxNumber>;
+  void:triples "12"^^xsd:long;
+  void:distinctSubjects "11"^^xsd:long;
+  void:distinctObjects "12"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!fc0d21c7!name>
+  void:property <http://schema.org/name>;
+  void:triples "63"^^xsd:long;
+  void:distinctSubjects "63"^^xsd:long;
+  void:distinctObjects "63"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!16680823!telephone>
+  void:property <http://schema.org/telephone>;
+  void:triples "25"^^xsd:long;
+  void:distinctSubjects "18"^^xsd:long;
+  void:distinctObjects "25"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c74e2b73!type>
+  void:property rdf:type;
+  void:triples "849773"^^xsd:long;
+  void:distinctSubjects "830650"^^xsd:long;
+  void:distinctObjects "9"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ee5b34c7!value>
+  void:property rdf:value;
+  void:triples "19"^^xsd:long;
+  void:distinctSubjects "19"^^xsd:long;
+  void:distinctObjects "17"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4f75ce12!label>
+  void:property <http://www.w3.org/2000/01/rdf-schema#label>;
+  void:triples "228"^^xsd:long;
+  void:distinctSubjects "207"^^xsd:long;
+  void:distinctObjects "150"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7e72e214!seeAlso>
+  void:property <http://www.w3.org/2000/01/rdf-schema#seeAlso>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4534900f!sameAs>
+  void:property <http://www.w3.org/2002/07/owl#sameAs>;
+  void:triples "32"^^xsd:long;
+  void:distinctSubjects "23"^^xsd:long;
+  void:distinctObjects "32"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!07d92ae6!altLabel>
+  void:property <http://www.w3.org/2004/02/skos/core#altLabel>;
+  void:triples "11"^^xsd:long;
+  void:distinctSubjects "3"^^xsd:long;
+  void:distinctObjects "11"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!09f17fcc!broader>
+  void:property <http://www.w3.org/2004/02/skos/core#broader>;
+  void:triples "60"^^xsd:long;
+  void:distinctSubjects "59"^^xsd:long;
+  void:distinctObjects "9"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!69bfc248!inScheme>
+  void:property <http://www.w3.org/2004/02/skos/core#inScheme>;
+  void:triples "3079"^^xsd:long;
+  void:distinctSubjects "3079"^^xsd:long;
+  void:distinctObjects "2"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!b314d2d6!narrower>
+  void:property <http://www.w3.org/2004/02/skos/core#narrower>;
+  void:triples "60"^^xsd:long;
+  void:distinctSubjects "9"^^xsd:long;
+  void:distinctObjects "59"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!8d3b7b43!prefLabel>
+  void:property <http://www.w3.org/2004/02/skos/core#prefLabel>;
+  void:triples "71"^^xsd:long;
+  void:distinctSubjects "6"^^xsd:long;
+  void:distinctObjects "71"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!aba2d384!scopeNote>
+  void:property <http://www.w3.org/2004/02/skos/core#scopeNote>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5a45f730!topConceptOf>
+  void:property <http://www.w3.org/2004/02/skos/core#topConceptOf>;
+  void:triples "2011"^^xsd:long;
+  void:distinctSubjects "2"^^xsd:long;
+  void:distinctObjects "2011"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c5bc87b7!authorizedBy>
+  void:property <https://www.ica.org/standards/RiC/ontology#authorizedBy>;
+  void:triples "1"^^xsd:long;
+  void:distinctSubjects "1"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!9c39d98e!containsOrContained>
+  void:property <https://www.ica.org/standards/RiC/ontology#containsOrContained>;
+  void:triples "18"^^xsd:long;
+  void:distinctSubjects "9"^^xsd:long;
+  void:distinctObjects "18"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!518c8541!date>
+  void:property <https://www.ica.org/standards/RiC/ontology#date>;
+  void:triples "29"^^xsd:long;
+  void:distinctSubjects "29"^^xsd:long;
+  void:distinctObjects "29"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!cfc04591!descriptiveNote>
+  void:property <https://www.ica.org/standards/RiC/ontology#descriptiveNote>;
+  void:triples "15"^^xsd:long;
+  void:distinctSubjects "15"^^xsd:long;
+  void:distinctObjects "15"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!da7435f9!hasAgentName>
+  void:property <https://www.ica.org/standards/RiC/ontology#hasAgentName>;
+  void:triples "41"^^xsd:long;
+  void:distinctSubjects "18"^^xsd:long;
+  void:distinctObjects "3"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!2d7377a4!hasDocumentaryFormType>
+  void:property <https://www.ica.org/standards/RiC/ontology#hasDocumentaryFormType>;
+  void:triples "346900"^^xsd:long;
+  void:distinctSubjects "346900"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!ed30f09c!hasInstantiation>
+  void:property <https://www.ica.org/standards/RiC/ontology#hasInstantiation>;
+  void:triples "133"^^xsd:long;
+  void:distinctSubjects "112"^^xsd:long;
+  void:distinctObjects "133"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c7c37d9e!hasOrHadHolder>
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadHolder>;
+  void:triples "321675"^^xsd:long;
+  void:distinctSubjects "321675"^^xsd:long;
+  void:distinctObjects "20"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!bbba3453!hasOrHadLanguage>
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadLanguage>;
+  void:triples "79955"^^xsd:long;
+  void:distinctSubjects "65683"^^xsd:long;
+  void:distinctObjects "16"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!7c9dd49f!hasOrHadLocation>
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadLocation>;
+  void:triples "18"^^xsd:long;
+  void:distinctSubjects "18"^^xsd:long;
+  void:distinctObjects "3"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!afb1c2b2!hasOrHadSubject>
+  void:property <https://www.ica.org/standards/RiC/ontology#hasOrHadSubject>;
+  void:triples "5342"^^xsd:long;
+  void:distinctSubjects "4573"^^xsd:long;
+  void:distinctObjects "28"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!17eae5a7!history>
+  void:property <https://www.ica.org/standards/RiC/ontology#history>;
+  void:triples "24"^^xsd:long;
+  void:distinctSubjects "24"^^xsd:long;
+  void:distinctObjects "24"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!5f94d75a!includesOrIncluded>
+  void:property <https://www.ica.org/standards/RiC/ontology#includesOrIncluded>;
+  void:triples "25097"^^xsd:long;
+  void:distinctSubjects "95"^^xsd:long;
+  void:distinctObjects "25097"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e8bdb5cb!isInstantiationOf>
+  void:property <https://www.ica.org/standards/RiC/ontology#isInstantiationOf>;
+  void:triples "133"^^xsd:long;
+  void:distinctSubjects "133"^^xsd:long;
+  void:distinctObjects "112"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!c26bb6ef!isOrWasHolderOf>
+  void:property <https://www.ica.org/standards/RiC/ontology#isOrWasHolderOf>;
+  void:triples "321675"^^xsd:long;
+  void:distinctSubjects "20"^^xsd:long;
+  void:distinctObjects "321675"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!f7cfb628!isOrWasIncludedIn>
+  void:property <https://www.ica.org/standards/RiC/ontology#isOrWasIncludedIn>;
+  void:triples "25097"^^xsd:long;
+  void:distinctSubjects "25097"^^xsd:long;
+  void:distinctObjects "95"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!26813aa4!name>
+  void:property <https://www.ica.org/standards/RiC/ontology#name>;
+  void:triples "6"^^xsd:long;
+  void:distinctSubjects "6"^^xsd:long;
+  void:distinctObjects "6"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4d8fa838!recordResourceExtent>
+  void:property <https://www.ica.org/standards/RiC/ontology#recordResourceExtent>;
+  void:triples "57"^^xsd:long;
+  void:distinctSubjects "50"^^xsd:long;
+  void:distinctObjects "51"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!81974306!recordResourceStructure>
+  void:property <https://www.ica.org/standards/RiC/ontology#recordResourceStructure>;
+  void:triples "4"^^xsd:long;
+  void:distinctSubjects "4"^^xsd:long;
+  void:distinctObjects "4"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!187565df!resultsOrResultedFrom>
+  void:property <https://www.ica.org/standards/RiC/ontology#resultsOrResultedFrom>;
+  void:triples "31"^^xsd:long;
+  void:distinctSubjects "30"^^xsd:long;
+  void:distinctObjects "31"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4d5d1990!scopeAndContent>
+  void:property <https://www.ica.org/standards/RiC/ontology#scopeAndContent>;
+  void:triples "52"^^xsd:long;
+  void:distinctSubjects "48"^^xsd:long;
+  void:distinctObjects "52"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!4f461e83!title>
+  void:property <https://www.ica.org/standards/RiC/ontology#title>;
+  void:triples "209"^^xsd:long;
+  void:distinctSubjects "188"^^xsd:long;
+  void:distinctObjects "131"^^xsd:long .
+
+<https://example.org/test/.well-known/void#void_ec184654-4f0e-41e6-9ce4-14a5ff5e4202_rs_ehri_random_nodes_parallel_80_depth_2.ttl!e7d8a866!type>
+  void:property <https://www.ica.org/standards/RiC/ontology#type>;
+  void:triples "19"^^xsd:long;
+  void:distinctSubjects "19"^^xsd:long;
+  void:distinctObjects "1"^^xsd:long .
