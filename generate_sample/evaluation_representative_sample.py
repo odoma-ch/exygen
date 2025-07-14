@@ -1,5 +1,7 @@
+import json
 import rdflib
 import logging
+from tqdm import tqdm
 from scipy import stats
 from datetime import datetime
 from collections import defaultdict
@@ -28,8 +30,8 @@ def get_ground_truth_predicates(endpoint: str):
     ORDER BY DESC(?count)
     """
     results = store.query(query)
-    # remove the default to rdf to sql mapping predicates
-    predicates = [str(row[0]) for row in results]
+    # remove the openlinksw one - since they are internal predicates
+    predicates = [str(row[0]) for row in results if "openlinksw" not in str(row[0])]
     return predicates
 
 
@@ -70,6 +72,14 @@ def get_predicates(graph: rdflib.Graph, debug: bool = False):
     return [str(_) for _ in predicates]
 
 
+def get_triplet_count(endpoint:str):
+    """Get total triplet count from the endpoint."""
+    store = sparqlstore.SPARQLStore(query_endpoint=endpoint)
+    query = "SELECT (COUNT(*) as ?count) WHERE { ?s ?p ?o . }"
+    result = store.query(query)
+    return int(list(result)[0][0])
+
+
 def scipy_mann_whitney_basic(filepath: str, endpoint: str):
     """
     Use the SciPy library to perform a Mann-Whitney U test on two degree sequences.
@@ -77,8 +87,13 @@ def scipy_mann_whitney_basic(filepath: str, endpoint: str):
     Reference: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html
     """
 
-    graph = get_graph_from_turtle_file(filepath)
+    # get the degree count of these nodes from the endpoint
+    ground_truth_node_degrees = dict()
+    cache_results = json.load(open("cache_results.json", "r"))
+    for _ in cache_results:
+        ground_truth_node_degrees[_] = len(cache_results[_]["degree_nodes"])
 
+    graph = get_graph_from_turtle_file(filepath)
     # get all the triplets 
     degree_count = defaultdict(int)
     for s, p, o in graph:
@@ -86,27 +101,11 @@ def scipy_mann_whitney_basic(filepath: str, endpoint: str):
         degree_count[o] += 1 
 
     extracted_node_degrees = dict(degree_count)
+    logging.info("Extracted degree for extracted network")
 
-    # get the degree count of these nodes from the endpoint
-    store = sparqlstore.SPARQLStore(query_endpoint=endpoint)
-    ground_truth_node_degrees = dict()
-    for node in extracted_node_degrees:
-        query = f"""
-        SELECT (COUNT(*) as ?totalDegree) WHERE {{
-            {{
-                <{node}> ?predicate ?object .
-            }}
-            UNION
-            {{
-                ?subject ?predicate <{node}> .
-            }}
-        }}
-        """
-        results = int(list(store.query(query))[0][0])
-        ground_truth_node_degrees[node] = results
-
-    degree_sequence_1 = [extracted_node_degrees[node] for node in extracted_node_degrees]
-    degree_sequence_2 = [ground_truth_node_degrees[node] for node in extracted_node_degrees]
+    logging.info("Extracted degree for ground truth network")
+    degree_sequence_1 = [extracted_node_degrees[rdflib.term.URIRef(node)] for node in ground_truth_node_degrees]
+    degree_sequence_2 = [ground_truth_node_degrees[node] for node in ground_truth_node_degrees]
 
     logging.info(f"Extracted network size: {len(degree_sequence_1)} nodes")
     logging.info(f"Ground truth network size: {len(degree_sequence_2)} nodes")
