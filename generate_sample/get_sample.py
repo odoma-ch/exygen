@@ -1,6 +1,8 @@
 import os
 import math
 import time
+import json
+import rdflib
 import random
 import logging
 import argparse
@@ -13,6 +15,7 @@ from rdflib import URIRef, BNode
 from multiprocessing import Pool, Manager
 from rdflib.plugins.stores import sparqlstore
 
+# import const
 from methods import (
     get_neighbors,
     get_neighbors_based_on_semantics,
@@ -22,13 +25,14 @@ from methods import (
     get_random_nodes,
     get_model,
 )
-from const import (
-    DEPTH,
-    SELECTIVELY_CHOOSE_BY_DEGREE,
-    SELECTIVELY_CHOOSE_BY_SIMILARITY,
-    CHOOSE_BY_WEIGHTS,
-    HYBRID_SEMANTIC_AND_DEGREE,
-)
+
+
+get_bool = lambda x: True if os.getenv(x) == "True" else False
+
+SELECTIVELY_CHOOSE_BY_DEGREE = get_bool("SELECTIVELY_CHOOSE_BY_DEGREE")
+SELECTIVELY_CHOOSE_BY_SIMILARITY = get_bool("SELECTIVELY_CHOOSE_BY_SIMILARITY")
+CHOOSE_BY_WEIGHTS = get_bool("CHOOSE_BY_WEIGHTS")
+HYBRID_SEMANTIC_AND_DEGREE = get_bool("HYBRID_SEMANTIC_AND_DEGREE")
 
 
 if SELECTIVELY_CHOOSE_BY_SIMILARITY:
@@ -50,13 +54,24 @@ def get_predicates_weights(
     return neighbors_weights
 
 
-def run_sample_for_node(node: URIRef, g: Graph, store: sparqlstore.SPARQLStore, top_n: int, offset: int, cache_results: dict):
+def run_sample_for_node(
+    node: URIRef,
+    g: Graph,
+    store: sparqlstore.SPARQLStore,
+    top_n: int,
+    offset: int,
+    cache_results: dict,
+    representative_sample: list,
+    depth: int,
+    prune_percentage: float,
+    similarity_threshold: float,
+    sample_low_degree_nodes: bool,
+) -> None:
     logging.info(f"Node {node} with type: {type(node)} is starting")
     walks = set()
     walks.add(node)
-    local_sample = []
 
-    for i in range(DEPTH):
+    for i in range(depth):
         walks_copy = list(walks.copy())
         logging.info(f"\nUpdated walks: {len(walks_copy)} with depth: {i}\n")
 
@@ -78,19 +93,17 @@ def run_sample_for_node(node: URIRef, g: Graph, store: sparqlstore.SPARQLStore, 
 
             if len(neighbors) > 0:
                 walks.remove(node)
-                local_sample.extend(neighbors)
+                representative_sample.extend(neighbors)
 
                 if CHOOSE_BY_WEIGHTS:
                     weights = get_predicates_weights(
-                        [_[1] for _ in local_sample], [_[1] for _ in neighbors]
+                        [_[1] for _ in representative_sample], [_[1] for _ in neighbors]
                     )
-                    # select 75% of the neighbors based on the weights of what has already been sampled
-                    selected_indices_for_walk = np.random.choice(
-                        len(neighbors),
-                        size=int(len(neighbors) * 0.75),
-                        replace=False,
-                        p=weights,
-                    )
+                    # select 1-prune_percentage% of the neighbors based on the weights of what has already been sampled
+                    sorted_indices = np.argsort(weights)[::-1]
+                    selected_indices_for_walk = sorted_indices[
+                        : int(len(neighbors) * (1 - prune_percentage))
+                    ]
                     neighbors = [neighbors[i] for i in selected_indices_for_walk]
 
                 if SELECTIVELY_CHOOSE_BY_DEGREE:
@@ -98,36 +111,26 @@ def run_sample_for_node(node: URIRef, g: Graph, store: sparqlstore.SPARQLStore, 
                     selected_neighbors_for_walk = get_degree_of_nodes(
                         neighbors,
                         store,
-                        top_n=top_n,
                         offset=offset,
-                        sample_not_high_degree=True,
+                    )
+                    selected_neighbors_for_walk = (
+                        [_ for _ in selected_neighbors_for_walk[:top_n]]
+                        + [_ for _ in selected_neighbors_for_walk[-top_n:]]
+                        if sample_low_degree_nodes
+                        else selected_neighbors_for_walk[:top_n]
                     )
                     for n in selected_neighbors_for_walk:
                         walks.add(n)
                 elif SELECTIVELY_CHOOSE_BY_SIMILARITY:
-                    logging.info(f"Selecting neighbors based on similarity for node {node}")
+                    logging.info(
+                        f"Selecting neighbors based on similarity for node {node}"
+                    )
                     nodes_for_embeddings = set()
 
                     if HYBRID_SEMANTIC_AND_DEGREE:
-                        if "degree_nodes" not in node_data:
-                            nodes_for_embeddings = get_degree_of_nodes(neighbors, store, top_n=top_n, offset=offset, return_all=True)
-                            node_data["degree_nodes"] = nodes_for_embeddings
-                            cache_results[node] = node_data
-                        else:
-                            logging.info(f"Using cached degree nodes for node {node}")
-                            nodes_for_embeddings = node_data["degree_nodes"]
-
-                            weights_for_degree_nodes = get_predicates_weights(
-                                [_[1] for _ in local_sample], [_[1] for _ in nodes_for_embeddings]
-                            )
-                            # select 75% of the neighbors based on the weights of what has already been sampled
-                            selected_indices_for_walk = np.random.choice(
-                                len(nodes_for_embeddings),
-                                size=int(len(nodes_for_embeddings) * 0.75),
-                                replace=False,
-                                p=weights_for_degree_nodes,
-                            )
-                            nodes_for_embeddings = [nodes_for_embeddings[i] for i in selected_indices_for_walk]
+                        nodes_for_embeddings = get_degree_of_nodes(
+                            neighbors, store, offset=offset
+                        )
                     else:
                         for n in neighbors:
                             if isinstance(n[0], (URIRef, BNode)) and n[0] != node:
@@ -137,16 +140,18 @@ def run_sample_for_node(node: URIRef, g: Graph, store: sparqlstore.SPARQLStore, 
 
                     selected_neighbors_for_walk = get_neighbors_based_on_semantics(
                         node,
-                        [_ for _ in nodes_for_embeddings][:30] + [_ for _ in nodes_for_embeddings][-30:],
+                        [_ for _ in nodes_for_embeddings][:top_n]
+                        + [_ for _ in nodes_for_embeddings][-top_n:],
                         tokenizer,
                         model,
                         store,
-                        device_type
+                        device_type,
+                        similarity_threshold=similarity_threshold,
                     )
                     for n in selected_neighbors_for_walk:
                         walks.add(n)
                 else:
-                    # make every subject and object a node for starting the next walk   
+                    # make every subject and object a node for starting the next walk
                     for n in neighbors:
                         if isinstance(n[0], (URIRef, BNode)):
                             walks.add(n[0])
@@ -154,53 +159,154 @@ def run_sample_for_node(node: URIRef, g: Graph, store: sparqlstore.SPARQLStore, 
                             walks.add(n[2])
 
     logging.info(
-        f"Node {node} exploration has finished with sample size at: {len(local_sample)}"
+        f"Node {node} exploration has finished with sample size at: {len(representative_sample)}"
     )
-    return local_sample
 
 
 if __name__ == "__main__":
     process_start_time = datetime.now()
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output_filename", help="Name of the output file")
     parser.add_argument(
-        "--num_nodes", help="Number of nodes to sample (as an initial point for exploration)", type=int, default=10
+        "--output_filename", help="Name of the output file", required=True
+    )
+    parser.add_argument(
+        "--num_nodes",
+        help="Number of nodes to sample (as an initial point for exploration)",
+        type=int,
+        default=10,
     )
     # default is 10, which is the number of nodes in the batch (for num of batches = 1 by default)
     parser.add_argument(
-        "--batch_size", help="Size of the batch for each random process", type=int, default=10
+        "--batch_size",
+        help="Size of the batch for each random process",
+        type=int,
+        default=10,
     )
-    parser.add_argument("--query_type", help="Type of query to run to sample initial nodes (random, less_random)", type=str, default="random")
-    parser.add_argument('--check_for_initial_similarity', action="store_true", help="Enable similarity check on initial random nodes")
+    parser.add_argument(
+        "--query_type",
+        help="Type of query to run to sample initial nodes",
+        choices=["random", "less_random"],
+        type=str,
+        default="random",
+    )
+    parser.add_argument(
+        "--check_for_initial_similarity",
+        action="store_true",
+        help="Enable similarity check on initial random nodes",
+    )
+    parser.add_argument(
+        "--sample_low_degree_nodes",
+        action="store_true",
+        help="Sample low degree nodes to capture some noise",
+    )
 
-    parser.add_argument("--top_n", help="Return the top-n results of the SPARQL query", type=int, default=15)
-    parser.add_argument("--offset", help="Number of nodes which can be batched in a single SPARQL query", type=int, default=10)
+    parser.add_argument("--ablation_mode", action="store_true", help="Ablation mode")
+    parser.add_argument(
+        "--file_suffix", help="Suffix for the file which stores random nodes", type=str
+    )
 
-    parser.add_argument("--lower_delay", help="Lower delay for the delay between batches", type=float, default=1.0)
-    parser.add_argument("--upper_delay", help="Upper delay for the delay between batches", type=float, default=2.0)
-    
-    parser.add_argument("--debug", type=str, choices=["true", "false"], default="false")
-    parser.add_argument("--endpoint", help="Endpoint of the graph")
+    parser.add_argument(
+        "--top_n",
+        help="Return the top-n results of the SPARQL query",
+        type=int,
+        default=15,
+    )
+    parser.add_argument(
+        "--offset",
+        help="Number of nodes which can be batched in a single SPARQL query",
+        type=int,
+        default=10,
+    )
+    parser.add_argument(
+        "--depth",
+        help="Depth/number of hops to be done in the samplin (good initial value is 2)",
+        type=int,
+        required=True,
+    )
+
+    parser.add_argument(
+        "--lower_delay",
+        help="Lower delay for the delay between batches",
+        type=float,
+        default=2.0,
+    )
+    parser.add_argument(
+        "--upper_delay",
+        help="Upper delay for the delay between batches",
+        type=float,
+        default=3.0,
+    )
+    parser.add_argument(
+        "--prune_percentage",
+        help="Percentage of nodes to prune for each neighbor hop",
+        type=lambda x: (
+            float(x)
+            if 0 <= float(x) <= 1
+            else parser.error("prune_percentage must be between 0 and 1")
+        ),
+    )
+    parser.add_argument(
+        "--similarity_threshold",
+        help="Threshold for the similarity check",
+        type=float,
+        default=0.8,
+    )
+
+    parser.add_argument("--endpoint", help="Endpoint of the graph", required=True)
     args = parser.parse_args()
+
+    if CHOOSE_BY_WEIGHTS:
+        if not args.prune_percentage:
+            raise ValueError(
+                "prune_percentage is required when CHOOSE_BY_WEIGHTS is true"
+            )
+
+    if args.ablation_mode:
+        if not args.file_suffix:
+            raise ValueError("file_suffix is required when ablation_mode is true")
+        if not os.path.exists(
+            f"generate_sample/ablation_logs/nodes/random_nodes_sample_{args.file_suffix}.json"
+        ):
+            raise ValueError(f"The file {args.file_suffix} does not exist")
 
     g, store = get_graph_and_store(args.endpoint)
     logging.info("Graph and store loaded")
 
+    depth = args.depth
     top_n = args.top_n
     offset = args.offset
+    num_nodes = args.num_nodes
     query_type = args.query_type
+    ablation_mode = args.ablation_mode
+    prune_percentage = args.prune_percentage
+    similarity_threshold = args.similarity_threshold
+    sample_low_degree_nodes = args.sample_low_degree_nodes
     check_for_initial_similarity = args.check_for_initial_similarity
-    logging.info(f"For getting the initial random nodes, we will check for similarity: {check_for_initial_similarity}")
-    random_nodes = get_random_nodes(
-        g, num_nodes=args.num_nodes, 
-        use_better_query=True if query_type == "random" else False,
-        check_for_similarity=check_for_initial_similarity
+
+    logging.info(
+        f"For getting the initial random nodes, we will check for similarity: {check_for_initial_similarity}"
+    )
+    random_nodes = (
+        get_random_nodes(
+            g,
+            num_nodes=num_nodes,
+            use_better_query=True if query_type == "random" else False,
+            check_for_similarity=check_for_initial_similarity,
+        )
+        if not ablation_mode
+        else [
+            rdflib.term.URIRef(_)
+            for _ in json.load(
+                open(
+                    f"generate_sample/ablation_logs/nodes/random_nodes_sample_{args.file_suffix}.json",
+                    "r",
+                )
+            )[args.endpoint][str(num_nodes)]
+        ]
     )
 
-    representative_sample_found = []
     batch_size = args.batch_size
-
     # calculate the number of batches and process them in parallel
     num_batches = math.ceil(len(random_nodes) / batch_size)
     logging.info(
@@ -209,6 +315,7 @@ if __name__ == "__main__":
 
     with Manager() as manager:
         cache_results = manager.dict()
+        representative_sample = manager.list()
         with Pool(batch_size) as p:
             for batch_num in range(num_batches):
                 start_idx = batch_num * batch_size
@@ -219,33 +326,50 @@ if __name__ == "__main__":
                     f"Processing batch {batch_num + 1}/{num_batches} with {len(batch_nodes)} nodes"
                 )
 
-                results = p.starmap(
-                    run_sample_for_node, [(_node, g, store, top_n, offset,cache_results) for _node in batch_nodes]
+                _ = p.starmap(
+                    run_sample_for_node,
+                    [
+                        (
+                            _node,
+                            g,
+                            store,
+                            top_n,
+                            offset,
+                            cache_results,
+                            representative_sample,
+                            depth,
+                            prune_percentage,
+                            similarity_threshold,
+                            sample_low_degree_nodes,
+                        )
+                        for _node in batch_nodes
+                    ],
                 )
 
-                logging.info(f"Local results have been collected for batch {batch_num + 1}")
+                logging.info(
+                    f"Local results have been collected for batch {batch_num + 1} with sample size at: {len(representative_sample)}"
+                )
                 time.sleep(random.uniform(args.lower_delay, args.upper_delay))
 
-                for result in results:
-                    representative_sample_found.extend(result)
+            final_samples = list(representative_sample)
 
-                del results
+        # for evaluation purposes
+        cache_filename = "cache_results.json"
+        if os.path.exists(cache_filename):
+            os.remove(cache_filename)
+        with open(cache_filename, "w", encoding="utf-8") as f:
+            json.dump(dict(cache_results), f, indent=4, ensure_ascii=False)
 
-    logging.info(
-        f"All batches completed. Total samples: {len(representative_sample_found)}"
-    )
-
+    logging.info(f"All batches completed. Total samples: {len(final_samples)}")
     process_end_time = datetime.now()
     logging.info(
         f"Time taken to get random nodes: {process_end_time - process_start_time}"
     )
 
     start_time = datetime.now()
-    logging.info(f"Total number of triples found: {len(representative_sample_found)}")
+    logging.info(f"Total number of triples found: {len(final_samples)}")
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    triples_to_turtle(
-        representative_sample_found, f"{script_dir}/{args.output_filename}"
-    )
+    triples_to_turtle(final_samples, f"{script_dir}/{args.output_filename}")
     end_time = datetime.now()
     logging.info(
         f"Time taken to save the representative sample: {end_time - start_time}"

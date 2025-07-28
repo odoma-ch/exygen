@@ -1,6 +1,9 @@
+import os
 import time
+import rdflib
 import random
 import logging
+import requests
 from tqdm import tqdm
 from datetime import datetime
 from rdflib import Graph, URIRef
@@ -15,7 +18,12 @@ from transformers import AutoTokenizer, AutoModel
 from sparql_queries import (
     TRIPLET_COUNT_QUERY,
     RANDOMIZED_NODE_SELECTION_QUERY,
+    LESS_RANDOMIZED_NODE_SELECTION_QUERY,
 )
+
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 logging.getLogger().setLevel(logging.INFO)
@@ -45,10 +53,84 @@ def get_number_of_triples(
     return total_triples, threshold
 
 
-def get_random_nodes(g: Graph, num_nodes: int = 10):
+def get_random_nodes(
+    g: Graph,
+    num_nodes: int = 10,
+    use_better_query: bool = True,
+    check_for_similarity: bool = False,
+    model_max_length: int = 512,
+):
+    """
+    Get random nodes from the graph.
+
+    Args:
+      g: The graph to get the random nodes from
+      num_nodes: The number of random nodes to get
+
+    Returns:
+      A list of random nodes
+    """
     start_time = datetime.now()
-    results = g.query(RANDOMIZED_NODE_SELECTION_QUERY.format(num_nodes=num_nodes))
+    selected_query = (
+        RANDOMIZED_NODE_SELECTION_QUERY
+        if use_better_query
+        else LESS_RANDOMIZED_NODE_SELECTION_QUERY
+    )
+
+    # sample twice the random nodes if we are checking for similarity (and select them)
+    num_nodes = num_nodes * 2 if check_for_similarity else num_nodes
+    results = g.query(selected_query.format(num_nodes=num_nodes))
     random_nodes = [row[0] for row in results]
+
+    if check_for_similarity:
+        tokenizer, model, device_type = get_model()
+
+        random_nodes_desc = [
+            "\n".join(f"{pred}, {obj}" for pred, obj in g.predicate_objects(node))
+            for node in random_nodes
+        ]
+        encoded_input = tokenizer(
+            random_nodes_desc,
+            padding="max_length",
+            max_length=model_max_length,
+            truncation=True,
+            return_tensors="pt",
+        )
+        logging.info(f"Encoded input shape: {encoded_input['input_ids'].shape}")
+
+        with torch.no_grad():
+            outputs = model(**encoded_input)
+            logging.info(f"Outputs shape: {outputs.last_hidden_state.shape}")
+            embeddings = F.normalize(outputs.last_hidden_state[:, -1].cpu(), p=2, dim=1)
+            similarity_matrix = torch.mm(embeddings, embeddings.transpose(0, 1))
+
+            distance_matrix = 1 - similarity_matrix
+            num_sentences = len(random_nodes_desc)
+            least_similar_pairs = []
+            for i in range(num_sentences):
+                for j in range(i + 1, num_sentences):
+                    least_similar_pairs.append(((i, j), distance_matrix[i, j]))
+
+            logging.info("Computed distance matrix")
+
+            least_similar_pairs.sort(key=lambda item: item[1], reverse=True)
+
+            selected_random_nodes = set()
+            for (i, j), distance in least_similar_pairs:
+                if len(selected_random_nodes) >= num_nodes:
+                    break
+
+                if i not in selected_random_nodes:
+                    selected_random_nodes.add(i)
+
+                if len(selected_random_nodes) >= num_nodes:
+                    break
+
+                if j not in selected_random_nodes:
+                    selected_random_nodes.add(j)
+
+            random_nodes = [random_nodes[_] for _ in selected_random_nodes]
+
     end_time = datetime.now()
     logging.info(f"Time taken to get random nodes: {end_time - start_time}")
     return random_nodes
@@ -65,8 +147,12 @@ def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
       A list of neighbors
     """
 
+    if not isinstance(node, URIRef):
+        logging.error(f"Expected URIRef, got {type(node)}: {node}")
+        return []
+
     max_retries = 3
-    retry_delay = 2  # seconds
+    retry_delay = 2
     success = False
 
     GET_NEIGHBORS_QUERY = f"""
@@ -83,20 +169,20 @@ def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
         }}
     }}
     """
-
     g = Graph(store=store)
     time.sleep(random.uniform(0.5, 1.0))
+
     for attempt in range(max_retries):
         try:
             results = g.query(GET_NEIGHBORS_QUERY)
             return [(row[0], row[1], row[2]) for row in results]
         except Exception as e:
-            if attempt < max_retries - 1:  # Not the last attempt
+            if attempt < max_retries - 1:
                 logging.warning(
                     f"Attempt {attempt + 1} failed: {e}. Retrying in {retry_delay} seconds..."
                 )
                 time.sleep(retry_delay)
-                retry_delay *= 2  # Exponential backoff: 2s, 4s, 8s
+                retry_delay *= 2
             else:
                 logging.error(
                     f"All {max_retries} attempts failed to get neighbors for {node}: {e}"
@@ -137,9 +223,6 @@ def triples_to_turtle(triples_list: list, output_file: str = None):
 
 
 def get_model(model_name: str = "Qwen/Qwen3-Embedding-0.6B"):
-    # model_name = "w601sxs/b1ade-embed-kd" ## previous model embedding used
-    # mode_max_length = 4096
-
     output_attentions = False
     tokenizer = AutoTokenizer.from_pretrained(
         model_name, padding_side="left", trust_remote_code=True
@@ -149,7 +232,9 @@ def get_model(model_name: str = "Qwen/Qwen3-Embedding-0.6B"):
         trust_remote_code=True,
         output_attentions=output_attentions,
         torch_dtype=torch.bfloat16,
-        attn_implementation="flash_attention_2",
+        attn_implementation=(
+            "flash_attention_2" if torch.cuda.is_available() else "sdpa"
+        ),
     )
     device_type = "cuda" if torch.cuda.is_available() else "cpu"
     model = model.to(device_type)
@@ -167,15 +252,33 @@ def mean_pooling(model_output: torch.Tensor, attention_mask: torch.Tensor):
     )
 
 
-def get_neighbor_description(tuple_: tuple[URIRef, sparqlstore.SPARQLStore]):
-    node, store = tuple_
-    try:
-        time.sleep(random.uniform(2.0, 5.0))
-        g = Graph(store=store)
-        return "\n".join(f"{pred}, {obj}" for pred, obj in g.predicate_objects(node))
-    except Exception as e:
-        logging.error(f"Error getting neighbor description for {node}: {e}")
-        return ""
+def get_neighbor_description(tuple_: tuple[URIRef, sparqlstore.SPARQLStore, bool]):
+    max_retries = 3
+    retry_delay = 2
+    success = False
+
+    node, store, add_delay = tuple_
+
+    for attempt in range(max_retries):
+        try:
+            if add_delay:
+                lower_bound = 1.0
+                upper_bound = 2.0
+                time.sleep(random.uniform(lower_bound, upper_bound))
+            g = Graph(store=store)
+            return "\n".join(
+                f"{pred}, {obj}" for pred, obj in g.predicate_objects(node)
+            )
+        except Exception as e:
+            if attempt < max_retries - 1:
+                logging.warning(
+                    f"Attempt {attempt + 1} failed: {e}. Retrying in {retry_delay} seconds..."
+                )
+                time.sleep(retry_delay)
+                retry_delay *= 2
+            else:
+                logging.error(f"Error getting neighbor description for {node}: {e}")
+                return ""
 
 
 def get_neighbors_based_on_semantics(
@@ -186,30 +289,19 @@ def get_neighbors_based_on_semantics(
     store: sparqlstore.SPARQLStore,
     device_type: str,
     model_max_length: int = 2048,
-    workers_num_for_query: int = 40,
+    workers_num_for_query: int = 10,
     batch_size: int = 256,
     similarity_threshold: float = 0.80,
-    hybrid_degree_mode: bool = False,
+    mode: str = "runpod",
 ):
     """Get the neighbors of a node based on the semantics of the neighbors."""
-    nodes_for_embeddings = []
-
-    if hybrid_degree_mode:
-        nodes_for_embeddings = get_degree_of_nodes(neighbors, store)
-    else:
-        for n in neighbors:
-            if isinstance(n[0], URIRef) and n[0] != node:
-                nodes_for_embeddings.append(n[0])
-            if isinstance(n[2], URIRef) and n[2] != node:
-                nodes_for_embeddings.append(n[2])
-
-    nodes_for_embeddings = [node] + nodes_for_embeddings
+    nodes_for_embeddings = [node] + neighbors
     with ThreadPoolExecutor(max_workers=workers_num_for_query) as executor:
         neighborhood_descriptions = list(
             tqdm(
                 executor.map(
                     get_neighbor_description,
-                    [(node, store) for node in nodes_for_embeddings],
+                    [(node, store, False) for node in nodes_for_embeddings],
                 ),
                 total=len(nodes_for_embeddings),
             )
@@ -219,41 +311,69 @@ def get_neighbors_based_on_semantics(
     # attention_masks = [] # needed if the model output needs to be mean pooled
     all_outputs = []
     total_samples = len(neighborhood_descriptions)
+    print(f"Total samples: {total_samples}")
 
-    # update the first description to be the query
-    query = "Given this node, find the neighbors that are most similar to it: "
-    neighborhood_descriptions[0] = query + neighborhood_descriptions[0]
-    # calculate max length (512, tokenizer.model_max_length) since we are doing mean pooling later so that the attention mask is the same size
-    encoded_input = tokenizer(
-        neighborhood_descriptions,
-        padding="max_length",
-        max_length=model_max_length,
-        truncation=True,
-        return_tensors="pt",
+    if mode != "runpod":
+        # update the first description to be the query
+        query = "Given this node, find the neighbors that are most similar to it: "
+        neighborhood_descriptions[0] = query + neighborhood_descriptions[0]
+        # calculate max length (512, tokenizer.model_max_length) since we are doing mean pooling later so that the attention mask is the same size
+        encoded_input = tokenizer(
+            neighborhood_descriptions,
+            padding="max_length",
+            max_length=model_max_length,
+            truncation=True,
+            return_tensors="pt",
+        )
+
+        logging.info(f"Starting to embed neighbors at device: {device_type}")
+        with torch.no_grad():
+            for i in tqdm(range(0, total_samples, batch_size)):
+                end_idx = min(i + batch_size, total_samples)
+
+                batch_input_ids = encoded_input["input_ids"][i:end_idx].to(device_type)
+                batch_attention_mask = encoded_input["attention_mask"][i:end_idx].to(
+                    device_type
+                )
+                batch_output = model(
+                    input_ids=batch_input_ids, attention_mask=batch_attention_mask
+                )
+                all_outputs.append(batch_output.last_hidden_state[:, -1].cpu())
+                # attention_masks.append(batch_attention_mask.cpu())
+
+                del batch_output, batch_input_ids, batch_attention_mask
+                torch.cuda.empty_cache()
+
+        del encoded_input
+    else:
+        runpod_api_key = os.getenv("RUNPOD_API_KEY")
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {runpod_api_key}",
+        }
+
+        for i in tqdm(range(0, total_samples, 2048)):
+            end_idx = min(i + 2048, total_samples)
+            selected_neighborhood_descriptions = neighborhood_descriptions[i:end_idx]
+            data = {"input": {"input": selected_neighborhood_descriptions}}
+
+            runpod_id = os.getenv("RUNPOD_ID")
+            response = requests.post(
+                f"https://api.runpod.ai/v2/{runpod_id}/runsync",
+                headers=headers,
+                json=data,
+            )
+            embeddings = [
+                torch.Tensor(_["embedding"]) for _ in response.json()["output"]["data"]
+            ]
+            all_outputs.extend(embeddings)
+
+    merged_output = (
+        torch.cat(all_outputs, dim=0)
+        if mode != "runpod"
+        else torch.stack(all_outputs, dim=0)
     )
 
-    logging.info(f"Starting to embed neighbors at device: {device_type}")
-    with torch.no_grad():
-        for i in tqdm(range(0, total_samples, batch_size)):
-            end_idx = min(i + batch_size, total_samples)
-
-            batch_input_ids = encoded_input["input_ids"][i:end_idx].to(device_type)
-            batch_attention_mask = encoded_input["attention_mask"][i:end_idx].to(
-                device_type
-            )
-
-            batch_output = model(
-                input_ids=batch_input_ids, attention_mask=batch_attention_mask
-            )
-            all_outputs.append(batch_output.last_hidden_state[:, -1].cpu())
-            # attention_masks.append(batch_attention_mask.cpu())
-
-            del batch_output, batch_input_ids, batch_attention_mask
-            torch.cuda.empty_cache()
-
-    del encoded_input
-
-    merged_output = torch.cat(all_outputs, dim=0)
     logging.info(f"merged output shape: {merged_output.shape}")
     # merged_attention_masks = torch.cat(attention_masks, dim=0)
     # sentence_embeddings = mean_pooling(merged_output, merged_attention_masks)
@@ -279,9 +399,7 @@ def get_neighbors_based_on_semantics(
 def get_degree_of_nodes(
     neighbors: list,
     store: sparqlstore.SPARQLStore,
-    top_n: int = 10,
     offset: int = 50,
-    sample_not_high_degree: bool = False,
 ):
     """Get the degree of nodes in the neighbors list."""
     nodes = []
@@ -295,35 +413,6 @@ def get_degree_of_nodes(
             nodes.append(f"<{row[2]}>")
 
     nodes_set = list(set(nodes))
-
-    # commented out because it is not parallelized
-    # def get_degree(index: int):
-    #     g = Graph(store=store)
-    #     nodes_str = " ".join(nodes_set[index : index + offset])
-    #     degree_query = f"""
-    #     SELECT ?node (COUNT(?connection) as ?degree)
-    #     WHERE {{
-    #         VALUES ?node {{ {nodes_str} }}
-    #         {{
-    #             ?node ?p ?connection .
-    #         }} UNION {{
-    #             ?connection ?p ?node .
-    #         }}
-    #     }}
-    #     GROUP BY ?node
-    #     """
-    #     try:
-    #         chunked_results = g.query(degree_query)
-    #         return list(chunked_results)
-    #     except Exception as e:
-    #         logging.error(f"Error getting degree of nodes: {e}, skipping it with degree_results: {len(degree_results)}")
-    #         return []
-
-    # with ThreadPoolExecutor(max_workers=max_workers) as executor:
-    #     degree_results = list(executor.map(get_degree, range(0, len(nodes_set), offset)))
-
-    # degree_results = sum(degree_results, [])
-
     g = Graph(store=store)
 
     for i in tqdm(range(0, len(nodes_set), offset), desc="Getting degree of nodes"):
@@ -340,10 +429,8 @@ def get_degree_of_nodes(
         }}
         GROUP BY ?node
         """
-
-        # Retry logic
         max_retries = 3
-        retry_delay = 2  # seconds
+        retry_delay = 2
         success = False
 
         for attempt in range(max_retries):
@@ -353,12 +440,12 @@ def get_degree_of_nodes(
                 success = True
                 break
             except Exception as e:
-                if attempt < max_retries - 1:  # Not the last attempt
+                if attempt < max_retries - 1:
                     logging.warning(
                         f"Attempt {attempt + 1} failed: {e}. Retrying in {retry_delay} seconds..."
                     )
                     time.sleep(retry_delay)
-                    retry_delay *= 2  # Exponential backoff: 2s, 4s, 8s
+                    retry_delay *= 2
                 else:
                     logging.error(
                         f"All {max_retries} attempts failed to get degree of nodes: {e}, skipping it with degree_results: {len(degree_results)}"
@@ -368,9 +455,4 @@ def get_degree_of_nodes(
             logging.info(f"Skipped chunk for {i} after {max_retries} failed attempts")
     # take the neighbors with the highest degree and then return the neighbors
     sorted_results = sorted(degree_results, key=lambda x: int(x[1]), reverse=True)
-    return (
-        [t[0] for t in sorted_results[:top_n]]
-        if not sample_not_high_degree
-        else [t[0] for t in sorted_results[:top_n]]
-        + [t[0] for t in sorted_results[-top_n:]]
-    )
+    return [t[0] for t in sorted_results]

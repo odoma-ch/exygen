@@ -38,3 +38,34 @@ For a more detailed and for all the JSON ablation keys, one can look here: `gene
 - **Degree calculation**: Taking into account degree does not lead to more triplets, in cases where the graphs are constrained it might increase the time to find the representative sample.
 - **Semantic similarity**: Choosing neighbors on each hop with semantic similarity instead of degree and brute force leads also to good results with slightly less number of triplets. Although, it should be kept in mind that it is a more costly approach due to deployment/use of an embedding model.
 - Another knowledge graph, which we tested on was EHRI (as data was asked for third party), brute force method with pruning was used which captured more than 80% of the predicates.
+
+## Smaller experiment for GESIS:
+
+- We have removed test 1, 5 and 9 due to taking more time or less diversity of triplets.
+- Offset for degree experiment is 50 since GESIS API is more accommodating.
+- Number of predicates associated with:
+    - `https://data.gesis.org/gesiskg/schema/variableType`: 30,676
+    - `https://data.gesis.org/gesiskg/schema/variableInterviewInstructions`: 251971
+    - `https://data.gesis.org/gesiskg/schema/altId`: 50379
+    - `https://data.gesis.org/gesiskg/schema/linksLabel`: 4125
+    - `https://data.gesis.org/gesiskg/schema/tags`: 408444
+
+
+| Test | Nodes | Depth | Pruning | Strategy                 | Time (min) | Unique Triplets | Predicates not extracted                                                               |
+|------|-------|-------|---------|--------------------------|------------|-----------------|----------------------------------------------------------------------------------------|
+| 1    | 40    | 2     | 50%     | Brute force              | 6.4        | 277,649         | 71 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
+| 2    | 60    | 2     | 50%     | Brute force              | 12.0       | 316,811         | 70 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
+| 3    | 80    | 2     | 50%     | Brute force              | 17.1       | 316,811         | 69 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
+| 4    | 40    | 2     | 50%     | Semantic < 0.8           | 5.1        | 214,972         | 64 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
+| 5    | 60    | 2     | 50%     | Semantic < 0.8           | 8.4        | 373, 242        | 68 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
+| 6    | 40    | 2     | 25%     | Semantic < 0.8           | 31.4       | 1,338,434       | 70 (largest: https://data.gesis.org/gesiskg/schema/variableInterviewInstructions)      |
+| 7    | 40    | 2     | 60%     | TopN=15, low 15 degree   | 3.3        | 264,037         | 71 (largest: https://data.gesis.org/gesiskg/schema/variableInterviewInstructions)      |
+| 8    | 50    | 2     | 50%     | TopN=20, low 20 degree   | 8.3        | 337,868         | 64 (largest: https://data.gesis.org/gesiskg/schema/linksLabel)                         |
+| 9    | 40    | 2     | 40%     | TopN=20, low 20 degree   | 27.1       | 1,046,886       | 71 (largest: https://data.gesis.org/gesiskg/schema/tags)                         |
+
+
+- Did some more experiments such as:
+    - with depth: 2, degree top_n: 15, offset: 50, num_nodes: 40, prune_percentage: 0.50 (the runtime > 2 hours, so abandoned)
+    - same as 7 but with pruning to be 50% (on multiple tries leads to similar results)
+    - with depth: 3, with basically any setting it takes too long even with pruning of 0.75
+    - increasing the number of nodes for the degree sampling does give better coverage for predicates but can take more time
