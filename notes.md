@@ -51,6 +51,16 @@ For example an example query for debugging could be:
     --max-concurrency 200
     ``` (appending `> app.log 2>&1` this as suffix would add logs to the app.log file.)
 
+
+ java -Dorg.slf4j.simpleLogger.defaultLogLevel=debug \
+    -Dorg.slf4j.simpleLogger.showDateTime=true \
+    -Dorg.slf4j.simpleLogger.log.org.apache=info \
+    -jar target/void-generator-*-uber.jar \
+    --from-test-file=/Users/hdsingh/ques-to-kg/representative_sample_found.trig \
+    --void-file=/tmp/test-rsf.ttl \
+    --iri-of-void="https://example.org/test/.well-known/void" \
+    --repository="https://example.org/sparql"
+
 - To install JPype: `uv pip install JPype1`
 - Also important link for measuring the availibility for libraries: `https://rsewiki.liacs.nl/calling_java_from_python#jcc`
 - PySHeX example (for testing shex against real world triples): `https://github.com/hsolbrig/PyShEx/blob/master/notebooks/school_example.ipynb`
