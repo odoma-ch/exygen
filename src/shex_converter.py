@@ -247,7 +247,12 @@ def extract_shex_from_void(void_file: str, verbose: bool = False) -> tuple[dict,
         for row in results if ((row[2] is None) and (row[0] != row[3]) and (row[3] is not None))
     ])
 
-    return class_property_dict, additional_information, list(g.namespaces())
+    # remove the namespaces that are not used in the class_property_dict
+    total_namespaces = list(g.namespaces())
+    required_namespaces = [
+        _ for _ in total_namespaces if _[0] in str(class_property_dict)
+    ]
+    return class_property_dict, additional_information, required_namespaces
 
 
 if __name__ == "__main__":
