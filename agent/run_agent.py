@@ -2,11 +2,8 @@ import os
 import httpx
 import shutil
 import logging
-from typing import Annotated
-from dataclasses import dataclass
 
 from langchain_ollama import ChatOllama
-from typing_extensions import TypedDict
 from langchain_litellm import ChatLiteLLM
 from langchain_core.runnables import RunnableConfig
 
@@ -18,7 +15,7 @@ from langgraph.prebuilt import tools_condition
 from langgraph.graph.message import add_messages
 from langgraph.checkpoint.memory import InMemorySaver
 
-from models import ContextSchema
+from models import ContextSchema, State
 from helper_functions import get_embeddings_for_chunks, load_shex_file, chunk_shex_file
 from tools import CustomShexRetrieverTool, validate_sparql_tool, generate_hypothetical_description_tool
 
@@ -55,9 +52,6 @@ else:
     )
     tools = [retriever_tool, validate_sparql_tool]
     llm_with_tools = llm.bind_tools(tools)
-
-class State(TypedDict):
-    messages: Annotated[list, add_messages]
 
 
 def sparql_chat(state: State, config: RunnableConfig):
