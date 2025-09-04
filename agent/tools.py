@@ -42,6 +42,7 @@ class CustomShexRetrieverTool(BaseTool):
         try:
             total_chunks = self.vectorstore._collection.count()
             updated_search_kwargs = {"k": self.k}
+            # parameter: take total_chunks instead (another option) 
             if len(self.retrieved_chunks) > 0 and len(self.retrieved_chunks) < (total_chunks / 2):
                 updated_search_kwargs["filter"] = {"chunk_index": {"$nin": list(self.retrieved_chunks)}}
 

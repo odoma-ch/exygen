@@ -7,6 +7,10 @@
         {
             "query":  "how many journal articles in OCM were published in 2024?",
             "sparql_query": "PREFIX prismstandardNB2: <http://prismstandard.org/namespaces/basic/2.0/> SELECT (COUNT(?publication) AS ?count_2024) WHERE { ?publication a purlSF:JournalArticle ; prismstandardNB2:publicationDate ?date . FILTER(STRSTARTS(STR(?date), '2024')) }"
+        },
+        {
+            "query": "What are the titles and publication dates of book chapters written by authors whose family name is Singh?",
+            "sparql_query": "PREFIX dcterms: <http://purl.org/dc/terms/> PREFIX prismstandardNB2: <http://prismstandard.org/namespaces/basic/2.0/> PREFIX purlSF: <http://purl.org/spar/fabio/> PREFIX purlSP: <http://purl.org/spar/pro/> PREFIX foaf: <http://xmlns.com/foaf/0.1/> SELECT ?title ?pub_date ?familyName WHERE { ?bookChapter a purlSF:BookChapter ; dcterms:title ?title ; prismstandardNB2:publicationDate ?publicationDate . BIND(STR(?publicationDate) AS ?pub_date) ?bookChapter purlSP:isDocumentContextFor ?role . ?role purlSP:isHeldBy ?author . ?author a foaf:Agent ; foaf:familyName ?familyName . FILTER (?familyName = 'Singh') }"
         }
     ]
 }
