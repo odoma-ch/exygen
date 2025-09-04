@@ -1,0 +1,14 @@
+{
+    "data": [
+        {
+            "query": "generate a sparql query to get the title and publication date of the article with the DOI: 10.1162/qss_a_00023",
+            "sparql_query": "SELECT ?id ?title ?pub_date { ?identifier literal:hasLiteralValue '10.1162/qss_a_00023'. ?br purlSD:hasIdentifier ?identifier; dcterms:title ?title; prismstandardNB2:publicationDate ?publicationDate. BIND(STR(?publicationDate) AS ?pub_date) BIND((CONCAT('doi:', '10.1162/qss_a_00023')) AS ?id) }"
+        },
+        {
+            "query":  "how many journal articles in OCM were published in 2024?",
+            "sparql_query": "PREFIX prismstandardNB2: <http://prismstandard.org/namespaces/basic/2.0/> SELECT (COUNT(?publication) AS ?count_2024) WHERE { ?publication a purlSF:JournalArticle ; prismstandardNB2:publicationDate ?date . FILTER(STRSTARTS(STR(?date), '2024')) }"
+        }
+    ]
+}
+
+

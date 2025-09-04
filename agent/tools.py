@@ -1,0 +1,103 @@
+import os
+from typing import Type
+from pydantic import BaseModel
+from langchain.tools import tool
+from langchain_chroma import Chroma
+from langchain.tools.base import BaseTool
+from langgraph.runtime import get_runtime
+from langchain_community.retrievers import BM25Retriever
+
+import httpx
+from langchain_openai import ChatOpenAI
+
+from models import ContextSchema, ShexRetrieverInput, SPARQLValidationInput
+
+from rdflib import Graph
+from rdflib.plugins.stores import sparqlstore
+
+from dotenv import load_dotenv
+load_dotenv()
+
+import logging
+logging.getLogger().setLevel(logging.INFO)
+
+
+class CustomShexRetrieverTool(BaseTool):
+    name: str = "shex_retriever"
+    description: str = "Retrieve relevant schemas from vector store based on a question"
+    args_schema: Type[BaseModel] = ShexRetrieverInput
+
+    vectorstore: Chroma = None
+    k: int = 3
+    retrieved_chunks: set = set()
+
+    def __init__(self, vectorstore, k=3, **kwargs):
+        super().__init__(**kwargs)
+        self.vectorstore = vectorstore
+        self.k = k
+        self.retrieved_chunks = set()
+
+    def _run(self, question: str) -> str:
+        """Execute the tool"""
+        try:
+            total_chunks = self.vectorstore._collection.count()
+            updated_search_kwargs = {"k": self.k}
+            if len(self.retrieved_chunks) > 0 and len(self.retrieved_chunks) < (total_chunks / 2):
+                updated_search_kwargs["filter"] = {"chunk_index": {"$nin": list(self.retrieved_chunks)}}
+
+            retriever = self.vectorstore.as_retriever(search_kwargs=updated_search_kwargs)
+            retriever_result = retriever.invoke(question)
+
+            for doc in retriever_result:
+                self.retrieved_chunks.add(doc.metadata["chunk_index"])
+
+            result = "\n\n".join([doc.page_content for doc in retriever_result])
+            return result
+        except Exception as e:
+            return f"Error retrieving documents: {str(e)}"
+
+    async def _arun(self, question: str) -> str:
+        """Async version - optional"""
+        return self._run(question)
+
+
+@tool(args_schema=SPARQLValidationInput)
+def validate_sparql_tool(query: str):
+    """Tool to execute a sparql query and validate the result against a remote endpoint"""
+    runtime = get_runtime(ContextSchema)
+    endpoint = runtime.context.get("sparql_endpoint")
+
+    store = sparqlstore.SPARQLStore(query_endpoint=endpoint)
+    g = Graph(store=store)
+
+    logging.info(f"Query to be validated: {query}")
+    results = g.query(query)
+    logging.info(f"Results retrieved for the query: {list(results)[:3]}")
+    if len(list(results)) == 0:
+        chunk_titles = runtime.context.get("chunk_titles")
+        new_text_query = generate_hypothetical_description_tool(query, chunk_titles)
+        return f"""
+        No results were found for the previous query
+        A new textual query has been generated: {new_text_query}. 
+        Use the SHEX retriever tool to look at other classes and properties to generate a new SPARQL query for it.
+        """
+    return list(results)
+
+
+def generate_hypothetical_description_tool(question: str, chunk_titles: list[str]):
+    """Tool to generate a hypothetical description to a query user has asked for"""
+    http_client = httpx.Client(verify=False)
+    llm = ChatOpenAI(
+        base_url=os.getenv("PSNC_HPC_BASE_URL"),
+        model="llama3.3:latest",
+        api_key=os.getenv("PSNC_HPC_API_KEY"),
+        temperature=0.0,
+        top_p=1,
+        http_client=http_client,
+        max_tokens=None
+    )
+    result = llm.invoke(f"""
+    Reformulate and elaborate this question for better understanding and return only the reformulated question: {question}
+    Integrate the following titles into the reformulated question only if they are relevant to the question: {chunk_titles}
+    """)
+    return result.content
