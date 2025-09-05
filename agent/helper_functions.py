@@ -5,6 +5,7 @@ from langchain_community.document_loaders import TextLoader
 
 
 # tried with this but doesnt perform well: https://huggingface.co/Salesforce/SFR-Embedding-Code-400M_R
+# currently using this: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
 MODEL_NAME = "Qwen/Qwen3-Embedding-0.6B"
 embedding_model = HuggingFaceEmbeddings(
     model_name=MODEL_NAME, model_kwargs={"trust_remote_code": True}, encode_kwargs={"padding_side": "left"})
