@@ -7,7 +7,7 @@ from langchain_community.document_loaders import TextLoader
 # tried with this but doesnt perform well: https://huggingface.co/Salesforce/SFR-Embedding-Code-400M_R
 MODEL_NAME = "Qwen/Qwen3-Embedding-0.6B"
 embedding_model = HuggingFaceEmbeddings(
-    model_name=MODEL_NAME, model_kwargs={"trust_remote_code": True})
+    model_name=MODEL_NAME, model_kwargs={"trust_remote_code": True}, encode_kwargs={"padding_side": "left"})
 
 
 def load_shex_file(file_path: str) -> str:
