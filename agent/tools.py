@@ -42,8 +42,8 @@ class CustomShexRetrieverTool(BaseTool):
         try:
             total_chunks = self.vectorstore._collection.count()
             updated_search_kwargs = {"k": self.k}
-            # parameter: take total_chunks instead (another option) 
-            if len(self.retrieved_chunks) > 0 and len(self.retrieved_chunks) < (total_chunks / 2):
+            # parameter: take total_chunks/2 instead (another option) 
+            if len(self.retrieved_chunks) > 0 and len(self.retrieved_chunks) < total_chunks:
                 updated_search_kwargs["filter"] = {"chunk_index": {"$nin": list(self.retrieved_chunks)}}
 
             retriever = self.vectorstore.as_retriever(search_kwargs=updated_search_kwargs)
@@ -92,7 +92,7 @@ def generate_hypothetical_description_tool(question: str, chunk_titles: list[str
         base_url=os.getenv("PSNC_HPC_BASE_URL"),
         model="llama3.3:latest",
         api_key=os.getenv("PSNC_HPC_API_KEY"),
-        temperature=0.0,
+        temperature=0.7,
         top_p=1,
         http_client=http_client,
         max_tokens=None

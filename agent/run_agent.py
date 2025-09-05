@@ -2,6 +2,7 @@ import os
 import httpx
 import shutil
 import logging
+import argparse
 
 from langchain_ollama import ChatOllama
 from langchain_litellm import ChatLiteLLM
@@ -20,38 +21,19 @@ from helper_functions import get_embeddings_for_chunks, load_shex_file, chunk_sh
 from tools import CustomShexRetrieverTool, validate_sparql_tool, generate_hypothetical_description_tool
 
 USE_OLLAMA = True if os.getenv("LOCAL_MODE") == "True" else False
-shutil.rmtree("./chroma_db", ignore_errors=True)
-
-shex_content = load_shex_file("../test/artifacts/shex/shex_2025-08-11T17-01-11_oc_meta.ttl")
-shex_prefixes, shex_chunks, chunk_titles = chunk_shex_file(shex_content)
-
-collection_name = "opencitations_meta_shex"
-shex_vector_store = get_embeddings_for_chunks(collection_name, shex_chunks)
-
-retriever_tool = CustomShexRetrieverTool(vectorstore=shex_vector_store, k=3)
-
 # set the tokenizers parallelism to be false to avoid the warning at the start
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
-if USE_OLLAMA:
-    llm = ChatOllama(
-        model="qwen3:30b-a3b",
-        temperature=0.7,
-    )
-    tools = [retriever_tool, validate_sparql_tool]
-    llm_with_tools = llm.bind_tools(tools)
-else:
-    http_client = httpx.Client(verify=False)
-    llm = ChatOpenAI(
-        base_url="https://quagga-llm-route-graphia-app1-staging.apps.bst2.paas.psnc.pl/v1",
-        model="Qwen3-Coder-30B-A3B-Instruct-Q8_0.gguf",
-        api_key="sk-0672d2a9fac84048ab645c088c6d5642",
-        temperature=0.7,
-        http_client=http_client,
-        max_tokens=None
-    )
-    tools = [retriever_tool, validate_sparql_tool]
-    llm_with_tools = llm.bind_tools(tools)
+
+def setup_rag_environment(path_to_shex, collection_name, k=3):
+    shutil.rmtree("./chroma_db", ignore_errors=True)
+
+    shex_content = load_shex_file(path_to_shex)
+    shex_prefixes, shex_chunks, chunk_titles = chunk_shex_file(shex_content)
+    shex_vector_store = get_embeddings_for_chunks(collection_name, shex_chunks)
+
+    retriever_tool = CustomShexRetrieverTool(vectorstore=shex_vector_store, k=k)
+    return retriever_tool, shex_prefixes, chunk_titles
 
 
 def sparql_chat(state: State, config: RunnableConfig):
@@ -62,36 +44,69 @@ def sparql_chat(state: State, config: RunnableConfig):
     return {"messages": [llm_with_tools.invoke(state["messages"])]}
 
 
-graph_builder = StateGraph(State)
-graph_builder.add_node("sparql_chat_agent", sparql_chat)
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--k", type=int, default=3)
+    # Example path: "../test/artifacts/shex/shex_2025-08-11T17-01-11_oc_meta.ttl"
+    parser.add_argument("--path-to-shex", type=str, required=True)
+    # Example collection name: "opencitations_meta_shex"
+    parser.add_argument("--collection-name", type=str, required=True)
+    args = parser.parse_args()
 
-tool_node = ToolNode(tools=[retriever_tool, validate_sparql_tool])
-graph_builder.add_node("tools", tool_node)
+    retriever_tool, shex_prefixes, chunk_titles = setup_rag_environment(
+        path_to_shex=args.path_to_shex, collection_name=args.collection_name, k=args.k
+    )
 
-graph_builder.add_conditional_edges("sparql_chat_agent", tools_condition)
-graph_builder.add_edge("tools", "sparql_chat_agent")
-graph_builder.set_entry_point("sparql_chat_agent")
+    if USE_OLLAMA:
+        llm = ChatOllama(
+            model="qwen3:30b-a3b",
+            temperature=0.7,
+        )
+        tools = [retriever_tool, validate_sparql_tool]
+        llm_with_tools = llm.bind_tools(tools)
+    else:
+        http_client = httpx.Client(verify=False)
+        llm = ChatOpenAI(
+            base_url=os.getenv("PSNC_OKD_BASE_URL"),
+            model=os.getenv("PSNC_OKD_MODEL"),
+            api_key=os.getenv("PSNC_OKD_API_KEY"),
+            temperature=0.7,
+            http_client=http_client,
+            max_tokens=None
+        )
+        tools = [retriever_tool, validate_sparql_tool]
+        llm_with_tools = llm.bind_tools(tools)
 
-checkpointer = InMemorySaver()
-# use postgres db as checkpointer as later
-graph = graph_builder.compile(checkpointer=checkpointer)
-# print(graph.get_graph().draw_ascii())
+    graph_builder = StateGraph(State)
+    graph_builder.add_node("sparql_chat_agent", sparql_chat)
 
-config = {"configurable": {"thread_id": "1"}}
+    tool_node = ToolNode(tools=[retriever_tool, validate_sparql_tool])
+    graph_builder.add_node("tools", tool_node)
 
-while True:
-    user_input = input("User: ")
-    if user_input.lower() in ["/bye", "/quit", "/exit", "bye", "quit", "exit"]:
-        print("Goodbye!")
-        break
+    graph_builder.add_conditional_edges("sparql_chat_agent", tools_condition)
+    graph_builder.add_edge("tools", "sparql_chat_agent")
+    graph_builder.set_entry_point("sparql_chat_agent")
 
-    prefixes_str = "You might need to use these prefixes in the SPARQL query: " + shex_prefixes
+    checkpointer = InMemorySaver()
+    # todo: use postgres db as checkpointer as later
+    graph = graph_builder.compile(checkpointer=checkpointer)
+    # print(graph.get_graph().draw_ascii())
 
-    for event in graph.stream(
-        {"messages": [("user", user_input)]},
-        config, context={"sparql_endpoint": "https://sparql.opencitations.net/meta", 
-        "shex_prefixes": prefixes_str, "chunk_titles": chunk_titles}):
-        for value in event.values():
-            if value["messages"]:
-                latest_message = value["messages"][-1]
-                logging.info(f"Assistant: {latest_message.content}")
+    config = {"configurable": {"thread_id": "1"}}
+
+    while True:
+        user_input = input("User: ")
+        if user_input.lower() in ["/bye", "/quit", "/exit", "bye", "quit", "exit"]:
+            print("Goodbye!")
+            break
+
+        prefixes_str = "You might need to use these prefixes in the SPARQL query: " + shex_prefixes
+
+        for event in graph.stream(
+            {"messages": [("user", user_input)]},
+            config, context={"sparql_endpoint": "https://sparql.opencitations.net/meta", 
+            "shex_prefixes": prefixes_str, "chunk_titles": chunk_titles}):
+            for value in event.values():
+                if value["messages"]:
+                    latest_message = value["messages"][-1]
+                    logging.info(f"Assistant: {latest_message.content}")
