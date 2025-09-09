@@ -122,7 +122,7 @@ if __name__ == "__main__":
         for event in graph.stream(
             {"messages": [("user", user_input)]},
             config, context={"sparql_endpoint": args.endpoint_url, 
-            "shex_prefixes": prefixes_str, "chunk_titles": chunk_titles}):
+            "shex_prefixes": prefixes_str, "chunk_titles": chunk_titles, "retrieved_chunks": set()}):
             for value in event.values():
                 if value["messages"]:
                     latest_message = value["messages"][-1]
@@ -134,4 +134,4 @@ if __name__ == "__main__":
                     # tool result message
                     elif hasattr(latest_message, "type") and latest_message.type == "tool":
                         continue
-                    console.print(f"Assistant: {latest_message.content}", style="bold blue")
+                    console.print(f"\nAssistant:\n{latest_message.content}", style="bold green")
