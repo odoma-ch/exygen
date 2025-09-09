@@ -1,8 +1,12 @@
 import os
+import uuid
 import httpx
 import shutil
 import logging
 import argparse
+
+from rich.prompt import Prompt
+from rich.console import Console
 
 from langchain_ollama import ChatOllama
 from langchain_litellm import ChatLiteLLM
@@ -23,6 +27,9 @@ from tools import CustomShexRetrieverTool, validate_sparql_tool, generate_hypoth
 USE_OLLAMA = True if os.getenv("LOCAL_MODE") == "True" else False
 # set the tokenizers parallelism to be false to avoid the warning at the start
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
+# Disable LangChain verbose output
+os.environ["LANGCHAIN_VERBOSE"] = "false"
+console = Console()
 
 
 def setup_rag_environment(path_to_shex, collection_name, k=3):
@@ -30,7 +37,13 @@ def setup_rag_environment(path_to_shex, collection_name, k=3):
 
     shex_content = load_shex_file(path_to_shex)
     shex_prefixes, shex_chunks, chunk_titles = chunk_shex_file(shex_content)
-    shex_vector_store = get_embeddings_for_chunks(collection_name, shex_chunks)
+    shex_collection_name = collection_name + "_shex"
+    shex_vector_store = get_embeddings_for_chunks(shex_collection_name, shex_chunks)
+
+    # sample_content = load_shex_file(path_to_sample)
+    # sample_prefixes, sample_chunks = chunk_sample_file(sample_content)
+    # sample_collection_name = collection_name + "_sample"
+    # sample_vector_store = get_embeddings_for_chunks(sample_collection_name, sample_chunks)
 
     retriever_tool = CustomShexRetrieverTool(vectorstore=shex_vector_store, k=k)
     return retriever_tool, shex_prefixes, chunk_titles
@@ -47,14 +60,18 @@ def sparql_chat(state: State, config: RunnableConfig):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--k", type=int, default=3)
+    # Example endpoint URL: "https://sparql.opencitations.net/meta"
+    parser.add_argument("--endpoint-url", type=str, required=True)
     # Example path: "../test/artifacts/shex/shex_2025-08-11T17-01-11_oc_meta.ttl"
     parser.add_argument("--path-to-shex", type=str, required=True)
-    # Example collection name: "opencitations_meta_shex"
+    # Example path: "../generate_sample/samples/opencitations_meta_2_20_TOPN=20_PP=0.5.ttl"
+    # parser.add_argument("--path-to-sample", type=str, required=True)
+    # Example collection name: "opencitations_meta"
     parser.add_argument("--collection-name", type=str, required=True)
     args = parser.parse_args()
 
     retriever_tool, shex_prefixes, chunk_titles = setup_rag_environment(
-        path_to_shex=args.path_to_shex, collection_name=args.collection_name, k=args.k
+        args.path_to_shex, args.collection_name, k=args.k
     )
 
     if USE_OLLAMA:
@@ -92,21 +109,29 @@ if __name__ == "__main__":
     graph = graph_builder.compile(checkpointer=checkpointer)
     # print(graph.get_graph().draw_ascii())
 
-    config = {"configurable": {"thread_id": "1"}}
+    config = {"configurable": {"thread_id": str(uuid.uuid4())}}
 
     while True:
-        user_input = input("User: ")
+        user_input = Prompt.ask("[bold red]\nUser[/bold red]")
         if user_input.lower() in ["/bye", "/quit", "/exit", "bye", "quit", "exit"]:
-            print("Goodbye!")
+            console.print("Goodbye!", style="bold blue")
             break
 
         prefixes_str = "You might need to use these prefixes in the SPARQL query: " + shex_prefixes
 
         for event in graph.stream(
             {"messages": [("user", user_input)]},
-            config, context={"sparql_endpoint": "https://sparql.opencitations.net/meta", 
+            config, context={"sparql_endpoint": args.endpoint_url, 
             "shex_prefixes": prefixes_str, "chunk_titles": chunk_titles}):
             for value in event.values():
                 if value["messages"]:
                     latest_message = value["messages"][-1]
-                    logging.info(f"Assistant: {latest_message.content}")
+                    # tool call message
+                    if hasattr(latest_message, "tool_calls") and len(latest_message.tool_calls) > 0:
+                        tool_name = latest_message.tool_calls[0]["name"]
+                        if tool_name == "shex_retriever":
+                            continue
+                    # tool result message
+                    elif hasattr(latest_message, "type") and latest_message.type == "tool":
+                        continue
+                    console.print(f"Assistant: {latest_message.content}", style="bold blue")

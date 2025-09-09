@@ -38,14 +38,26 @@ def chunk_shex_file(shex_content: str) -> tuple[str, list[Document], list[str]]:
     return shex_prefixes, doc_chunks, chunk_titles
 
 
+def chunk_sample_file(sample_content: str) -> tuple[str, list[Document], list[str]]:
+    sample_content_split = sample_content.split("\n\n")
+    sample_prefixes = sample_content_split[0]
+    sample_rows = sample_content_split[1:]
+
+    doc_chunks = []
+    for index, chunk in enumerate(sample_rows):
+        doc_chunks.append(
+            Document(page_content=chunk, metadata={"chunk_index": index}))
+    return sample_prefixes, doc_chunks
+
+
 def get_embeddings_for_chunks(collection_name: str, doc_chunks: list[Document]):
-    shex_vector_store = Chroma.from_documents(
+    vector_store = Chroma.from_documents(
         collection_name=collection_name,
         documents=doc_chunks,
         embedding=embedding_model,
         persist_directory="./chroma_db"
     )
-    return shex_vector_store
+    return vector_store
 
 
 def multiline_to_single(text, separator=' '):
