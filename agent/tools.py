@@ -56,6 +56,7 @@ class CustomShexRetrieverTool(BaseTool):
                 f"Finding the best classes from SHEX schema", style="bold blue"
             )
             total_chunks = self.vectorstore._collection.count()
+
             updated_search_kwargs = {"k": self.k}
 
             # Get previously retrieved chunks from context if available
@@ -80,7 +81,6 @@ class CustomShexRetrieverTool(BaseTool):
                 search_kwargs=updated_search_kwargs, verbose=False
             )
             retriever_result = retriever.invoke(question)
-
             for doc in retriever_result:
                 self.retrieved_chunks.add(doc.metadata["chunk_index"])
 
@@ -94,6 +94,35 @@ class CustomShexRetrieverTool(BaseTool):
             return result
         except Exception as e:
             return f"Error retrieving documents: {str(e)}"
+
+    async def _arun(self, question: str) -> str:
+        """Async version - optional"""
+        return self._run(question)
+
+
+class CustomSampleRetrieverTool(BaseTool):
+    name: str = "sample_retriever"
+    description: str = "Retrieve relevant samples from vector store based on a question"
+    args_schema: Type[BaseModel] = ShexRetrieverInput
+
+    vectorstore: Chroma = None
+    k: int = 5
+
+    def __init__(self, vectorstore, k=5, **kwargs):
+        super().__init__(**kwargs)
+        self.vectorstore = vectorstore
+        self.k = k
+
+    def _run(self, question: str) -> str:
+        console.print(f"Finding the best samples from the KG", style="bold blue")
+        updated_search_kwargs = {"k": self.k}
+        retriever = self.vectorstore.as_retriever(
+            search_kwargs=updated_search_kwargs, verbose=False
+        )
+        retriever_result = retriever.invoke(question)
+        result = "\n\n".join([doc.page_content for doc in retriever_result])
+        logging.info(f"Samples retrieved for the natural language query = {question}: {result}")
+        return result
 
     async def _arun(self, question: str) -> str:
         """Async version - optional"""
@@ -121,17 +150,20 @@ def validate_sparql_tool(query: str):
         return "Rewrite the query given the context and tools and try again"
 
     results_list = list(results)
-    logging.info(f"Results retrieved for the query: {len(results_list)}")
+    logging.info(f"Results retrieved for the query: {len(results_list)} with results: {results_list}")
     if len(results_list) == 0:
         chunk_titles = runtime.context.get("chunk_titles")
         new_text_query = generate_hypothetical_description_tool(query, chunk_titles)
         return f"""
         No results were found for the previous query
         A new textual query has been generated: {new_text_query}. 
-        Use the SHEX retriever tool again to look at other classes and properties to generate a new SPARQL query for it.
+        Use the SHEX retriever tool again (or the sample retriever tool) to look at other classes and properties to generate a new SPARQL query for it.
         """
     # return a snapshot of the results
-    return "Query returned some results, lets return this query as the end result"
+    return f"""
+    Query returned some results, lets return this query as the end result if the result is not zero: {results_list}
+    Otherwise use the SHEX retriever tool to look at other classes and properties to generate a new SPARQL query for it.
+    """
 
 
 def generate_hypothetical_description_tool(question: str, chunk_titles: list[str]):

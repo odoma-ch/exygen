@@ -8,3 +8,4 @@ litellm==1.76.0
 langchain-openai==0.3.32
 langgraph==0.6.6
 langgraph-prebuilt==0.6.4
+rich==14.0.0
