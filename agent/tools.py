@@ -147,7 +147,7 @@ def validate_sparql_tool(query: str):
         console.print(f"""```sparql\n{query}\n```""")
     except Exception as e:
         console.print("Error running the query", style="bold red")
-        return "Rewrite the query given the context and tools and try again"
+        return f"Rewrite the query given the context and tools and try again, this is the error: {e}"
 
     results_list = list(results)
     logging.info(f"Results retrieved for the query: {len(results_list)} with results: {results_list}")
@@ -157,12 +157,11 @@ def validate_sparql_tool(query: str):
         return f"""
         No results were found for the previous query
         A new textual query has been generated: {new_text_query}. 
-        Use the SHEX retriever tool again (or the sample retriever tool) to look at other classes and properties to generate a new SPARQL query for it.
+        Use the SHEX retriever tool again and the sample retriever tool to look at other classes and properties to generate a new SPARQL query for it.
         """
     # return a snapshot of the results
     return f"""
-    Query returned some results, lets return this query as the end result if the result is not zero: {results_list}
-    Otherwise use the SHEX retriever tool to look at other classes and properties to generate a new SPARQL query for it.
+    Query returned some results, lets return this query as the end result if there exists a result: {results_list[0][:5]}
     """
 
 

@@ -93,9 +93,20 @@ def setup_rag_environment(path_to_shex, collection_name, path_to_sample, k=3):
 def sparql_chat(state: State, config: RunnableConfig):
     runtime = config["configurable"]["__pregel_runtime"]
     shex_prefixes = runtime.context["shex_prefixes"]
-    if shex_prefixes:
+    shex_already_added = any(
+        hasattr(msg, 'type') and msg.type == "system" and msg.content == shex_prefixes 
+        for msg in state["messages"]
+    )
+
+    if not shex_already_added and shex_prefixes:
         state["messages"].insert(0, ("system", shex_prefixes))
-        state["messages"].insert(0, ("system", "Use the SHEX retriever tool to retrieve the relevant schemas for the question."))
+        state["messages"].insert(0, (
+            "system", """
+            Use the SHEX retriever tool to retrieve the relevant schemas for the question.
+            Use the sample retriever tool to retrieve the relevant samples for the question.
+            After generating the SPARQL query, use the validate_sparql_tool to validate the query.
+            """
+        ))
     return {"messages": [llm_with_tools.invoke(state["messages"])]}
 
 
