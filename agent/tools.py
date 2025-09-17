@@ -93,6 +93,7 @@ class CustomShexRetrieverTool(BaseTool):
             )
             return result
         except Exception as e:
+            console.print(e, style="bold red")
             return f"Error retrieving documents: {str(e)}"
 
     async def _arun(self, question: str) -> str:
@@ -154,10 +155,11 @@ def validate_sparql_tool(query: str):
     if len(results_list) == 0:
         chunk_titles = runtime.context.get("chunk_titles")
         new_text_query = generate_hypothetical_description_tool(query, chunk_titles)
+        console.print(f"New formulated query to the KG schema: {new_text_query}", style="bold green")
         return f"""
         No results were found for the previous query
         A new textual query has been generated: {new_text_query}. 
-        Use the SHEX retriever tool again and the sample retriever tool to look at other classes and properties to generate a new SPARQL query for it.
+        Use always the shex_retriever_tool again to look at other classes and properties and generate a new SPARQL query.
         """
     # return a snapshot of the results
     return f"""
@@ -173,9 +175,9 @@ def generate_hypothetical_description_tool(question: str, chunk_titles: list[str
     http_client = httpx.Client(verify=False)
     llm = ChatOpenAI(
         base_url=os.getenv("PSNC_HPC_BASE_URL"),
-        model="DeepSeek-V3.1",
+        model="DeepSeek-V3.1-test",
         api_key=os.getenv("PSNC_HPC_API_KEY"),
-        temperature=0.7,
+        temperature=0.1,
         top_p=1,
         http_client=http_client,
         max_tokens=None,
@@ -186,5 +188,5 @@ def generate_hypothetical_description_tool(question: str, chunk_titles: list[str
     Integrate the following titles into the reformulated question only if they are relevant to the question: {chunk_titles}
     """
     )
-    logging.info(f"The hypothetical description: {result.content}")
+    console.print(f"The hypothetical description: {result.content}", style="bold green")
     return result.content

@@ -30,3 +30,18 @@ curl https://quagga-llm-route-graphia-app1-staging.apps.bst2.paas.psnc.pl/v1/cha
     ]
   }' 2>/dev/null | jq -C
 ```
+
+## Running the agent without a sample file:
+
+```
+python run_agent.py --k 5 --endpoint-url https://sparql.opencitations.net/meta --path-to-shex ../test/artifacts/shex/shex_2025-08-11T17-01-11_oc_meta.ttl --collection-name opencitations_meta                                        
+
+```
+
+## Running the agent with a sample file:
+
+- The samples for the following command to work should exist in the `generate_sample/samples` folder.
+
+```
+python run_agent.py --k 5 --endpoint-url https://sparql.opencitations.net/meta --path-to-shex ../test/artifacts/shex/shex_2025-08-11T17-01-11_oc_meta.ttl --collection-name opencitations_meta --path-to-sample ../generate_sample/samples/opencitations_meta_2_20_TOPN=20_PP=0.5.ttl
+```

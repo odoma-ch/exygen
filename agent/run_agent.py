@@ -39,7 +39,7 @@ os.environ["LANGCHAIN_VERBOSE"] = "false"
 console = Console()
 
 
-def setup_rag_environment(path_to_shex, collection_name, path_to_sample, k=3):
+def setup_rag_environment(path_to_shex, collection_name, k=3):
     shex_collection_name = collection_name + "_shex"
     sample_collection_name = collection_name + "_sample"
     if not os.path.exists("chroma_db"):
@@ -49,13 +49,13 @@ def setup_rag_environment(path_to_shex, collection_name, path_to_sample, k=3):
         shex_prefixes, shex_chunks, chunk_titles = chunk_shex_file(shex_content)
         shex_vector_store = get_embeddings_for_chunks(shex_collection_name, shex_chunks, use_chonkie=False)
 
-        sample_content = load_shex_file(path_to_sample)
-        sample_prefixes, sample_chunks = chunk_sample_file(sample_content)
-        sample_vector_store = get_embeddings_for_chunks(sample_collection_name, sample_chunks, use_chonkie=True)
+        # sample_content = load_shex_file(path_to_sample)
+        # sample_prefixes, sample_chunks = chunk_sample_file(sample_content)
+        # sample_vector_store = get_embeddings_for_chunks(sample_collection_name, sample_chunks, use_chonkie=True)
 
         retriever_tool = CustomShexRetrieverTool(vectorstore=shex_vector_store, k=k)
-        sample_retriever_tool = CustomSampleRetrieverTool(vectorstore=sample_vector_store, k=k)
-        return retriever_tool, shex_prefixes, chunk_titles, sample_retriever_tool
+        # sample_retriever_tool = CustomSampleRetrieverTool(vectorstore=sample_vector_store, k=k)
+        return retriever_tool, shex_prefixes, chunk_titles # , sample_retriever_tool
     else:
         client = chromadb.PersistentClient(path="chroma_db")
         infinity_api_url = "https://qwen-embedding-route-graphia-app1-staging.apps.bst2.paas.psnc.pl"
@@ -77,17 +77,17 @@ def setup_rag_environment(path_to_shex, collection_name, path_to_sample, k=3):
             ), 
             k=k
         )
-        sample_retriever_tool = CustomSampleRetrieverTool(
-            vectorstore=Chroma(
-                collection_name=sample_collection_name, persist_directory="chroma_db", embedding_function=embedding_model
-            ), 
-            k=k
-        )
+        # sample_retriever_tool = CustomSampleRetrieverTool(
+        #     vectorstore=Chroma(
+        #         collection_name=sample_collection_name, persist_directory="chroma_db", embedding_function=embedding_model
+        #     ), 
+        #     k=k
+        # )
 
         shex_content = load_shex_file(path_to_shex)
         shex_prefixes, _, chunk_titles = chunk_shex_file(shex_content)
 
-        return retriever_tool, shex_prefixes, chunk_titles, sample_retriever_tool
+        return retriever_tool, shex_prefixes, chunk_titles # , sample_retriever_tool
 
 
 def sparql_chat(state: State, config: RunnableConfig):
@@ -103,8 +103,7 @@ def sparql_chat(state: State, config: RunnableConfig):
         state["messages"].insert(0, (
             "system", """
             Use the SHEX retriever tool to retrieve the relevant schemas for the question.
-            Use the sample retriever tool to retrieve the relevant samples for the question.
-            After generating the SPARQL query, use the validate_sparql_tool to validate the query.
+            After generating the SPARQL query, always use the validate_sparql_tool to validate the query.
             """
         ))
     return {"messages": [llm_with_tools.invoke(state["messages"])]}
@@ -118,13 +117,13 @@ if __name__ == "__main__":
     # Example path: "../test/artifacts/shex/shex_2025-08-11T17-01-11_oc_meta.ttl"
     parser.add_argument("--path-to-shex", type=str, required=True)
     # Example path: "../generate_sample/samples/opencitations_meta_2_20_TOPN=20_PP=0.5.ttl"
-    parser.add_argument("--path-to-sample", type=str, required=True)
+    # parser.add_argument("--path-to-sample", type=str, required=True)
     # Example collection name: "opencitations_meta"
     parser.add_argument("--collection-name", type=str, required=True)
     args = parser.parse_args()
 
-    retriever_tool, shex_prefixes, chunk_titles, sample_retriever_tool = setup_rag_environment(
-        args.path_to_shex, args.collection_name, args.path_to_sample, k=args.k
+    retriever_tool, shex_prefixes, chunk_titles = setup_rag_environment(
+        args.path_to_shex, args.collection_name, k=args.k
     )
 
     if USE_OLLAMA:
@@ -132,7 +131,7 @@ if __name__ == "__main__":
             model="qwen3:30b-a3b",
             temperature=0.7,
         )
-        tools = [retriever_tool, validate_sparql_tool, sample_retriever_tool]
+        tools = [retriever_tool, validate_sparql_tool]
         llm_with_tools = llm.bind_tools(tools)
     else:
         http_client = httpx.Client(verify=False)
@@ -144,13 +143,13 @@ if __name__ == "__main__":
             http_client=http_client,
             max_tokens=None
         )
-        tools = [retriever_tool, validate_sparql_tool, sample_retriever_tool]
+        tools = [retriever_tool, validate_sparql_tool]
         llm_with_tools = llm.bind_tools(tools)
 
     graph_builder = StateGraph(State)
     graph_builder.add_node("sparql_chat_agent", sparql_chat)
 
-    tool_node = ToolNode(tools=[retriever_tool, validate_sparql_tool, sample_retriever_tool])
+    tool_node = ToolNode(tools=[retriever_tool, validate_sparql_tool])
     graph_builder.add_node("tools", tool_node)
 
     graph_builder.add_conditional_edges("sparql_chat_agent", tools_condition)

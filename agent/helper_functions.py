@@ -11,8 +11,8 @@ from langchain_community.embeddings import InfinityEmbeddings
 # tried with this but doesnt perform well: https://huggingface.co/Salesforce/SFR-Embedding-Code-400M_R
 # currently using this: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
 # device = "mps" if torch.backends.mps.is_available() else "cpu"
-device = "cpu"
-MODEL_NAME = "Qwen/Qwen3-Embedding-0.6B"
+# device = "cpu"
+# MODEL_NAME = "Qwen/Qwen3-Embedding-0.6B"
 # embedding_model = HuggingFaceEmbeddings(
 #     model_name=MODEL_NAME, 
 #     model_kwargs={"trust_remote_code": True, "device": device}, 
