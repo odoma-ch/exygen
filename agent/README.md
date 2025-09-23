@@ -1,3 +1,10 @@
+## Pre requisite:
+
+```
+# Remember you should be in the agent folder to run the SPARQL generating agent
+pip install -r requirements.txt
+```
+
 ## Running the agent without a sample file [crucial for demo]:
 
 ```
