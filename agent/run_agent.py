@@ -67,8 +67,8 @@ def setup_rag_environment(path_to_shex, collection_name, k=3):
         if not shex_collection_name in available_collections:
             raise Exception(f"Collection {shex_collection_name} not found")
             
-        if not sample_collection_name in available_collections:
-            raise Exception(f"Collection {sample_collection_name} not found")
+        # if not sample_collection_name in available_collections:
+        #     raise Exception(f"Collection {sample_collection_name} not found")
         
         retriever_tool = CustomShexRetrieverTool(
             vectorstore=Chroma(
