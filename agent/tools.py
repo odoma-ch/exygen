@@ -147,7 +147,7 @@ def validate_sparql_tool(query: str):
         results = g.query(query)
         console.print(f"""```sparql\n{query}\n```""")
     except Exception as e:
-        console.print("Error running the query", style="bold red")
+        console.print(f"Error running the query with the following exception: {e}", style="bold red")
         return f"Rewrite the query given the context and tools and try again, this is the error: {e}"
 
     results_list = list(results)

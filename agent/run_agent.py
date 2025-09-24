@@ -94,7 +94,7 @@ def sparql_chat(state: State, config: RunnableConfig):
     runtime = config["configurable"]["__pregel_runtime"]
     shex_prefixes = runtime.context["shex_prefixes"]
     shex_already_added = any(
-        hasattr(msg, 'type') and msg.type == "system" and msg.content == shex_prefixes 
+        hasattr(msg, "type") and msg.type == "system" and msg.content == shex_prefixes 
         for msg in state["messages"]
     )
 
@@ -181,8 +181,8 @@ if __name__ == "__main__":
                     # tool call message
                     if hasattr(latest_message, "tool_calls") and len(latest_message.tool_calls) > 0:
                         tool_name = latest_message.tool_calls[0]["name"]
-                        if tool_name == "shex_retriever":
-                            continue
+                        # if tool_name == "shex_retriever":
+                        continue
                     # tool result message
                     elif hasattr(latest_message, "type") and latest_message.type == "tool":
                         continue
