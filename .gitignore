@@ -1,3 +1,6 @@
+# remove quagga-agent repo
+quagga-agent/
+
 # Byte-compiled / optimized / DLL files
 generate_sample/ablation_logs/.DS_Store
 __pycache__/
