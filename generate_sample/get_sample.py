@@ -16,15 +16,27 @@ from multiprocessing import Pool, Manager
 from rdflib.plugins.stores import sparqlstore
 
 # import const
-from methods import (
-    get_neighbors,
-    get_neighbors_based_on_semantics,
-    get_degree_of_nodes,
-    triples_to_turtle,
-    get_graph_and_store,
-    get_random_nodes,
-    get_model,
-)
+try:
+    from .methods import (
+        get_neighbors,
+        get_neighbors_based_on_semantics,
+        get_degree_of_nodes,
+        triples_to_turtle,
+        get_graph_and_store,
+        get_random_nodes,
+        get_model,
+    )
+except ImportError:
+    # Fallback for when running as a script from the directory
+    from methods import (
+        get_neighbors,
+        get_neighbors_based_on_semantics,
+        get_degree_of_nodes,
+        triples_to_turtle,
+        get_graph_and_store,
+        get_random_nodes,
+        get_model,
+    )
 
 
 get_bool = lambda x: True if os.getenv(x) == "True" else False

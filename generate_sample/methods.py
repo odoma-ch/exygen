@@ -15,11 +15,19 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoTokenizer, AutoModel
 
-from sparql_queries import (
-    TRIPLET_COUNT_QUERY,
-    RANDOMIZED_NODE_SELECTION_QUERY,
-    LESS_RANDOMIZED_NODE_SELECTION_QUERY,
-)
+try:
+    from .sparql_queries import (
+        TRIPLET_COUNT_QUERY,
+        RANDOMIZED_NODE_SELECTION_QUERY,
+        LESS_RANDOMIZED_NODE_SELECTION_QUERY,
+    )
+except ImportError:
+    # Fallback for when running as a script from the directory
+    from sparql_queries import (
+        TRIPLET_COUNT_QUERY,
+        RANDOMIZED_NODE_SELECTION_QUERY,
+        LESS_RANDOMIZED_NODE_SELECTION_QUERY,
+    )
 
 from dotenv import load_dotenv
 
