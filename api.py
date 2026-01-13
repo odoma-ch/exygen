@@ -12,8 +12,8 @@ from redis import Redis
 from typing import Annotated
 from functools import lru_cache
 
-from tasks import generate_void_task
 from config import ApplicationSettings
+from tasks import generate_void_task, generate_shex_task
 
 
 app = FastAPI(
@@ -131,6 +131,9 @@ async def generate_shex(request: GenerateShexRequest, settings: Annotated[Applic
         "kg_endpoint_url": "https://polifonia.disi.unibo.it/organs/sparql",
     }
     """
+    queue = settings.shex_processing_queue
+    redis_conn = settings.redis_conn
+
     kg_name = request.kg_name
     kg_endpoint_url = request.kg_endpoint_url
     kg_name_formatted = kg_name.replace(" ", "_").lower()
@@ -146,7 +149,6 @@ async def generate_shex(request: GenerateShexRequest, settings: Annotated[Applic
             status_code=404,
         )
     void_content_decoded = void_content.decode("utf-8")
-
 
     try:
         job = queue.enqueue(

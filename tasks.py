@@ -13,6 +13,10 @@ from src.data_models import GenerateVoidRequest, GenerateShexRequest
 from src.shex_converter import extract_shex_from_void
 from src.shex_printer import dict_to_shex_str
 
+from config import ApplicationSettings
+
+settings = ApplicationSettings()
+
 
 async def generate_void_task(
     kg_name: str, endpoint_url: str, select_topk_graphs: bool = False,
@@ -45,7 +49,7 @@ async def generate_void_task(
     with open(void_filename, "r") as file:
         void_content = file.read()
     
-    res = redis_conn.set(redis_void_key, void_content)
+    res = settings.redis_conn.set(redis_void_key, void_content)
     if not res:
         return JSONResponse(
             content={
@@ -69,8 +73,11 @@ async def generate_void_task(
 
 
 async def generate_shex_task(kg_name: str, void_content: str):
+    void_filepath = f"/tmp/void_{kg_name}.ttl"
+    with open(void_filepath, "w+") as file:
+        file.write(void_content)
     class_property_dict, additional_information, namespaces_list = (
-        extract_shex_from_void(void_content)
+        extract_shex_from_void(void_filepath)
     )
     shex_str = dict_to_shex_str(
         class_property_dict,
@@ -82,7 +89,7 @@ async def generate_shex_task(kg_name: str, void_content: str):
     kg_name_formatted = kg_name.replace(" ", "_").lower()
     redis_shex_key = f"shex_description_{kg_name_formatted}"
 
-    res = redis_conn.set(redis_shex_key, shex_str)
+    res = settings.redis_conn.set(redis_shex_key, shex_str)
     if not res:
         return JSONResponse(
             content={
@@ -92,6 +99,10 @@ async def generate_shex_task(kg_name: str, void_content: str):
             },
             status_code=500,
         )
+
+    if os.path.exists(void_filepath):
+        os.remove(void_filepath)
+
     return JSONResponse(
         content={
             "message": f"ShEx description generated from uploaded endpoint: {kg_name}",
