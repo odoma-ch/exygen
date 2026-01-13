@@ -21,8 +21,9 @@ if __name__ == "__main__":
     # Specify queue name
     void_queue = Queue("void_processing_queue", connection=redis_conn, default_timeout=3600)
     shex_queue = Queue("shex_processing_queue", connection=redis_conn, default_timeout=3600)
+    sample_queue = Queue("sample_processing_queue", connection=redis_conn, default_timeout=3600)
     logging.info("Starting the worker for the queues")
     
     # Use SimpleWorker to avoid fork issues (can use Worker in linux environments)
-    worker = SimpleWorker([void_queue, shex_queue], connection=redis_conn)
+    worker = SimpleWorker([void_queue, shex_queue, sample_queue], connection=redis_conn)
     worker.work(burst=False)

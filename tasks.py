@@ -1,7 +1,9 @@
 import os
+import sys
 import shutil
 import logging
 import tldextract
+import subprocess
 from datetime import datetime
 from fastapi.responses import JSONResponse
 from fastapi import FastAPI, Depends, HTTPException, File, Form, UploadFile
@@ -110,3 +112,80 @@ async def generate_shex_task(kg_name: str, void_content: str):
             "redis_shex_key": redis_shex_key,
         }
     )
+
+
+async def generate_kg_sample_task(kg_name: str, endpoint_url: str):
+    """Generate a sample of a knowledge graph."""
+    if not endpoint_url:
+        raise HTTPException(
+            status_code=400,
+            detail="No endpoint URL provided. A KG name and endpoint URL must be provided.",
+        )
+
+    if not check_sparql_endpoint(endpoint_url):
+        raise HTTPException(status_code=400, detail="Invalid SPARQL endpoint URL.")
+
+    kg_name_formatted = kg_name.replace(" ", "_").lower()
+    datetime_str = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
+    output_filename = f"samples/{kg_name_formatted}_sample_{datetime_str}.ttl"
+    
+    script_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "generate_sample", "get_sample.py")
+    
+    # Use default parameters: depth=2, num_nodes=10, batch_size=10, query_type=random
+    cmd = [
+        sys.executable, script_path,
+        "--endpoint", endpoint_url,
+        "--output_filename", output_filename,
+        "--depth", "2",
+        "--num_nodes", "10",
+        "--batch_size", "10",
+        "--query_type", "random",
+    ]
+    
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        output_filepath = os.path.join(os.path.dirname(os.path.dirname(__file__)), "generate_sample", output_filename)
+        
+        if os.path.exists(output_filepath):
+            with open(output_filepath, "r") as file:
+                sample_content = file.read()
+            
+            redis_sample_key = f"kg_sample_{kg_name_formatted}"
+            res = settings.redis_conn.set(redis_sample_key, sample_content)
+            
+            if not res:
+                return JSONResponse(
+                    content={
+                        "message": f"Failed to set the KG sample in Redis for the KG: {kg_name}. Potentially, the Redis connection is not working.",
+                        "kg_name": kg_name,
+                        "redis_sample_key": redis_sample_key,
+                    },
+                    status_code=500,
+                )
+            
+            os.remove(output_filepath)
+            
+            return JSONResponse(
+                content={
+                    "message": f"KG sample generated from uploaded endpoint: {kg_name}",
+                    "endpoint_url": endpoint_url,
+                    "kg_name": kg_name,
+                    "redis_sample_key": redis_sample_key,
+                }
+            )
+        else:
+            return JSONResponse(
+                content={
+                    "message": f"Sample generation completed but output file not found: {output_filepath}",
+                    "kg_name": kg_name,
+                },
+                status_code=500,
+            )
+    except subprocess.CalledProcessError as e:
+        return JSONResponse(
+            content={
+                "message": f"Error generating KG sample: {e.stderr}",
+                "kg_name": kg_name,
+            },
+            status_code=500,
+        )

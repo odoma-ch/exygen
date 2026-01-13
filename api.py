@@ -13,7 +13,7 @@ from typing import Annotated
 from functools import lru_cache
 
 from config import ApplicationSettings
-from tasks import generate_void_task, generate_shex_task
+from tasks import generate_void_task, generate_shex_task, generate_kg_sample_task
 
 
 app = FastAPI(
@@ -174,7 +174,47 @@ async def generate_shex(request: GenerateShexRequest, settings: Annotated[Applic
         )
 
 
-@app.get("/status/{job_id}")
+@app.post("/generate_kg_sample", response_model=GenerateResponse)
+async def generate_kg_sample(request: GenerateShexRequest, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+    """Generate a sample of a knowledge graph.
+    Returns the job ID.
+
+    Example request:
+    {
+        "kg_name": "Polifonia Organs",
+        "kg_endpoint_url": "https://polifonia.disi.unibo.it/organs/sparql",
+    }
+    """
+    queue = settings.sample_processing_queue
+
+    kg_name = request.kg_name
+    kg_endpoint_url = request.kg_endpoint_url
+    
+    try:
+        job = queue.enqueue(
+            generate_kg_sample_task, 
+            kg_name=kg_name, 
+            endpoint_url=kg_endpoint_url
+        )
+        job_id = job.get_id()
+
+        return JSONResponse(
+            content={
+                "message": "KG sample generation job queued for the uploaded endpoint",
+                "job_id": job_id,
+            }
+        )
+    except Exception as e:
+        return JSONResponse(
+            content={
+                "message": "Error queuing the KG sample generation job, due to error: " + str(e),
+                "job_id": None,
+            },
+            status_code=500,
+        )
+
+
+@app.get("/status/{job_id}", response_model=GenerateResponse)
 async def get_job_status(job_id: str, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
     """Get the status of a job in the Redis queue.
     Returns the job status.
@@ -212,3 +252,57 @@ async def get_job_status(job_id: str, settings: Annotated[ApplicationSettings, D
             },
             status_code=200,
         )
+
+
+@app.get("/get_kg_metadata")
+async def get_kg_metadata(request: GenerateShexRequest, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+    """Get the information of a knowledge graph.
+    Returns the VoID and ShEX description of the knowledge graph.
+
+    Example request:
+    {
+        "kg_name": "Polifonia Organs",
+        "kg_endpoint_url": "https://polifonia.disi.unibo.it/organs/sparql",
+    }
+    """
+    kg_name = request.kg_name
+    kg_name_formatted = kg_name.replace(" ", "_").lower()
+
+    redis_conn = settings.redis_conn
+    redis_void_key = f"void_description_{kg_name_formatted}"
+    redis_shex_key = f"shex_description_{kg_name_formatted}"
+
+    redis_void_content = redis_conn.get(redis_void_key)
+    if not redis_void_content:
+        return JSONResponse(
+            content={
+                "message": f"VOID description not found for the KG: {kg_name}. Please generate the VOID description using the /generate_void endpoint first.",
+                "kg_name": kg_name,
+                "redis_void_key": redis_void_key,
+            },
+            status_code=404,
+        )
+    void_content_decoded = redis_void_content.decode("utf-8")
+
+    redis_shex_content = redis_conn.get(redis_shex_key)
+    if not redis_shex_content:
+        return JSONResponse(
+            content={
+                "message": f"ShEx description not found for the KG: {kg_name}. Please generate the ShEx description using the /generate_shex endpoint first.",
+                "kg_name": kg_name,
+                "redis_shex_key": redis_shex_key,
+                "void_content": void_content_decoded,
+            },
+            status_code=404,
+        )
+    shex_content_decoded = redis_shex_content.decode("utf-8")
+
+    return JSONResponse(
+        content={
+            "message": f"Metadata of the KG: {kg_name} retrieved successfully",
+            "kg_name": kg_name,
+            "void_content": void_content_decoded,
+            "shex_content": shex_content_decoded,
+        },
+        status_code=200,
+    )
