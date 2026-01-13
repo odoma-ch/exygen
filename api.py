@@ -255,7 +255,7 @@ async def get_job_status(job_id: str, settings: Annotated[ApplicationSettings, D
 
 
 @app.get("/get_kg_metadata")
-async def get_kg_metadata(request: GenerateShexRequest, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+async def get_kg_metadata(kg_name: str, kg_endpoint_url: str, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
     """Get the information of a knowledge graph.
     Returns the VoID and ShEX description of the knowledge graph.
 
@@ -265,7 +265,6 @@ async def get_kg_metadata(request: GenerateShexRequest, settings: Annotated[Appl
         "kg_endpoint_url": "https://polifonia.disi.unibo.it/organs/sparql",
     }
     """
-    kg_name = request.kg_name
     kg_name_formatted = kg_name.replace(" ", "_").lower()
 
     redis_conn = settings.redis_conn
@@ -285,6 +284,7 @@ async def get_kg_metadata(request: GenerateShexRequest, settings: Annotated[Appl
     void_content_decoded = redis_void_content.decode("utf-8")
 
     redis_shex_content = redis_conn.get(redis_shex_key)
+    # return the partial response code since only void description is available
     if not redis_shex_content:
         return JSONResponse(
             content={
@@ -293,7 +293,7 @@ async def get_kg_metadata(request: GenerateShexRequest, settings: Annotated[Appl
                 "redis_shex_key": redis_shex_key,
                 "void_content": void_content_decoded,
             },
-            status_code=404,
+            status_code=206,
         )
     shex_content_decoded = redis_shex_content.decode("utf-8")
 
