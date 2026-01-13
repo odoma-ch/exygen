@@ -73,7 +73,7 @@ async def generate_void_task(
 
 
 async def generate_shex_task(kg_name: str, void_content: str):
-    void_filepath = f"/tmp/void_{kg_name}.ttl"
+    void_filepath = f"/tmp/void_{kg_name}_{datetime.now().strftime("%Y-%m-%dT%H-%M-%S")}.ttl"
     with open(void_filepath, "w+") as file:
         file.write(void_content)
     class_property_dict, additional_information, namespaces_list = (
