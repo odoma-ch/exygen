@@ -1,6 +1,5 @@
 import uuid
 import random
-from pydantic import BaseModel
 from typing import List, Optional
 from fastapi.responses import JSONResponse
 from fastapi import FastAPI, HTTPException, Depends
@@ -19,6 +18,7 @@ from config import ApplicationSettings
 from src.helper_methods import check_sparql_endpoint
 from generate_sample.sparql_queries import TRIPLET_COUNT_QUERY
 from tasks import generate_void_task, generate_shex_task, generate_kg_sample_task
+from data_models import GenerateVoidRequest, GenerateResponse, GenerateShexRequest, Request
 
 
 app = FastAPI(
@@ -26,29 +26,6 @@ app = FastAPI(
     description="Exygen API for generating VOID and ShEx files from SPARQL endpoints",
     version="1.0.0"
 )
-
-
-class Request(BaseModel):
-    endpoint_url: str
-
-
-class GenerateVoidRequest(BaseModel):
-    kg_name: str
-    kg_endpoint_url: str
-    select_topk_graphs: Optional[bool] = False
-    topk: Optional[int] = 10
-    pick_graphs_from_tail: Optional[bool] = False
-    endpoint_type_checking: Optional[bool] = False
-
-
-class GenerateResponse(BaseModel):
-    message: str
-    job_id: str
-
-
-class GenerateShexRequest(BaseModel):
-    kg_name: str
-    kg_endpoint_url: str
 
 
 @lru_cache
