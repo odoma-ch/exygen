@@ -6,13 +6,18 @@ from fastapi.responses import JSONResponse
 from fastapi import FastAPI, HTTPException, Depends
 
 import time
+import requests
 from rq import Queue
 from rq.job import Job
 from redis import Redis
 from typing import Annotated
 from functools import lru_cache
 
+from rdflib.plugins.stores import sparqlstore
+
 from config import ApplicationSettings
+from src.helper_methods import check_sparql_endpoint
+from generate_sample.sparql_queries import TRIPLET_COUNT_QUERY
 from tasks import generate_void_task, generate_shex_task, generate_kg_sample_task
 
 
@@ -21,20 +26,6 @@ app = FastAPI(
     description="Exygen API for generating VOID and ShEx files from SPARQL endpoints",
     version="1.0.0"
 )
-
-class KnowledgeGraph(BaseModel):
-    id: str # uuid
-    name: str
-    sparql_endpoint: str
-
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "id": "123e4567-e89b-12d3-a456-426614174000",
-                "name": "GESIS",
-                "sparql_endpoint": "https://example.com/sparql",
-            }
-        }
 
 
 class Request(BaseModel):
@@ -58,9 +49,6 @@ class GenerateResponse(BaseModel):
 class GenerateShexRequest(BaseModel):
     kg_name: str
     kg_endpoint_url: str
-
-
-graphs_db = []
 
 
 @lru_cache
@@ -303,6 +291,90 @@ async def get_kg_metadata(kg_name: str, kg_endpoint_url: str, settings: Annotate
             "kg_name": kg_name,
             "void_content": void_content_decoded,
             "shex_content": shex_content_decoded,
+        },
+        status_code=200,
+    )
+
+
+@app.post("/check_num_triplets")
+async def check_num_triplets(request: GenerateShexRequest, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+    """Check the number of triplets in a knowledge graph.
+    Returns the number of triplets by running a simple SPARQL query against the endpoint.
+
+    Example request:
+    {
+        "kg_name": "Polifonia Organs",
+        "kg_endpoint_url": "https://polifonia.disi.unibo.it/organs/sparql",
+    }
+    """
+    kg_name = request.kg_name
+    kg_endpoint_url = request.kg_endpoint_url
+
+    if not check_sparql_endpoint(kg_endpoint_url):
+        return JSONResponse(
+            content={
+                "message": f"Invalid SPARQL endpoint URL for the KG: {kg_name}",
+                "kg_name": kg_name,
+                "kg_endpoint_url": kg_endpoint_url,
+            },
+            status_code=400,
+        )
+
+    try:
+        response = requests.get(
+            kg_endpoint_url,
+            params={"query": TRIPLET_COUNT_QUERY, "format": "json"},
+            headers={"Accept": "application/sparql-results+json"},
+            timeout=30,
+        )
+        response.raise_for_status()
+        result_data = response.json()
+        # Extract the count from SPARQL JSON results format
+        bindings = result_data["results"]["bindings"]
+        if not bindings:
+            raise ValueError("No results returned from SPARQL query")
+        live_num_triplets = int(bindings[0]["count"]["value"])
+    except Exception as e:
+        return JSONResponse(
+            content={
+                "message": f"Error checking the number of triplets for the KG: {kg_name}, due to error: {e}",
+                "kg_name": kg_name,
+                "kg_endpoint_url": kg_endpoint_url,
+            },
+            status_code=500,
+        )
+
+    redis_conn = settings.redis_conn
+    kg_name_formatted = kg_name.replace(" ", "_").lower()
+    redis_num_triplets_key = f"num_triplets_{kg_name_formatted}"
+
+    num_triplets = redis_conn.get(redis_num_triplets_key)
+    if not num_triplets:
+        redis_conn.set(redis_num_triplets_key, live_num_triplets)
+        return JSONResponse(
+            content={
+                "message": f"Number of triplets not found for the KG: {kg_name}. Caching the number of triplets to: {live_num_triplets}.",
+                "kg_name": kg_name,
+                "num_triplets": live_num_triplets,
+            },
+            status_code=200,
+        )
+    num_triplets_decoded = int(num_triplets.decode("utf-8"))
+
+    if live_num_triplets != num_triplets_decoded:
+        return JSONResponse(
+            content={
+                "message": f"Number of triplets for the KG: {kg_name} is: {live_num_triplets} and different from the cached value: {num_triplets_decoded}. Updating the cached value, please run /generate_void and /generate_shex endpoints again.",
+                "kg_name": kg_name,
+                "num_triplets": live_num_triplets,
+            },
+            status_code=200,
+        )
+    return JSONResponse(
+        content={
+            "message": f"Number of triplets for the KG: {kg_name} is: {num_triplets_decoded} and same as before.",
+            "kg_name": kg_name,
+            "num_triplets": num_triplets_decoded,
         },
         status_code=200,
     )
