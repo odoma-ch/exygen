@@ -1,0 +1,5 @@
+- Deploy a Redis DB using the PSNC Helm Chart: https://docs.psnc.pl/pages/viewpage.action?spaceKey=PAAS&title=Redis#tab-HA 
+    - First create a secret which will be used to authenticate with Redis: `oc create secret generic graphchat-redis-secret --from-literal=redis-password='' -n graphia-app1-staging`
+    - Redis deployment options are in the: `redis.yaml` file.
+    - `helm upgrade -i graphchat-redis oci://registry.paas.psnc.pl/helm/redis-simple -f redis.yaml`
+    - Port forwarding the Redis DB for development purposes is recommended: `oc port-forward svc/graphchat-redis-redis-simple-master 6379:6379`
