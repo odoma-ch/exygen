@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exygen-api
+  labels:
+    app: exygen-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: exygen-api
+  template:
+    metadata:
+      labels:
+        app: exygen-api
+    spec:
+      restartPolicy: Always
+      containers:
+      - name: exygen-api
+        tty: true
+        stdin: true
+        image: registry.paas.psnc.pl/graphia/exygen-api:v0.5
+        resources:
+          limits:
+            memory: "8Gi"
+            cpu: "8"
+          requests:
+            memory: "4Gi"
+            cpu: "4"
+        ports:
+        - containerPort: 8000
+          protocol: TCP
+          name: http
+      imagePullSecrets:
+      - name: registry-paas-psnc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: exygen-api-service
+spec:
+  type: ClusterIP
+  selector:
+    app: exygen-api
+  ports:
+    - port: 8000
+      targetPort: 8000
+      protocol: TCP

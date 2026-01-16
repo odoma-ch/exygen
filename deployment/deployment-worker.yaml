@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: graphchat-worker
+  labels:
+    app: graphchat-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: graphchat-worker
+  template:
+    metadata:
+      labels:
+        app: graphchat-worker
+    spec:
+      restartPolicy: Always
+      containers:
+      - name: graphchat-worker
+        tty: true
+        stdin: true
+        image: registry.paas.psnc.pl/graphia/graphchat-worker:v0.2
+        resources:
+          limits:
+            memory: "4Gi"
+            cpu: "4"
+          requests:
+            memory: "2Gi"
+            cpu: "2"
+      imagePullSecrets:
+      - name: registry-paas-psnc
