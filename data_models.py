@@ -12,7 +12,7 @@ class GenerateVoidRequest(BaseModel):
     select_topk_graphs: Optional[bool] = False
     topk: Optional[int] = 10
     pick_graphs_from_tail: Optional[bool] = False
-    endpoint_type_checking: Optional[bool] = False
+    endpoint_type_checking: Optional[bool] = True
 
 
 class GenerateResponse(BaseModel):
