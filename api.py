@@ -65,7 +65,8 @@ async def generate_void(request: GenerateVoidRequest, settings: Annotated[Applic
             endpoint_url=endpoint_url, 
             select_topk_graphs=select_topk_graphs,
             topk=topk, pick_graphs_from_tail=pick_graphs_from_tail, 
-            endpoint_type_checking=endpoint_type_checking
+            endpoint_type_checking=endpoint_type_checking,
+            job_timeout=3600  # 1 hour timeout for long-running void generation tasks
         )
         job_id = job.get_id()
 
@@ -119,7 +120,8 @@ async def generate_shex(request: GenerateShexRequest, settings: Annotated[Applic
         job = queue.enqueue(
             generate_shex_task, 
             kg_name=kg_name, 
-            void_content=void_content_decoded
+            void_content=void_content_decoded,
+            job_timeout=3600  # 1 hour timeout for long-running shex generation tasks
         )
         job_id = job.get_id()
 
@@ -159,7 +161,8 @@ async def generate_kg_sample(request: GenerateShexRequest, settings: Annotated[A
         job = queue.enqueue(
             generate_kg_sample_task, 
             kg_name=kg_name, 
-            endpoint_url=kg_endpoint_url
+            endpoint_url=kg_endpoint_url,
+            job_timeout=3600  # 1 hour timeout for long-running sample generation tasks
         )
         job_id = job.get_id()
 
