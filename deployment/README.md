@@ -5,11 +5,11 @@
     - `helm upgrade -i graphchat-redis oci://registry.paas.psnc.pl/helm/redis-simple -f redis.yaml`
     - Port forwarding the Redis DB for development purposes is recommended: `oc port-forward svc/graphchat-redis-redis-simple-master 6379:6379`
 - Building, pushing the docker image for the worker:
-    - `docker build --platform linux/amd64 -f Dockerfile_worker -t registry.paas.psnc.pl/graphia/graphchat-worker:v0.2 .`
-    - `docker push registry.paas.psnc.pl/graphia/graphchat-worker:v0.2`
+    - `docker build --platform linux/amd64 -f Dockerfile_worker -t registry.paas.psnc.pl/graphia/graphchat-worker:v0.6 .`
+    - `docker push registry.paas.psnc.pl/graphia/graphchat-worker:v0.6`
 - Building, pushing the docker image for the API:
-    - `docker build --platform linux/amd64 -f Dockerfile_api -t registry.paas.psnc.pl/graphia/exygen-api:v0.5 .`
-    - `docker push registry.paas.psnc.pl/graphia/exygen-api:v0.6`
+    - `docker build --platform linux/amd64 -f Dockerfile_api -t registry.paas.psnc.pl/graphia/exygen-api:v0.8 .`
+    - `docker push registry.paas.psnc.pl/graphia/exygen-api:v0.8`
 
 
 ## For setting up the Route:

@@ -19,7 +19,7 @@ spec:
       - name: exygen-api
         tty: true
         stdin: true
-        image: registry.paas.psnc.pl/graphia/exygen-api:v0.5
+        image: registry.paas.psnc.pl/graphia/exygen-api:v0.8
         resources:
           limits:
             memory: "8Gi"
