@@ -23,3 +23,7 @@ class GenerateResponse(BaseModel):
 class GenerateShexRequest(BaseModel):
     kg_name: str
     kg_endpoint_url: str
+
+
+class JobStatusRequest(BaseModel):
+    job_id: str

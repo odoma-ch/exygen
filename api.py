@@ -23,6 +23,7 @@ from data_models import (
     GenerateVoidRequest,
     GenerateResponse,
     GenerateShexRequest,
+    JobStatusRequest,
     Request,
 )
 from tasks import (
@@ -224,11 +225,11 @@ async def generate_kg_sample(
         )
 
 
-@app.get("/status/{job_id}", response_model=GenerateResponse)
-async def get_job_status(
-    job_id: str, settings: Annotated[ApplicationSettings, Depends(get_settings)]
+@app.post("/status", response_model=GenerateResponse)
+async def check_job_status(
+    request: JobStatusRequest, settings: Annotated[ApplicationSettings, Depends(get_settings)]
 ):
-    """Get the status of a job in the Redis queue.
+    """Check the status of a job in the Redis queue.
     Returns the job status.
 
     Example request:
@@ -237,6 +238,7 @@ async def get_job_status(
     }
     """
     redis_conn = settings.redis_conn
+    job_id = request.job_id
 
     job = Job.fetch(job_id, connection=redis_conn)
     if not job.is_finished:
