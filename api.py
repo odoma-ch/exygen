@@ -5,27 +5,42 @@ from fastapi.responses import JSONResponse
 from fastapi import FastAPI, HTTPException, Depends
 
 import time
+import logging
 import requests
 from rq import Queue
 from rq.job import Job
 from redis import Redis
 from typing import Annotated
 from functools import lru_cache
+from rq.exceptions import NoSuchJobError
 
 from rdflib.plugins.stores import sparqlstore
 
 from config import ApplicationSettings
 from src.helper_methods import check_sparql_endpoint
 from generate_sample.sparql_queries import TRIPLET_COUNT_QUERY
-from tasks import generate_void_task, generate_shex_task, generate_kg_sample_task
-from data_models import GenerateVoidRequest, GenerateResponse, GenerateShexRequest, Request
+from data_models import (
+    GenerateVoidRequest,
+    GenerateResponse,
+    GenerateShexRequest,
+    Request,
+)
+from tasks import (
+    generate_void_task,
+    generate_shex_task,
+    generate_kg_sample_task,
+    generate_kg_metadata_task,
+)
 
 
 app = FastAPI(
     title="Exygen API",
     description="Exygen API for generating VOID and ShEx files from SPARQL endpoints",
-    version="1.0.0"
+    version="1.0.0",
 )
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 
 @lru_cache
@@ -34,7 +49,10 @@ def get_settings():
 
 
 @app.post("/generate_void", response_model=GenerateResponse)
-async def generate_void(request: GenerateVoidRequest, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+async def generate_void(
+    request: GenerateVoidRequest,
+    settings: Annotated[ApplicationSettings, Depends(get_settings)],
+):
     """
     Generate a VOID file from a SPARQL endpoint and queue the job in the Redis queue.
     Returns the job ID.
@@ -57,16 +75,22 @@ async def generate_void(request: GenerateVoidRequest, settings: Annotated[Applic
     select_topk_graphs = request.select_topk_graphs
     pick_graphs_from_tail = request.pick_graphs_from_tail
     endpoint_type_checking = request.endpoint_type_checking
-    
+
     try:
+        kg_name_formatted = kg_name.replace(" ", "_").lower()
+        kg_endpoint_url_formatted = (
+            endpoint_url.split("://")[1].replace(" ", "_").lower()
+        )
         job = queue.enqueue(
-            generate_void_task, 
-            kg_name=kg_name, 
-            endpoint_url=endpoint_url, 
+            generate_void_task,
+            kg_name=kg_name,
+            endpoint_url=endpoint_url,
+            job_id=f"void_{kg_name_formatted}_{kg_endpoint_url_formatted}",
             select_topk_graphs=select_topk_graphs,
-            topk=topk, pick_graphs_from_tail=pick_graphs_from_tail, 
+            topk=topk,
+            pick_graphs_from_tail=pick_graphs_from_tail,
             endpoint_type_checking=endpoint_type_checking,
-            job_timeout=3600  # 1 hour timeout for long-running void generation tasks
+            job_timeout=3600,  # 1 hour timeout for long-running void generation tasks
         )
         job_id = job.get_id()
 
@@ -79,7 +103,8 @@ async def generate_void(request: GenerateVoidRequest, settings: Annotated[Applic
     except Exception as e:
         return JSONResponse(
             content={
-                "message": "Error queuing the VOID description job, due to error: " + str(e),
+                "message": "Error queuing the VOID description job, due to error: "
+                + str(e),
                 "job_id": None,
             },
             status_code=500,
@@ -87,7 +112,10 @@ async def generate_void(request: GenerateVoidRequest, settings: Annotated[Applic
 
 
 @app.post("/generate_shex", response_model=GenerateResponse)
-async def generate_shex(request: GenerateShexRequest, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+async def generate_shex(
+    request: GenerateShexRequest,
+    settings: Annotated[ApplicationSettings, Depends(get_settings)],
+):
     """Generate a ShEx file from a VOID description generated from a SPARQL endpoint and queue the job in the Redis queue.
     Returns the job ID.
 
@@ -103,6 +131,9 @@ async def generate_shex(request: GenerateShexRequest, settings: Annotated[Applic
     kg_name = request.kg_name
     kg_endpoint_url = request.kg_endpoint_url
     kg_name_formatted = kg_name.replace(" ", "_").lower()
+    kg_endpoint_url_formatted = (
+        kg_endpoint_url.split("://")[1].replace(" ", "_").lower()
+    )
     redis_void_key = f"void_description_{kg_name_formatted}"
 
     void_content = redis_conn.get(redis_void_key)
@@ -118,10 +149,11 @@ async def generate_shex(request: GenerateShexRequest, settings: Annotated[Applic
 
     try:
         job = queue.enqueue(
-            generate_shex_task, 
-            kg_name=kg_name, 
+            generate_shex_task,
+            kg_name=kg_name,
             void_content=void_content_decoded,
-            job_timeout=3600  # 1 hour timeout for long-running shex generation tasks
+            job_id=f"shex_{kg_name_formatted}_{kg_endpoint_url_formatted}",
+            job_timeout=3600,  # 1 hour timeout for long-running shex generation tasks
         )
         job_id = job.get_id()
 
@@ -134,7 +166,8 @@ async def generate_shex(request: GenerateShexRequest, settings: Annotated[Applic
     except Exception as e:
         return JSONResponse(
             content={
-                "message": "Error queuing the SheX description job, due to error: " + str(e),
+                "message": "Error queuing the SheX description job, due to error: "
+                + str(e),
                 "job_id": None,
             },
             status_code=500,
@@ -142,7 +175,10 @@ async def generate_shex(request: GenerateShexRequest, settings: Annotated[Applic
 
 
 @app.post("/generate_kg_sample", response_model=GenerateResponse)
-async def generate_kg_sample(request: GenerateShexRequest, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+async def generate_kg_sample(
+    request: GenerateShexRequest,
+    settings: Annotated[ApplicationSettings, Depends(get_settings)],
+):
     """Generate a sample of a knowledge graph.
     Returns the job ID.
 
@@ -156,13 +192,18 @@ async def generate_kg_sample(request: GenerateShexRequest, settings: Annotated[A
 
     kg_name = request.kg_name
     kg_endpoint_url = request.kg_endpoint_url
-    
+
     try:
+        kg_name_formatted = kg_name.replace(" ", "_").lower()
+        kg_endpoint_url_formatted = (
+            kg_endpoint_url.split("://")[1].replace(" ", "_").lower()
+        )
         job = queue.enqueue(
-            generate_kg_sample_task, 
-            kg_name=kg_name, 
+            generate_kg_sample_task,
+            kg_name=kg_name,
             endpoint_url=kg_endpoint_url,
-            job_timeout=3600  # 1 hour timeout for long-running sample generation tasks
+            job_id=f"sample_{kg_name_formatted}_{kg_endpoint_url_formatted}",
+            job_timeout=3600,  # 1 hour timeout for long-running sample generation tasks
         )
         job_id = job.get_id()
 
@@ -175,7 +216,8 @@ async def generate_kg_sample(request: GenerateShexRequest, settings: Annotated[A
     except Exception as e:
         return JSONResponse(
             content={
-                "message": "Error queuing the KG sample generation job, due to error: " + str(e),
+                "message": "Error queuing the KG sample generation job, due to error: "
+                + str(e),
                 "job_id": None,
             },
             status_code=500,
@@ -183,7 +225,9 @@ async def generate_kg_sample(request: GenerateShexRequest, settings: Annotated[A
 
 
 @app.get("/status/{job_id}", response_model=GenerateResponse)
-async def get_job_status(job_id: str, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+async def get_job_status(
+    job_id: str, settings: Annotated[ApplicationSettings, Depends(get_settings)]
+):
     """Get the status of a job in the Redis queue.
     Returns the job status.
 
@@ -223,7 +267,11 @@ async def get_job_status(job_id: str, settings: Annotated[ApplicationSettings, D
 
 
 @app.get("/get_kg_metadata")
-async def get_kg_metadata(kg_name: str, kg_endpoint_url: str, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+async def get_kg_metadata(
+    kg_name: str,
+    kg_endpoint_url: str,
+    settings: Annotated[ApplicationSettings, Depends(get_settings)],
+):
     """Get the information of a knowledge graph.
     Returns the VoID and ShEX description of the knowledge graph.
 
@@ -276,8 +324,89 @@ async def get_kg_metadata(kg_name: str, kg_endpoint_url: str, settings: Annotate
     )
 
 
+@app.post("/generate_kg_metadata")
+async def generate_kg_metadata(
+    request: GenerateShexRequest,
+    settings: Annotated[ApplicationSettings, Depends(get_settings)],
+):
+    """Generate the metadata of a knowledge graph.
+    Returns the metadata of the knowledge graph.
+
+    Example request:
+    {
+        "kg_name": "Polifonia Organs",
+        "kg_endpoint_url": "https://polifonia.disi.unibo.it/organs/sparql",
+    }
+    """
+    kg_name = request.kg_name
+    kg_endpoint_url = request.kg_endpoint_url
+
+    kg_name_formatted = kg_name.replace(" ", "_").lower()
+    kg_endpoint_url_formatted = (
+        kg_endpoint_url.split("://")[1].replace(" ", "_").lower()
+    )
+    redis_conn = settings.redis_conn
+    queue = settings.void_processing_queue
+
+    try:
+        void_desc_exists = redis_conn.exists(f"void_description_{kg_name_formatted}")
+        shex_desc_exists = redis_conn.exists(f"shex_description_{kg_name_formatted}")
+        if void_desc_exists and shex_desc_exists:
+            return JSONResponse(
+                content={
+                    "message": f"Metadata of the KG: {kg_name} already generated.",
+                    "kg_name": kg_name,
+                },
+                status_code=200,
+            )
+
+        existing_job = Job.fetch(
+            f"kg_metadata_{kg_name_formatted}_{kg_endpoint_url_formatted}",
+            connection=redis_conn,
+        )
+        return JSONResponse(
+            content={
+                "message": f"Job for generating metadata of the KG: {kg_name} is already in progress.",
+                "job_id": existing_job.get_id(),
+            },
+            status_code=200,
+        )
+    except NoSuchJobError:
+        logging.info(
+            f"Job for generating metadata of the KG: {kg_name} is not in progress. Will start a new job."
+        )
+
+    try:
+        job = queue.enqueue(
+            generate_kg_metadata_task,
+            kg_name=kg_name,
+            endpoint_url=kg_endpoint_url,
+            job_id=f"kg_metadata_{kg_name_formatted}_{kg_endpoint_url_formatted}",
+            job_timeout=3600,  # 1 hour timeout for long-running metadata generation tasks
+        )
+        job_id = job.get_id()
+        return JSONResponse(
+            content={
+                "message": f"Metadata of the KG: {kg_name} generated successfully",
+                "job_id": job_id,
+            },
+            status_code=200,
+        )
+    except Exception as e:
+        return JSONResponse(
+            content={
+                "message": f"Error generating metadata for the KG: {kg_name}: {str(e)}",
+                "kg_name": kg_name,
+            },
+            status_code=500,
+        )
+
+
 @app.post("/check_num_triplets")
-async def check_num_triplets(request: GenerateShexRequest, settings: Annotated[ApplicationSettings, Depends(get_settings)]):
+async def check_num_triplets(
+    request: GenerateShexRequest,
+    settings: Annotated[ApplicationSettings, Depends(get_settings)],
+):
     """Check the number of triplets in a knowledge graph.
     Returns the number of triplets by running a simple SPARQL query against the endpoint.
 

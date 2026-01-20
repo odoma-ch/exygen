@@ -33,9 +33,14 @@ settings = ApplicationSettings()
 
 
 async def generate_void_task(
-    kg_name: str, endpoint_url: str, select_topk_graphs: bool = False,
-    topk: int = 10, pick_graphs_from_tail: bool = False, endpoint_type_checking: bool = False):
-    
+    kg_name: str,
+    endpoint_url: str,
+    select_topk_graphs: bool = False,
+    topk: int = 10,
+    pick_graphs_from_tail: bool = False,
+    endpoint_type_checking: bool = False,
+):
+
     if not endpoint_url:
         raise HTTPException(
             status_code=400,
@@ -62,7 +67,7 @@ async def generate_void_task(
     redis_void_key = f"void_description_{kg_name_formatted}"
     with open(void_filename, "r") as file:
         void_content = file.read()
-    
+
     res = settings.redis_conn.set(redis_void_key, void_content)
     if not res:
         return JSONResponse(
@@ -87,7 +92,9 @@ async def generate_void_task(
 
 
 async def generate_shex_task(kg_name: str, void_content: str):
-    void_filepath = f"/tmp/void_{kg_name}_{datetime.now().strftime("%Y-%m-%dT%H-%M-%S")}.ttl"
+    void_filepath = (
+        f"/tmp/void_{kg_name}_{datetime.now().strftime("%Y-%m-%dT%H-%M-%S")}.ttl"
+    )
     with open(void_filepath, "w+") as file:
         file.write(void_content)
     class_property_dict, additional_information, namespaces_list = (
@@ -124,6 +131,45 @@ async def generate_shex_task(kg_name: str, void_content: str):
             "redis_shex_key": redis_shex_key,
         }
     )
+
+
+async def generate_kg_metadata_task(kg_name: str, endpoint_url: str):
+    """Generate the metadata of a knowledge graph."""
+    try:
+        await generate_void_task(
+            kg_name=kg_name,
+            endpoint_url=endpoint_url,
+            select_topk_graphs=False,
+            topk=10,
+            pick_graphs_from_tail=False,
+            endpoint_type_checking=True,
+        )
+        void_content = settings.redis_conn.get(
+            f"void_description_{kg_name.replace(" ", "_").lower()}"
+        )
+        if not void_content:
+            raise HTTPException(
+                status_code=404,
+                detail=f"VOID description not found for the KG: {kg_name}",
+            )
+        void_content_decoded = void_content.decode("utf-8")
+        await generate_shex_task(kg_name=kg_name, void_content=void_content_decoded)
+        return JSONResponse(
+            content={
+                "message": f"Metadata of the KG: {kg_name} generated successfully",
+                "kg_name": kg_name,
+            },
+            status_code=200,
+        )
+    except Exception as e:
+        logging.error(f"Error generating metadata for the KG: {kg_name}: {str(e)}")
+        return JSONResponse(
+            content={
+                "message": f"Error generating metadata for the KG: {kg_name}: {str(e)}",
+                "kg_name": kg_name,
+            },
+            status_code=500,
+        )
 
 
 async def generate_kg_sample_task(kg_name: str, endpoint_url: str):
@@ -166,7 +212,9 @@ async def generate_kg_sample_task(kg_name: str, endpoint_url: str):
 
         # Process nodes in batches
         num_batches = math.ceil(len(random_nodes) / batch_size)
-        logging.info(f"Processing {len(random_nodes)} nodes in {num_batches} batches of {batch_size}")
+        logging.info(
+            f"Processing {len(random_nodes)} nodes in {num_batches} batches of {batch_size}"
+        )
 
         with Manager() as manager:
             cache_results = manager.dict()
