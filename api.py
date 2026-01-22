@@ -2,6 +2,7 @@ import uuid
 import random
 from typing import List, Optional
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException, Depends
 
 import time
