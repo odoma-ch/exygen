@@ -189,6 +189,7 @@ def extract_shex_from_void(void_file: str, verbose: bool = False) -> tuple[dict,
         A tuple containing the class and property dictionary, the additional information, and the namespaces list
     """
     g = Graph()
+    # takes directly intp account the content of the file as well if supplied with a string
     g.parse(void_file, format="turtle")
 
     used_namespaces = set()
