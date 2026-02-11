@@ -3,6 +3,7 @@ import uuid
 import shutil
 import logging
 import tldextract
+from pathlib import Path
 from fastapi.responses import JSONResponse
 from fastapi import FastAPI, Depends, HTTPException, File, Form, UploadFile
 
@@ -38,7 +39,8 @@ async def generate_void(
                 detail="No file uploaded. In test_file_mode, an RDF file must be provided.",
             )
 
-        data_filepath = f"/tmp/void_{request_id}_{file.filename}"
+        suffix = Path(file.filename).suffix
+        data_filepath = f"/tmp/void_{request_id}{suffix}"
         with open(data_filepath, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 

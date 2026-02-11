@@ -263,7 +263,6 @@ def get_topk_graphs(
         GRAPH ?graph {{
             ?subject ?predicate ?object .
         }}
-        FILTER(STRSTARTS(STR(?graph), "http"))
     }} 
     GROUP BY ?graph
     ORDER BY DESC(?tripletCount)

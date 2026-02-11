@@ -67,7 +67,7 @@ async def run_generator(
         args += [
             f"--from-test-file={filepath}",
             f"--void-file={void_filename}",
-            "--iri-of-void=https://example.org/test/.well-known/void",
+            "--iri-of-void=https://example.org/.well-known/void",
             "--repository=https://example.org/sparql",
             "--max-concurrency=200"
         ]
@@ -84,6 +84,7 @@ async def run_generator(
         void_filename = f"/tmp/void_{datetime_str}_{domain_name}.ttl"
         args += [
             f"-r={repository}",
+            f"-p={repository}",
             f"--void-file={void_filename}",
             f"--iri-of-void=https://rdf.{domain_name}.org/.well-known/void",
             "--max-concurrency=200"

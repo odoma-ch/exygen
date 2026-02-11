@@ -144,12 +144,15 @@ def get_random_nodes(
     return random_nodes
 
 
-def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
+def get_neighbors(
+    node: URIRef, store: sparqlstore.SPARQLStore, max_neighbors: int = None
+):
     """
     Get the neighbors of a node by serializing and looking at both the incoming and outgoing edges.
 
     Args:
       node: The node to get the neighbors of
+      max_neighbors: Maximum number of neighbors to return (None = unlimited)
 
     Returns:
       A list of neighbors
@@ -159,10 +162,15 @@ def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
         logging.error(f"Expected URIRef, got {type(node)}: {node}")
         return []
 
+    if not is_valid_uri(node):
+        logging.error(f"Invalid URI (contains spaces or invalid characters): {node}")
+        return []
+
     max_retries = 3
     retry_delay = 2
     success = False
 
+    limit_clause = f"LIMIT {max_neighbors}" if max_neighbors else ""
     GET_NEIGHBORS_QUERY = f"""
     SELECT DISTINCT ?subject ?predicate ?object
     WHERE {{
@@ -176,14 +184,56 @@ def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
             BIND({node.n3()} AS ?object)
         }}
     }}
+    {limit_clause}
     """
     g = Graph(store=store)
     time.sleep(random.uniform(0.5, 1.0))
 
     for attempt in range(max_retries):
         try:
+            query_start = time.time()
+            limit_msg = f" (max {max_neighbors})" if max_neighbors else ""
+            logging.info(f"🔍 Querying neighbors for {node}{limit_msg}...")
             results = g.query(GET_NEIGHBORS_QUERY)
-            return [(row[0], row[1], row[2]) for row in results]
+
+            # Convert to list to get count for progress bar
+            results_list = list(results)
+            query_time = time.time() - query_start
+            logging.info(
+                f"✓ Query completed in {query_time:.2f}s, received {len(results_list)} results"
+            )
+
+            # Filter out triples with invalid URIs
+            filtered_results = []
+            invalid_count = 0
+
+            # Add progress bar if there are many results
+            iterator = tqdm(
+                results_list,
+                desc=f"Processing {len(results_list)} neighbors",
+                unit="triple",
+                disable=len(results_list) < 100,  # Only show for 100+ results
+            )
+
+            for row in iterator:
+                is_valid = True
+                # Check if subject and object are valid URIs (if they are URIRefs)
+                if isinstance(row[0], URIRef) and not is_valid_uri(row[0]):
+                    is_valid = False
+                    invalid_count += 1
+                if isinstance(row[2], URIRef) and not is_valid_uri(row[2]):
+                    is_valid = False
+                    invalid_count += 1
+
+                if is_valid:
+                    filtered_results.append((row[0], row[1], row[2]))
+
+            if invalid_count > 0:
+                logging.warning(
+                    f"Filtered out {invalid_count} triples with invalid URIs for node {node}"
+                )
+
+            return filtered_results
         except Exception as e:
             if attempt < max_retries - 1:
                 logging.warning(
@@ -198,36 +248,55 @@ def get_neighbors(node: URIRef, store: sparqlstore.SPARQLStore):
                 return []
 
 
-def triples_to_turtle(triples_list: list, output_file: str = None):
+def triples_to_turtle(triples_list: list, output_file: str, use_ntriples: bool = True):
     """
-    Convert a list of RDF triples to Turtle format.
+    Convert a list of RDF triples to N-Triples or Turtle format.
 
     Args:
         triples_list: List of tuples (subject, predicate, object)
-        output_file: Optional file path to save the turtle output
+        output_file: File path to save the output
+        use_ntriples: If True, use N-Triples format (MUCH faster, default=True)
 
     Returns:
-        String containing the Turtle serialization
+        None
     """
-    g = Graph()
+    format_name = "N-Triples" if use_ntriples else "Turtle"
 
-    g.bind("rdf", RDF)
-    g.bind("rdfs", RDFS)
-    g.bind("foaf", FOAF)
-    g.bind("xsd", XSD)
+    logging.info(
+        f"Starting to convert {len(triples_list)} triples to {format_name} format..."
+    )
 
-    for triple in triples_list:
-        subject, predicate, obj = triple
-        g.add((subject, predicate, obj))
-
-    turtle_output = g.serialize(format="turtle")
-
-    if output_file:
+    if use_ntriples:
+        # TRUE STREAMING: Write N-Triples directly without RDFlib graph
+        logging.info("⚡ Using N-Triples format - streaming directly to disk!")
         with open(output_file, "w", encoding="utf-8") as f:
-            f.write(turtle_output)
-        print(f"Turtle output saved to {output_file}")
+            for triple in tqdm(triples_list, desc="Writing N-Triples", unit="triple"):
+                subject, predicate, obj = triple
+                # N-Triples format: <s> <p> <o> .
+                f.write(f"{subject.n3()} {predicate.n3()} {obj.n3()} .\n")
 
-    return turtle_output
+        logging.info(f"✓ N-Triples saved to {output_file}")
+        print(f"N-Triples output saved to {output_file}")
+    else:
+        # Turtle format (slower, builds in memory)
+        logging.info("Using Turtle format (this will take much longer)...")
+        g = Graph()
+        g.bind("rdf", RDF)
+        g.bind("rdfs", RDFS)
+        g.bind("foaf", FOAF)
+        g.bind("xsd", XSD)
+
+        logging.info("Adding triples to graph...")
+        for triple in tqdm(triples_list, desc="Adding triples to graph", unit="triple"):
+            subject, predicate, obj = triple
+            g.add((subject, predicate, obj))
+
+        logging.info(f"Serializing to Turtle format (building in memory)...")
+        with open(output_file, "wb") as f:
+            g.serialize(destination=f, format="turtle")
+
+        logging.info(f"✓ Turtle saved to {output_file}")
+        print(f"Turtle output saved to {output_file}")
 
 
 def get_model(model_name: str = "Qwen/Qwen3-Embedding-0.6B"):
@@ -267,6 +336,11 @@ def get_neighbor_description(tuple_: tuple[URIRef, sparqlstore.SPARQLStore, bool
 
     node, store, add_delay = tuple_
 
+    # Validate URI before processing
+    if isinstance(node, URIRef) and not is_valid_uri(node):
+        logging.warning(f"Skipping invalid URI in get_neighbor_description: {node}")
+        return ""
+
     for attempt in range(max_retries):
         try:
             if add_delay:
@@ -303,7 +377,15 @@ def get_neighbors_based_on_semantics(
     mode: str = "runpod",
 ):
     """Get the neighbors of a node based on the semantics of the neighbors."""
-    nodes_for_embeddings = [node] + neighbors
+    # Filter out invalid URIs from neighbors
+    valid_neighbors = [
+        n for n in neighbors if isinstance(n, URIRef) and is_valid_uri(n)
+    ]
+    invalid_count = len(neighbors) - len(valid_neighbors)
+    if invalid_count > 0:
+        logging.warning(f"Filtered out {invalid_count} invalid neighbor URIs")
+
+    nodes_for_embeddings = [node] + valid_neighbors
     with ThreadPoolExecutor(max_workers=workers_num_for_query) as executor:
         neighborhood_descriptions = list(
             tqdm(
@@ -404,6 +486,26 @@ def get_neighbors_based_on_semantics(
     return selected_neighbors if len(selected_neighbors) > 0 else neighbors
 
 
+def is_valid_uri(uri_ref: URIRef) -> bool:
+    """
+    Check if a URIRef is a valid URI (no spaces, proper format).
+
+    Args:
+        uri_ref: The URIRef to validate
+
+    Returns:
+        True if valid, False otherwise
+    """
+    uri_str = str(uri_ref)
+    # Check for spaces and other invalid characters
+    if " " in uri_str or "\n" in uri_str or "\r" in uri_str or "\t" in uri_str:
+        return False
+    # Check if it's not empty
+    if not uri_str or uri_str.strip() == "":
+        return False
+    return True
+
+
 def get_degree_of_nodes(
     neighbors: list,
     store: sparqlstore.SPARQLStore,
@@ -412,13 +514,26 @@ def get_degree_of_nodes(
     """Get the degree of nodes in the neighbors list."""
     nodes = []
     degree_results = []
+    invalid_uris = []
 
     for row in neighbors:
         # do not consider if the node is a literal or blank node
         if isinstance(row[0], URIRef):
-            nodes.append(f"<{row[0]}>")
+            if is_valid_uri(row[0]):
+                nodes.append(f"<{row[0]}>")
+            else:
+                invalid_uris.append(str(row[0]))
         if isinstance(row[2], URIRef):
-            nodes.append(f"<{row[2]}>")
+            if is_valid_uri(row[2]):
+                nodes.append(f"<{row[2]}>")
+            else:
+                invalid_uris.append(str(row[2]))
+
+    if invalid_uris:
+        logging.warning(
+            f"Filtered out {len(invalid_uris)} invalid URIs with spaces or invalid characters"
+        )
+        logging.debug(f"Sample invalid URIs: {invalid_uris[:5]}")
 
     nodes_set = list(set(nodes))
     g = Graph(store=store)
@@ -426,7 +541,7 @@ def get_degree_of_nodes(
     for i in tqdm(range(0, len(nodes_set), offset), desc="Getting degree of nodes"):
         nodes_str = " ".join(nodes_set[i : i + offset])
         degree_query = f"""
-        SELECT ?node (COUNT(?connection) as ?degree) 
+        SELECT ?node (COUNT(*) as ?degree) 
         WHERE {{
             VALUES ?node {{ {nodes_str} }}
             {{
