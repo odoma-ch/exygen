@@ -39,6 +39,10 @@ app = FastAPI(
     title="Exygen API",
     description="Exygen API for generating VOID and ShEx files from SPARQL endpoints",
     version="1.0.0",
+    license_info={
+        "name": "Proprietary - Copyright (c) 2026 Odoma Sàrl",
+        "url": "https://github.com/odoma-ch/exygen/blob/main/LICENSE",
+    }
 )
 
 app.add_middleware(
