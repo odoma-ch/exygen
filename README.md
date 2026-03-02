@@ -1,7 +1,11 @@
 # ques-to-kg
 Question to KG exploration task
 
-# Project Name
+## License
+
+This repository is proprietary and confidential.
+
+See [LICENSE](https://github.com/odoma-ch/exygen/blob/main/LICENSE) for details.
 
 ## Requirements
 
