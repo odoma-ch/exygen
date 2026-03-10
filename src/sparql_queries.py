@@ -27,6 +27,34 @@ WHERE {
 }
 """
 
+OPTIMIZED_SPARQL_QUERY_GET_CLASS_PROPERTY_DATATYPE = """
+SELECT ?class ?property ?datatype ?objectClass
+WHERE {
+  # Get classes from datasets
+  ?classDataset a void:Dataset ;
+               void:class ?class .
+  
+  # Optional property information
+  OPTIONAL {
+    ?classDataset void:propertyPartition ?propertyPartition .
+    ?propertyPartition a void:Dataset ;
+                      void:property ?property .
+    
+    # Optional datatype information
+    OPTIONAL {
+      ?propertyPartition void_ext:datatypePartition ?datatypePartition .
+      ?datatypePartition void_ext:datatype ?datatype .
+    }
+    
+    # Optional object class information
+    OPTIONAL {
+      ?propertyPartition void:classPartition ?objectClassPartition .
+      ?objectClassPartition void:class ?objectClass .
+    }
+  }
+}
+"""
+
 
 SPARQL_QUERY_TO_GET_CITIES_AND_COUNTRIES = """
 SELECT DISTINCT ?city ?cityLabel ?country ?countryLabel
