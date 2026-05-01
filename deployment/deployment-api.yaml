@@ -19,7 +19,17 @@ spec:
       - name: exygen-api
         tty: true
         stdin: true
-        image: registry.paas.psnc.pl/graphia/exygen-api:v0.10
+        image: registry.paas.psnc.pl/graphia/exygen-api:v0.12
+        env:
+        - name: REDIS_HOST
+          value: graphchat-redis-redis-simple-master
+        - name: REDIS_PORT
+          value: "6379"
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: graphchat-redis-secret
+              key: redis-password
         resources:
           limits:
             memory: "8Gi"
