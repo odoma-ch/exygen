@@ -42,7 +42,7 @@ spec:
           protocol: TCP
           name: http
       imagePullSecrets:
-      - name: registry-paas-psnc
+      - name: graphia-cluster-pull
 ---
 apiVersion: v1
 kind: Service
