@@ -5,6 +5,7 @@ import rdflib
 import logging
 import requests
 import tldextract
+from tqdm import tqdm
 from collections import defaultdict
 
 from datetime import datetime
@@ -12,7 +13,7 @@ from rdflib import Namespace, URIRef, Graph
 from urllib.parse import urldefrag, urlparse
 
 from src.shex_printer import dict_to_shex_str
-from src.sparql_queries import SPARQL_QUERY_GET_CLASS_PROPERTY_DATATYPE
+from src.sparql_queries import OPTIMIZED_SPARQL_QUERY_GET_CLASS_PROPERTY_DATATYPE
 
 from dotenv import load_dotenv
 
@@ -227,7 +228,7 @@ def extract_shex_from_void(void_file: str, verbose: bool = False) -> tuple[dict,
         sparql_query += f"PREFIX {prefix}:     <{namespace}>\n"
 
     # get all the class, property, datatype and object partitions
-    sparql_query += SPARQL_QUERY_GET_CLASS_PROPERTY_DATATYPE
+    sparql_query += OPTIMIZED_SPARQL_QUERY_GET_CLASS_PROPERTY_DATATYPE
     results = g.query(sparql_query)
 
     void_uris = set()

@@ -78,6 +78,7 @@ def run_sample_for_node(
     prune_percentage: float,
     similarity_threshold: float,
     sample_low_degree_nodes: bool,
+    max_neighbors: int = None,
 ) -> None:
     logging.info(f"Node {node} with type: {type(node)} is starting")
     walks = set()
@@ -95,9 +96,16 @@ def run_sample_for_node(
 
             node_data = cache_results.get(node, {})
             if "neighbors" not in node_data:
-                neighbors = get_neighbors(node, store)
+                logging.info(f"Fetching neighbors for node {node}...")
+                neighbors = get_neighbors(node, store, max_neighbors=max_neighbors)
                 node_data["neighbors"] = neighbors
                 cache_results[node] = node_data
+                limit_msg = (
+                    f" (limited to {max_neighbors})"
+                    if max_neighbors and len(neighbors) == max_neighbors
+                    else ""
+                )
+                logging.info(f"✓ Fetched {len(neighbors)} neighbors{limit_msg}")
             else:
                 logging.info(f"Using cached neighbors for node {node}")
                 neighbors = node_data["neighbors"]
@@ -108,6 +116,9 @@ def run_sample_for_node(
                 representative_sample.extend(neighbors)
 
                 if CHOOSE_BY_WEIGHTS:
+                    logging.info(
+                        f"Computing predicate weights for {len(neighbors)} neighbors..."
+                    )
                     weights = get_predicates_weights(
                         [_[1] for _ in representative_sample], [_[1] for _ in neighbors]
                     )
@@ -117,6 +128,9 @@ def run_sample_for_node(
                         : int(len(neighbors) * (1 - prune_percentage))
                     ]
                     neighbors = [neighbors[i] for i in selected_indices_for_walk]
+                    logging.info(
+                        f"✓ Pruned to {len(neighbors)} neighbors ({(1-prune_percentage)*100:.0f}% kept)"
+                    )
 
                 if SELECTIVELY_CHOOSE_BY_DEGREE:
                     # top_n = 15
@@ -164,11 +178,17 @@ def run_sample_for_node(
                         walks.add(n)
                 else:
                     # make every subject and object a node for starting the next walk
+                    nodes_added = 0
                     for n in neighbors:
                         if isinstance(n[0], (URIRef, BNode)):
                             walks.add(n[0])
+                            nodes_added += 1
                         if isinstance(n[2], (URIRef, BNode)):
                             walks.add(n[2])
+                            nodes_added += 1
+                    logging.info(
+                        f"✓ Added {nodes_added} nodes to walk queue (current queue size: {len(walks)})"
+                    )
 
     logging.info(
         f"Node {node} exploration has finished with sample size at: {len(representative_sample)}"
@@ -264,6 +284,17 @@ if __name__ == "__main__":
         type=float,
         default=0.8,
     )
+    parser.add_argument(
+        "--max_neighbors",
+        help="Maximum number of neighbors to fetch per node (prevents hub node slowdown)",
+        type=int,
+        default=None,
+    )
+    parser.add_argument(
+        "--use_turtle",
+        action="store_true",
+        help="Use Turtle format (slower, smaller file). Default is N-Triples (faster, larger file)",
+    )
 
     parser.add_argument("--endpoint", help="Endpoint of the graph", required=True)
     args = parser.parse_args()
@@ -291,6 +322,7 @@ if __name__ == "__main__":
     num_nodes = args.num_nodes
     query_type = args.query_type
     ablation_mode = args.ablation_mode
+    max_neighbors = args.max_neighbors
     prune_percentage = args.prune_percentage
     similarity_threshold = args.similarity_threshold
     sample_low_degree_nodes = args.sample_low_degree_nodes
@@ -353,6 +385,7 @@ if __name__ == "__main__":
                             prune_percentage,
                             similarity_threshold,
                             sample_low_degree_nodes,
+                            max_neighbors,
                         )
                         for _node in batch_nodes
                     ],
@@ -380,12 +413,11 @@ if __name__ == "__main__":
 
     start_time = datetime.now()
     logging.info(f"Total number of triples found: {len(final_samples)}")
-    output_file = (
-        args.output_filename
-        if os.path.isabs(args.output_filename)
-        else os.path.join(os.path.dirname(os.path.dirname(__file__)), args.output_filename)
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    use_ntriples = not args.use_turtle  # Default to N-Triples (faster)
+    triples_to_turtle(
+        final_samples, f"{script_dir}/{args.output_filename}", use_ntriples=use_ntriples
     )
-    triples_to_turtle(final_samples, output_file)
     end_time = datetime.now()
     logging.info(
         f"Time taken to save the representative sample: {end_time - start_time}"
