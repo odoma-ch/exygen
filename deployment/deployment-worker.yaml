@@ -20,6 +20,16 @@ spec:
         tty: true
         stdin: true
         image: registry.paas.psnc.pl/graphia/graphchat-worker:v0.6
+        env:
+        - name: REDIS_HOST
+          value: graphchat-redis-redis-simple-master
+        - name: REDIS_PORT
+          value: "6379"
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: graphchat-redis-secret
+              key: redis-password
         resources:
           limits:
             memory: "4Gi"

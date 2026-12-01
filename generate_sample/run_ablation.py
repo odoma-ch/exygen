@@ -42,7 +42,7 @@ def run_ablation_brute_force(endpoint: str, domain_name: str, endpoint_nodes: di
     for choose_by_weights in [False, True]:
         for depth in [1, 2]:
             for num in endpoint_nodes[endpoint]:
-                base_filename = f"generate_sample/samples/{domain_name}_{user_suffix}_{depth}_{num}_CBW={choose_by_weights}"
+                base_filename = f"samples/{domain_name}_{user_suffix}_{depth}_{num}_CBW={choose_by_weights}"
 
                 full_command = None
                 if choose_by_weights:
@@ -137,14 +137,17 @@ def run_ablation_semantic_based(endpoint: str, domain_name: str, endpoint_nodes:
     """
     list_of_commands = []
     for hybrid_sem_degree_flag in [False, True]:
-        for depth in [2]:
-            for num in ["20", "40"]:
+        for depth in [2, 3]:
+            for num in ["10", "20", "40"]:
                 base_filename = f"generate_sample/samples/{domain_name}_{user_suffix}_{depth}_{num}_HSD={hybrid_sem_degree_flag}"
 
-                for top_n in [20]:
-                    for prune_perc in [0.50, 0.75]:
+                for top_n in [10, 20, 40]:
+                    for prune_perc in [0.25, 0.50, 0.75]:
                         for sim_threshold in [0.6, 0.8]:
                             filename = f"{base_filename}_PP={prune_perc}_TOPN={top_n}_ST={sim_threshold}"
+                            if os.path.exists(f"{filename}.ttl"):
+                                print(f"Skipping (already exists): {filename}")
+                                continue
                             full_command = f'''
                             export CHOOSE_BY_WEIGHTS=True \
                                 HYBRID_SEMANTIC_AND_DEGREE={hybrid_sem_degree_flag} \
@@ -267,9 +270,9 @@ def get_report(filepath: str) -> None:
 
 if __name__ == "__main__":
     # Run the ablation for the OpenCitations Meta endpoint (brute force)
-    endpoint = "https://sparql.opencitations.net/meta"
+    endpoint = "https://data.gesis.org/gesiskg/sparql"
     endpoint_nodes, predicate_ground_truth, total_triplet_count, domain_name = get_endpoint_info(endpoint, False)
-    list_of_commands, domain_name, triplet_count = run_ablation_semantic_based(
-        endpoint, domain_name, endpoint_nodes, predicate_ground_truth, total_triplet_count, 2, "meta")
-    logging.info(f"Running {len(list_of_commands)} scenarios")
-    run_commands(list_of_commands, endpoint, domain_name, "meta", triplet_count)
+    # list_of_commands, domain_name, triplet_count = run_ablation_semantic_based(
+    #     endpoint, domain_name, endpoint_nodes, predicate_ground_truth, total_triplet_count, 2, "gesis")
+    # logging.info(f"Running {len(list_of_commands)} scenarios")
+    # run_commands(list_of_commands, endpoint, domain_name, "meta", triplet_count)

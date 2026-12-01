@@ -7,6 +7,7 @@ import requests
 from tqdm import tqdm
 from datetime import datetime
 from rdflib import Graph, URIRef
+from SPARQLWrapper import SPARQLWrapper, JSON
 from rdflib.plugins.stores import sparqlstore
 from concurrent.futures import ThreadPoolExecutor
 from rdflib.namespace import RDF, RDFS, FOAF, XSD
@@ -223,6 +224,9 @@ def triples_to_turtle(triples_list: list, output_file: str = None):
     turtle_output = g.serialize(format="turtle")
 
     if output_file:
+        output_dir = os.path.dirname(output_file)
+        if output_dir:
+            os.makedirs(output_dir, exist_ok=True)
         with open(output_file, "w", encoding="utf-8") as f:
             f.write(turtle_output)
         print(f"Turtle output saved to {output_file}")
@@ -464,3 +468,65 @@ def get_degree_of_nodes(
     # take the neighbors with the highest degree and then return the neighbors
     sorted_results = sorted(degree_results, key=lambda x: int(x[1]), reverse=True)
     return [t[0] for t in sorted_results]
+
+
+def get_predicate_report(endpoint: str, ttl_file: str):
+    g = Graph()
+    g.parse(ttl_file, format="turtle")
+
+    ttl_query = """
+    SELECT DISTINCT ?p
+    WHERE { ?s ?p ?o . }
+    """
+    ttl_predicates = set(str(row.p) for row in g.query(ttl_query))
+
+    sparql = SPARQLWrapper(endpoint)
+    sparql.setQuery("""
+    SELECT ?p (COUNT(*) AS ?count)
+    WHERE { ?s ?p ?o . }
+    GROUP BY ?p
+    ORDER BY DESC(?count)
+    """)
+    sparql.setReturnFormat(JSON)
+    results = sparql.query().convert()
+
+    in_ttl = {}
+    not_in_ttl = {}
+
+    for row in results["results"]["bindings"]:
+        pred = row["p"]["value"]
+        count = int(row["count"]["value"])
+        if pred in ttl_predicates:
+            in_ttl[pred] = count
+        else:
+            not_in_ttl[pred] = count
+
+    total_endpoint = sum(in_ttl.values()) + sum(not_in_ttl.values())
+    total_in_ttl = sum(in_ttl.values())
+    total_not_in_ttl = sum(not_in_ttl.values())
+
+    print("=" * 60)
+    print(f"{'PREDICATES IN TTL SAMPLE':^60}")
+    print("=" * 60)
+    for pred, count in sorted(in_ttl.items(), key=lambda x: -x[1]):
+        coverage = (count / total_endpoint) * 100
+        print(f"  {pred}")
+        print(f"    triples: {count:,}  ({coverage:.2f}% of total)")
+
+    print()
+    print("=" * 60)
+    print(f"{'PREDICATES NOT IN TTL SAMPLE':^60}")
+    print("=" * 60)
+    for pred, count in sorted(not_in_ttl.items(), key=lambda x: -x[1]):
+        coverage = (count / total_endpoint) * 100
+        print(f"  {pred}")
+        print(f"    triples: {count:,}  ({coverage:.2f}% of total)")
+
+    print()
+    print("=" * 60)
+    print(f"{'SUMMARY':^60}")
+    print("=" * 60)
+    print(f"  Total triples in endpoint:       {total_endpoint:,}")
+    print(f"  Triples covered by TTL sample:   {total_in_ttl:,}  ({(total_in_ttl/total_endpoint)*100:.2f}%)")
+    print(f"  Triples NOT in TTL sample:       {total_not_in_ttl:,}  ({(total_not_in_ttl/total_endpoint)*100:.2f}%)")
+    print(f"  Predicates in TTL:               {len(in_ttl)}")

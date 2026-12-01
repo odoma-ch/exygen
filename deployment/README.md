@@ -8,8 +8,8 @@
     - `docker build --platform linux/amd64 -f Dockerfile_worker -t registry.paas.psnc.pl/graphia/graphchat-worker:v0.6 .`
     - `docker push registry.paas.psnc.pl/graphia/graphchat-worker:v0.6`
 - Building, pushing the docker image for the API:
-    - `docker build --platform linux/amd64 -f Dockerfile_api -t registry.paas.psnc.pl/graphia/exygen-api:v0.10 .`
-    - `docker push registry.paas.psnc.pl/graphia/exygen-api:v0.10`
+    - `docker build --platform linux/amd64 -f Dockerfile_api -t registry.paas.psnc.pl/graphia/exygen-api:v0.13 .`
+    - `docker push registry.paas.psnc.pl/graphia/exygen-api:v0.13`
 
 
 ## For setting up the Route:

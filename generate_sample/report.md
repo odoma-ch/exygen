@@ -57,7 +57,7 @@ For a more detailed and for all the JSON ablation keys, one can look here: `gene
 | 2    | 60    | 2     | 50%     | Brute force              | 12.0       | 316,811         | 70 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
 | 3    | 80    | 2     | 50%     | Brute force              | 17.1       | 316,811         | 69 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
 | 4    | 40    | 2     | 50%     | Semantic < 0.8           | 5.1        | 214,972         | 64 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
-| 5    | 60    | 2     | 50%     | Semantic < 0.8           | 8.4        | 373, 242        | 68 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
+| 5    | 60    | 2     | 50%     | Semantic < 0.8           | 8.4        | 373,242         | 68 (largest: https://data.gesis.org/gesiskg/schema/variableType)                       |
 | 6    | 40    | 2     | 25%     | Semantic < 0.8           | 31.4       | 1,338,434       | 70 (largest: https://data.gesis.org/gesiskg/schema/variableInterviewInstructions)      |
 | 7    | 40    | 2     | 60%     | TopN=15, low 15 degree   | 3.3        | 264,037         | 71 (largest: https://data.gesis.org/gesiskg/schema/variableInterviewInstructions)      |
 | 8    | 50    | 2     | 50%     | TopN=20, low 20 degree   | 8.3        | 337,868         | 64 (largest: https://data.gesis.org/gesiskg/schema/linksLabel)                         |

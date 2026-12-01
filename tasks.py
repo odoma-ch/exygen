@@ -39,6 +39,7 @@ async def generate_void_task(
     topk: int = 10,
     pick_graphs_from_tail: bool = False,
     endpoint_type_checking: bool = False,
+    specific_named_graphs: list[str] = None,
 ):
 
     if not endpoint_url:
@@ -60,6 +61,7 @@ async def generate_void_task(
         topk=topk,
         pick_graphs_from_tail=pick_graphs_from_tail,
         endpoint_type_checking=endpoint_type_checking,
+        specific_named_graphs=specific_named_graphs,
     )
 
     # datetime = str(datetime.now().strftime("%Y-%m-%dT%H-%M-%S"))
@@ -143,6 +145,7 @@ async def generate_kg_metadata_task(kg_name: str, endpoint_url: str):
             topk=10,
             pick_graphs_from_tail=False,
             endpoint_type_checking=True,
+            specific_named_graphs=None,
         )
         void_content = settings.redis_conn.get(
             f"void_description_{kg_name.replace(" ", "_").lower()}"

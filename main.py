@@ -26,6 +26,7 @@ async def generate_void(
     topk: int = Form(10),
     pick_graphs_from_tail: bool = Form(False),
     endpoint_type_checking: bool = Form(False),
+    specific_named_graphs: list[str] = Form(None),
 ):
     """Generate a VOID file from an RDF file or a SPARQL endpoint"""
     request_id = str(uuid.uuid4())
@@ -43,7 +44,7 @@ async def generate_void(
             shutil.copyfileobj(file.file, buffer)
 
         logging.info(f"Running generator with test_file_mode: {test_file_mode}")
-        void_filename = await run_generator(test_file_mode=True, filepath=data_filepath)
+        void_filename = await run_generator(test_file_mode=True, filepath=data_filepath, specific_named_graphs=specific_named_graphs)
         os.remove(data_filepath)
         return JSONResponse(
             content={
@@ -73,6 +74,7 @@ async def generate_void(
             topk=topk,
             pick_graphs_from_tail=pick_graphs_from_tail,
             endpoint_type_checking=endpoint_type_checking,
+            specific_named_graphs=specific_named_graphs,
         )
 
         return JSONResponse(

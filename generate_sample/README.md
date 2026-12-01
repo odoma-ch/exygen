@@ -30,5 +30,5 @@
 
     - For OpenCitations Meta:
         ```
-        export CHOOSE_BY_WEIGHTS=True HYBRID_SEMANTIC_AND_DEGREE=False SELECTIVELY_CHOOSE_BY_DEGREE=False SELECTIVELY_CHOOSE_BY_SIMILARITY=False && python generate_sample/get_sample.py --num_nodes 20 --batch_size 2 --query_type "less_random" --depth 2 --output_filename "samples/opencitations_meta_2_20_PP=0.25.ttl" --prune_percentage 0.25 --endpoint "https://sparql.opencitations.net/meta"
+        export CHOOSE_BY_WEIGHTS=True HYBRID_SEMANTIC_AND_DEGREE=False SELECTIVELY_CHOOSE_BY_DEGREE=False SELECTIVELY_CHOOSE_BY_SIMILARITY=False && python generate_sample/get_sample.py --num_nodes 20 --batch_size 2 --query_type "less_random" --depth 2 --output_filename "samples/opencitations_meta_2_20_PP=0.25.ttl" --prune_percentage 0.25 --endpoint "https://sparql.opencitations.net/meta" --ablation_mode --file_suffix opencitations
         ```

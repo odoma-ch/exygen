@@ -178,8 +178,7 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
     endpoint_type = None
     try:
         g = rdflib.Graph()
-        query = g.query(
-            f"""
+        query = g.query(f"""
             PREFIX ql: <http://qlever.cs.uni-freiburg.de/ql#>
 
             SELECT *
@@ -190,8 +189,7 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
             }}
             }}
             LIMIT 1
-            """
-        )
+            """)
         result = list(query)
         endpoint_type = "qlever"
     except Exception as e:
@@ -200,6 +198,8 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
     # reference: https://stackoverflow.com/questions/18602243/sparql-calculating-the-difference-between-two-date
     virtuoso_queries = [
         """
+        PREFIX bif: <http://www.openlinksw.com/schemas/bif#>
+
         SELECT ?s ?o 
         WHERE { 
             ?s ?p ?o . 
@@ -208,12 +208,12 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
         LIMIT 1
         """,
         """
-        SELECT ?s (bif:datediff("day", ?o, now()) as ?diff)
+        PREFIX bif: <http://www.openlinksw.com/schemas/bif#>
+
+        SELECT ?version 
         WHERE { 
-            ?s ?p ?o . 
-            FILTER(DATATYPE(?o) = xsd:dateTime)
-        } 
-        LIMIT 1
+            BIND(bif:sys_stat("st_dbms_name") AS ?version)
+        }
         """,
     ]
     virtuoso_results = []
@@ -225,7 +225,9 @@ def check_endpoint_type(endpoint_uri: str) -> bool:
                 timeout=30,
                 headers={"Accept": "application/sparql-results+json"},
             )
-            virtuoso_results.append(response.status_code == 200 and "Yasgui" not in response.text)
+            virtuoso_results.append(
+                response.status_code == 200 and "Yasgui" not in response.text
+            )
         except Exception as e:
             virtuoso_results.append(False)
             logging.error(f"Virtuoso query {i+1} failed: {e}")

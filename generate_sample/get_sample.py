@@ -380,8 +380,12 @@ if __name__ == "__main__":
 
     start_time = datetime.now()
     logging.info(f"Total number of triples found: {len(final_samples)}")
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    triples_to_turtle(final_samples, f"{script_dir}/{args.output_filename}")
+    output_file = (
+        args.output_filename
+        if os.path.isabs(args.output_filename)
+        else os.path.join(os.path.dirname(os.path.dirname(__file__)), args.output_filename)
+    )
+    triples_to_turtle(final_samples, output_file)
     end_time = datetime.now()
     logging.info(
         f"Time taken to save the representative sample: {end_time - start_time}"

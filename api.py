@@ -89,6 +89,7 @@ async def generate_void(
     select_topk_graphs = request.select_topk_graphs
     pick_graphs_from_tail = request.pick_graphs_from_tail
     endpoint_type_checking = request.endpoint_type_checking
+    specific_named_graphs = request.specific_named_graphs
 
     try:
         kg_name_formatted = kg_name.replace(" ", "_").lower()
