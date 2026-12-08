@@ -1,17 +1,15 @@
 # Exygen
 
-Exygen is an API-first service for generating and retrieving metadata for SPARQL knowledge graphs, including:
+EXYGEN (EXplore Your Graphs ENgine) helps you understand and query large SPARQL knowledge graphs (KGs). Given a SPARQL endpoint, it automatically generates structured metadata that describes the graph:
 
-- VoID descriptions
-- ShEx schemas
-- Knowledge graph samples
+- **VoID descriptions**: dataset-level statistics and per-class/predicate partitions.
+- **ShEx schemas**: concise, human-readable shapes that describe each class's properties, cardinalities and value types.
+- **KG samples**: representative subgraphs that preserve predicate diversity, used to generate metadata for graphs too large to query in full.
 
-The public API documentation (Swagger UI) is available at:
+This metadata gives LLMs the schema context they need to write SPARQL queries over a KG without fine-tuning. For very large graphs, sampling reduces metadata generation time dramatically (e.g. from 64 minutes to 11 seconds on OpenCitations Meta) and is the only feasible option for schema-rich graphs such as the ORKG. EXYGEN works with several triple stores, including Virtuoso and QLever. For details, see the [paper](https://doi.org/10.83095/ceurws_04312_009).
+
+EXYGEN is delivered as an API service (FastAPI + Redis + RQ worker). The public API documentation (Swagger UI) is available at:
 [https://exygen.graphia-ssh.eu/docs](https://exygen.graphia-ssh.eu/docs)
-
-## What changed
-
-This project is now primarily shipped and consumed as an API service (FastAPI + Redis + RQ worker), not as a script-first tool.
 
 ![EXygen architecture and usage diagram](extra/EXYGEN_H.png)
 
@@ -29,9 +27,10 @@ Main API endpoints include:
 
 Most generation endpoints are asynchronous and return a `job_id`. Use `POST /status` to poll job progress.
 
-## Quick start (local development)
+<details>
+<summary><b>Quick start (local development)</b></summary>
 
-### 1) Requirements
+#### 1) Requirements
 
 - Python `3.12`
 - Redis
@@ -43,7 +42,7 @@ Install Python dependencies:
 pip install -r requirements.txt
 ```
 
-### 2) Configure environment
+#### 2) Configure environment
 
 Create a local `.env` file with:
 
@@ -54,7 +53,7 @@ REDIS_PASSWORD=
 VERBOSE_FLAG=
 ```
 
-### 3) Start Redis
+#### 3) Start Redis
 
 Run Redis locally (example):
 
@@ -62,13 +61,13 @@ Run Redis locally (example):
 redis-server
 ```
 
-### 4) Start the API
+#### 4) Start the API
 
 ```bash
 uvicorn api:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 5) Start the worker
+#### 5) Start the worker
 
 In a second terminal:
 
@@ -76,12 +75,15 @@ In a second terminal:
 python worker.py
 ```
 
-### 6) Open docs
+#### 6) Open docs
 
 - Local: `http://localhost:8000/docs`
 - Hosted: [https://exygen.graphia-ssh.eu/docs](https://exygen.graphia-ssh.eu/docs)
 
-## Minimal request examples
+</details>
+
+<details>
+<summary><b>Minimal request examples</b></summary>
 
 Generate VoID:
 
@@ -113,7 +115,10 @@ Check job status:
 }
 ```
 
-## Full request examples (`curl`)
+</details>
+
+<details>
+<summary><b>Full request examples (curl)</b></summary>
 
 Set a base URL first:
 
@@ -166,7 +171,10 @@ curl -G "$BASE_URL/get_kg_metadata" \
   --data-urlencode "kg_endpoint_url=https://polifonia.disi.unibo.it/organs/sparql"
 ```
 
-## Docker
+</details>
+
+<details>
+<summary><b>Docker</b></summary>
 
 Build images:
 
@@ -187,7 +195,10 @@ Run worker:
 docker run --rm --env-file .env exygen-worker
 ```
 
-## Tests
+</details>
+
+<details>
+<summary><b>Tests</b></summary>
 
 Run tests from the repository root:
 
@@ -196,8 +207,33 @@ python -m test.test_tutorial
 python -m test.test_gesis_scholarly
 ```
 
+</details>
+
+## Citation
+
+If you use EXYGEN in your work, please cite the following paper:
+
+> Singh, H., Zhu, Y., Colavizza, G., & Romanello, M. (2026). *Enabling Knowledge Graph Understanding at Scale with the EXplore Your Graphs ENgine (EXYGEN)*. In Proceedings of the Third International Workshop on Retrieval-Augmented Generation Enabled by Knowledge Graphs (RAGE-KG 2026). CEUR-WS.org. [https://doi.org/10.83095/ceurws_04312_009](https://doi.org/10.83095/ceurws_04312_009)
+
+```bibtex
+@inproceedings{singh2026exygen,
+  author    = {Singh, Harshdeep and Zhu, Yurui and Colavizza, Giovanni and Romanello, Matteo},
+  title     = {Enabling Knowledge Graph Understanding at Scale with the {EXplore Your Graphs ENgine} ({EXYGEN})},
+  booktitle = {Proceedings of the Third International Workshop on Retrieval-Augmented Generation Enabled by Knowledge Graphs (RAGE-KG 2026)},
+  series    = {CEUR Workshop Proceedings},
+  publisher = {CEUR-WS.org},
+  year      = {2026},
+  doi       = {10.83095/CEURWS_04312_009},
+  url       = {https://ceur-ws.org/Vol-4312/paper20/}
+}
+```
+
 ## License
 
-This repository is proprietary and confidential.
+Released under the [Functional Source License, Version 1.1, MIT Future License](./LICENSE) (FSL-1.1-MIT).
 
-See [LICENSE](https://github.com/odoma-ch/exygen/blob/main/LICENSE) for details.
+In short: you may use, copy, modify and redistribute the code for any purpose other than a competing commercial use, including internal use, non-commercial education and non-commercial research. Each version converts to the MIT license two years after it is released. Read the [LICENSE](./LICENSE) for the binding terms.
+
+## Credits
+
+Developed by [Harshdeep Singh](https://github.com/Harshdeep1996) at [Odoma](https://github.com/odoma-ch), in the context of the EU-funded [GRAPHIA project](https://graphia-ssh.eu/) (grant ID: [101188018](https://cordis.europa.eu/project/id/101188018)), as part of Task 4.1 (LLM4SSH).
